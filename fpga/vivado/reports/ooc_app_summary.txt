@@ -1,0 +1,3 @@
+2026-11-14 03:06  rx_chain_app B_MUL=12 B_ACC=16 RND=1  DSP48E1=52  LUT=4842  FF=3593  WNS@100MHz=-0.131 ns  (routed, out-of-context, chain only)
+2026-11-14 03:10  rx_chain_syn B_MUL=12 B_ACC=16 RND=1  DSP48E1=51  LUT=3631  FF=2625  WNS@100MHz=0.415 ns  (routed, out-of-context, chain only)
+2026-11-14 03:20  rx_chain_app B_MUL=12 B_ACC=16 RND=1  DSP48E1=52  LUT=4817  FF=3596  WNS@100MHz=0.087 ns  (routed, out-of-context, chain only)

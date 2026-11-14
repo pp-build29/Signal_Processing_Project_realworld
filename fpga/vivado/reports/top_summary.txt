@@ -3,3 +3,5 @@
 2026-11-06 02:50  top_boolean B_MUL=12 B_ACC=16 RND=1  DSP48E1=51/120  LUT=5031/32600  FF=4980/65200  BRAM=4  WNS=0.482 ns  WHS=0.034 ns  Fmax(est)=105.1 MHz  (routed, full design)
 2026-11-08 11:34  top_boolean B_MUL=12 B_ACC=16 RND=1  DSP48E1=51/120  LUT=5051/32600  FF=5111/65200  BRAM=4  WNS=0.572 ns  WHS=0.025 ns  Fmax(est)=106.1 MHz  (routed, full design)
 2026-11-13 21:22  top_boolean B_MUL=12 B_ACC=16 RND=1  DSP48E1=51/120  LUT=5100/32600  FF=5115/65200  BRAM=4  WNS=0.377 ns  WHS=0.022 ns  Fmax(est)=103.9 MHz  (routed, full design; variant sw12: SW12 static max-a switch + sym_idx saturation)
+2026-11-14 04:16  top_boolean B_MUL=12 B_ACC=16 RND=1  DSP48E1=52/120  LUT=6218/32600  FF=6643/65200  BRAM=6  WNS=0.177 ns  WHS=0.042 ns  Fmax(est)=101.8 MHz  (routed, full design)
+2026-11-14 21:38  top_boolean B_MUL=12 B_ACC=16 RND=1  DSP48E1=56/120  LUT=6551/32600  FF=6787/65200  BRAM=6  WNS=0.095 ns  WHS=0.028 ns  Fmax(est)=101.0 MHz  (routed, full design)

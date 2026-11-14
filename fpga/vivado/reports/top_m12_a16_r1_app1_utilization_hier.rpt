@@ -1,0 +1,44 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Nov 14 04:16:12 2026
+| Host         : Laptop-PK running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file C:/Users/Pradeep/Signal_Processing_Project_app/fpga/vivado/build/top_m12_a16_r1_app1/util_hier.rpt
+| Design       : top_boolean
+| Device       : xc7s50csga324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance    |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+| top_boolean     |          (top) |       6218 |       6217 |       0 |    1 | 6643 |      4 |      4 |         52 |
+|   (top_boolean) |          (top) |         40 |         40 |       0 |    0 |  192 |      0 |      0 |          0 |
+|   u_exp         |       exp_core |       4459 |       4459 |       0 |    0 | 3619 |      0 |      4 |         52 |
+|     u_chain     |   rx_chain_app |       4442 |       4442 |       0 |    0 | 3549 |      0 |      4 |         52 |
+|       (u_chain) |   rx_chain_app |        302 |        302 |       0 |    0 |  310 |      0 |      0 |          2 |
+|       u_front   | chan_front_syn |         65 |         65 |       0 |    0 |   48 |      0 |      0 |          1 |
+|       u_mu      |    mu_ctrl_syn |        253 |        253 |       0 |    0 |  630 |      0 |      0 |          0 |
+|       u_noise   |     lfsr_noise |        232 |        232 |       0 |    0 |  617 |      0 |      0 |          0 |
+|       u_rx      |     lms_rx_syn |       3131 |       3131 |       0 |    0 | 1599 |      0 |      0 |         48 |
+|       u_sos     | sos_fading_syn |        430 |        430 |       0 |    0 |  306 |      0 |      4 |          1 |
+|   u_host        |        host_if |       1425 |       1424 |       0 |    1 | 2463 |      0 |      0 |          0 |
+|     (u_host)    |        host_if |       1350 |       1349 |       0 |    1 | 2403 |      0 |      0 |          0 |
+|     u_rx        |        uart_rx |         50 |         50 |       0 |    0 |   39 |      0 |      0 |          0 |
+|   u_pay         |     payload_io |        153 |        153 |       0 |    0 |  226 |      4 |      0 |          0 |
+|     (u_pay)     |     payload_io |         44 |         44 |       0 |    0 |  125 |      0 |      0 |          0 |
+|   u_seg         |      sevenseg2 |        138 |        138 |       0 |    0 |   72 |      0 |      0 |          0 |
++-----------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
