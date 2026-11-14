@@ -1,5 +1,6 @@
 # run_top_app_test.py -- end-to-end simulation of top_boolean with the application extension over the UART model:
-# 'I' (must report version 4), then per case 'Z' (v4 settings) + 'Y' (extension settings) + 'X' (run) + 'G' (gearbox readout).  The report must
+# 'I' (must report version 5), then per case 'V' (+ 'W' gain table, v5) + 'Z' (v4 settings) + 'Y' (extension settings) + 'X' (run)
+# + 'G' (gearbox readout).  The report must
 # equal the L2 counters of app_ref.chain_ext exactly, and the gearbox switches and residency must equal the model's.  Level L3.
 # Responsible member: Gautam Garg (review, verification, viva)
 # Written with AI assistance (Claude, Anthropic), project decision D-06.
@@ -25,13 +26,22 @@ CASES = [
      dict(gear=2, p_min=6, p_max=11, g_K=256, nlms=1, nlms_k0=28), (5e-3, 13, 97, 300, 25)),
     ("v4_nlms_tri_k27",   8, 28,   12.0, 4105, 67,  1500, 6000, dict(nlms=1, nlms_k0=27), None),
     ("v4_back_to_off",    8, 5,    12.0, 4103, 9,   1500, 5000, {}, None),
+    ("v5_gain_extra_imp_gear", 8, 28, 10.0, 4106, 68,  1500, 9000, dict(gear=2, p_min=6, p_max=11, g_K=256),
+     None, dict(gain=(2e-3, 0.0, 4), extra=(30, 0.35), imp=(1e-2, 16.0))),
+    ("v5_imp_only_sos",   8, None, 12.0, 4107, 69,  1500, 6000, {}, (1e-3, 9), dict(imp=(2e-2, 32.0))),
+    ("v5_back_to_off",    8, 5,    12.0, 4103, 9,   1500, 5000, {}, None),
 ]
 
 
 def main():
     d = os.path.join(R.HERE, "build", "top_app"); os.makedirs(d, exist_ok=True)
     groups, expect, total = [([ord("I")], 8)], [], 8
-    for (name, p, S, eb, ns, ps, nt, nsym, rx, sos) in CASES:
+    from run_app_chain_tests import v5_settings
+    for case in CASES:
+        (name, p, S, eb, ns, ps, nt, nsym, rx, sos), v5 = case[:10], (case[10] if len(case) > 10 else None)
+        v5kw, _ = v5_settings(v5, ns)
+        vf, wf = P.v_from(v5kw)
+        groups.append((list(vf) + list(wf), total))                         # no reply
         states = R.ff.lfsr_start_values(ns + 500000)
         sq = R.ff.sigma_q_from_ebn0(eb)
         sp = None
@@ -51,7 +61,7 @@ def main():
         total += P.GEAR_LEN
         groups.append(([ord("G")], total))
         o = dict(X.OFF); o.update(rx)
-        g = X.chain_ext(nsym, nt, p, eb, ns, ps, c, rx=o)
+        g = X.chain_ext(nsym, nt, p, eb, ns, ps, c, rx=o, v5=v5kw or None)
         expect.append((name, nsym, g, o))
     with open(os.path.join(d, "cmds.txt"), "w") as f:
         for (bs, w) in groups:
@@ -67,7 +77,7 @@ def main():
     lines, ok = [], not errs
     try:
         ident = P.parse_ident(rx[:8]); lines.append(f"identification: {ident}")
-        ok &= ident["version"] == 4
+        ok &= ident["version"] == 5
         pos = 8
         for (name, nsym, g, o) in expect:
             rep = P.parse_report(rx[pos: pos + P.REPORT_LEN]); pos += P.REPORT_LEN
@@ -87,7 +97,7 @@ def main():
     lines.append("ALL PASS" if ok else "SOME FAIL")
     print("\n".join(lines))
     with open(LOG, "w") as fh:
-        fh.write("# top_boolean with the application extension ('Y', 'X', 'G') vs L2 app_ref.chain_ext, iverilog, level L3\n"
+        fh.write("# top_boolean with the application extension ('V', 'W', 'Z', 'Y', 'X', 'G') vs L2 app_ref.chain_ext, iverilog, level L3\n"
                  + "\n".join(lines) + "\n")
     return 0 if ok else 1
 

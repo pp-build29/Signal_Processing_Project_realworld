@@ -1,0 +1,108 @@
+===== run_top_app_test.py
+identification: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+gear_and_dd_S28    report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 268/36/5 (L2 [268, 36, 5]) | G {'p': 9, 'switches': 29, 'residency': {6: 256, 7: 1280, 8: 2304, 9: 1356, 10: 1280, 11: 1024}} (L2 switches 29, residency {6: 256, 7: 1280, 8: 2304, 9: 1356, 10: 1280, 11: 1024})
+sos_dd_mu2-6       report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 162/1/4 (L2 [162, 1, 4]) | G {'p': 6, 'switches': 0, 'residency': {6: 4500}} (L2 switches 0, residency {6: 4500})
+all_off_via_Y      report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 117/13/1 (L2 [117, 13, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 3500}} (L2 switches 0, residency {8: 3500})
+v4_harsh_jumps_nlms_gear report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 601/44/15 (L2 [601, 44, 15]) | G {'p': 10, 'switches': 29, 'residency': {7: 512, 8: 2048, 9: 2560, 10: 1612, 11: 768}} (L2 switches 29, residency {7: 512, 8: 2048, 9: 2560, 10: 1612, 11: 768})
+v4_nlms_tri_k27    report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 121/11/1 (L2 [121, 11, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 4500}} (L2 switches 0, residency {8: 4500})
+v4_back_to_off     report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 117/13/1 (L2 [117, 13, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 3500}} (L2 switches 0, residency {8: 3500})
+v5_gain_extra_imp_gear report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 1012/633/583 (L2 [1012, 633, 583]) | G {'p': 11, 'switches': 29, 'residency': {6: 512, 7: 1792, 8: 2304, 9: 1536, 10: 1024, 11: 332}} (L2 switches 29, residency {6: 512, 7: 1792, 8: 2304, 9: 1536, 10: 1024, 11: 332})
+v5_imp_only_sos    report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 141/101/131 (L2 [141, 101, 131]) | G {'p': 8, 'switches': 0, 'residency': {8: 4500}} (L2 switches 0, residency {8: 4500})
+v5_back_to_off     report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 117/13/1 (L2 [117, 13, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 3500}} (L2 switches 0, residency {8: 3500})
+ALL PASS
+exit 0
+===== run_payload_test.py
+play_R3: mu=2^-8 S=28 8.0 dB, 64 bytes: decisions R1/R2/R3 identical to L2: [True, True, True] | counters identical: True | bit errors R1/R2/R3 6/0/0
+play_R3: mu=2^-5 S=None 10.0 dB, 40 bytes: decisions R1/R2/R3 identical to L2: [True, True, True] | counters identical: True | bit errors R1/R2/R3 1/0/0
+play_R3: played samples identical to the selected receiver's bytes: True (64 samples) | clocks with the output buffer full: 33586
+play_R1: mu=2^-8 S=5 6.0 dB, 48 bytes: decisions R1/R2/R3 identical to L2: [True, True, True] | counters identical: True | bit errors R1/R2/R3 29/11/5
+play_R1: played samples identical to the selected receiver's bytes: True (48 samples) | clocks with the output buffer full: 15361
+ALL PASS
+exit 0
+===== run_top_test.py
+identification: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+run 0: board-model report identical to L2: True | report {'running': False, 'done': True, 'tracking': False, 'host': True, 'payload': False, 'sym_idx': 5000, 'counters': [3500, 197, 28, 2, 10951014920, 5096577150, 4257, 79813]} | L2 [3500, 197, 28, 2, 10951014920, 5096577150, 4257, 79813]
+run 1: board-model report identical to L2: True | report {'running': False, 'done': True, 'tracking': False, 'host': True, 'payload': False, 'sym_idx': 3000, 'counters': [2000, 6, 2, 6, 3538316381, 3784251024, 125, 47861]} | L2 [2000, 6, 2, 6, 3538316381, 3784251024, 125, 47861]
+ALL PASS
+exit 0
+===== run_lms_syn_tests.py
+typical_16_12_nearest_mu2-8      outputs identical: True (differing 0 of 4000) | stalls RTL 3733 vs L2 3733, updates RTL 63861 vs L2 63861: True | budget error: False | spacing 16
+stalls_12_12_trunc_mu2-8         outputs identical: True (differing 0 of 4000) | stalls RTL 18025 vs L2 18025, updates RTL 63845 vs L2 63845: True | budget error: False | spacing 16
+narrow_10_10_nearest_mu2-10      outputs identical: True (differing 0 of 4000) | stalls RTL 63412 vs L2 63412, updates RTL 63877 vs L2 63877: True | budget error: False | spacing 16
+wide_26_12_nearest_mu2-8         outputs identical: True (differing 0 of 4000) | stalls RTL 1 vs L2 1, updates RTL 63829 vs L2 63829: True | budget error: False | spacing 16
+saturation_stress_12_12_mu2-2    outputs identical: True (differing 0 of 4000) | stalls RTL 19 vs L2 19, updates RTL 63877 vs L2 63877: True | budget error: False | spacing 16
+acc26_mul8_mu2-8                 outputs identical: True (differing 0 of 4000) | stalls RTL 3 vs L2 3, updates RTL 63845 vs L2 63845: True | budget error: False | spacing 16
+acc26_mul16_mu2-8                outputs identical: True (differing 0 of 4000) | stalls RTL 3 vs L2 3, updates RTL 63861 vs L2 63861: True | budget error: False | spacing 16
+acc32_mul12_mu2-5_leftshift      outputs identical: True (differing 0 of 4000) | stalls RTL 0 vs L2 0, updates RTL 63877 vs L2 63877: True | budget error: False | spacing 16
+acc16_mul12_mu2-5                outputs identical: True (differing 0 of 4000) | stalls RTL 559 vs L2 559, updates RTL 63865 vs L2 63865: True | budget error: False | spacing 16
+acc16_mul12_mu2-11               outputs identical: True (differing 0 of 4000) | stalls RTL 5118 vs L2 5118, updates RTL 63877 vs L2 63877: True | budget error: False | spacing 16
+acc16_mul12_trunc_mu2-8          outputs identical: True (differing 0 of 4000) | stalls RTL 3205 vs L2 3205, updates RTL 63861 vs L2 63861: True | budget error: False | spacing 16
+acc16_mul8_mu2-7_16dB            outputs identical: True (differing 0 of 4000) | stalls RTL 2773 vs L2 2773, updates RTL 63845 vs L2 63845: True | budget error: False | spacing 16
+long_NT30000_16_12_mu2-8         outputs identical: True (differing 0 of 34000) | stalls RTL 25923 vs L2 25923, updates RTL 543685 vs L2 543685: True | budget error: False | spacing 16
+budget_min_spacing10             outputs identical: True (differing 0 of 4000) | stalls RTL 3584 vs L2 3584, updates RTL 63861 vs L2 63861: True | budget error: False | spacing 10
+budget_negative_spacing9         negative control: cycle-budget error reported: True (outputs identical: False, differing 3979 of 4000) -> PASS
+ALL PASS
+exit 0
+===== run_chain_syn_tests.py
+A_16_12_nearest_mu2-8_S20        per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 108/8/1  sse2=11254599178 sse3=3907535477 stalls=6082 updates=95829
+B_12_12_trunc_mu2-8_S20          per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 129/206/29  sse2=21047346219 sse3=11592132316 stalls=26988 updates=95813
+C_10_10_nearest_mu2-10_S28       per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 121/2243/992  sse2=75497472000 sse3=67887450436 stalls=95259 updates=95877
+D_static_16_12_mu2-8             per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 0/0/0  sse2=1726675188 sse3=1691913727 stalls=4057 updates=95845
+E_stress_12_12_mu2-2_S5          per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 237/2539/2278  sse2=2245452771144 sse3=3772023943526 stalls=31 updates=95877
+F_fast_16_12_mu2-6_S1            per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 119/6/2  sse2=10724156482 sse3=6049321545 stalls=1557 updates=95845
+G_control_ch_14_12_mu2-8_S50     per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 0/0/0  sse2=5518953580 sse3=1406237915 stalls=18702 updates=95781
+H_26_12_nearest_mu2-8_S28        per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 148/14/0  sse2=11623085744 sse3=4366552079 stalls=5 updates=95861
+I_16_12_mu2-5_S10                per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 220/68/88  sse2=16348578911 sse3=12445301483 stalls=610 updates=95877
+J_16_12_mu2-11_S224              per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 18/88/8  sse2=23024778577 sse3=9728692590 stalls=13107 updates=95861
+K_16_8_mu2-7_S56                 per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 180/25/0  sse2=14693052220 sse3=4346838579 stalls=3387 updates=95829
+L_long_NT30000_16_12_mu2-8_S28   per-symbol identical: True (differing 0/40000) | counters identical: True | overlap: False
+      L2 : n=10000 err R1/R2/R3 = 421/83/8  sse2=28337720078 sse3=13700852441 stalls=25617 updates=639509
+M_32_16_mu2-5_S5                 per-symbol identical: True (differing 0/6000) | counters identical: True | overlap: False
+      L2 : n=4500 err R1/R2/R3 = 203/56/89  sse2=12655291547 sse3=13200872755 stalls=0 updates=95861
+ALL PASS
+exit 0
+===== test_app_lib.py
+PASS  T1 off == mid-term model  p=8 S=28 10.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=None 14.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=5 S=1 8.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=11 S=224 12.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=20 14.0 dB B_acc=26 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=20 14.0 dB B_acc=16 rnd=0  
+PASS  T2 profile one segment == triangle S=1  
+PASS  T2 profile one segment == triangle S=5  
+PASS  T2 profile one segment == triangle S=28  
+PASS  T2 profile one segment == triangle S=1000  
+PASS  T2 two segments: slow then fast  (steps in segment 1: 19)
+PASS  T3 gearbox locked at p=6 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=6 == fixed mu  
+PASS  T3 gearbox locked at p=8 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=8 == fixed mu  
+PASS  T3 gearbox locked at p=11 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=11 == fixed mu  
+PASS  T4 decision-directed with K_p = 1 == supervised  
+PASS  T4 negative control: K_p = 2 differs from supervised  (R3 errors 5 vs 5, wrong decisions used 3)
+PASS  T5 static channel -> p settles at p_max = 11  (trace end [11, 11, 11, 11, 11])
+PASS  T5 S = 1 -> p settles at p_min = 6  (trace end [6, 6, 6, 6, 6])
+PASS  T5 residency adds up to the tracking symbols  
+PASS  T5 perturb-and-observe: static channel spends its time at small mu, S = 28 at larger mu (mean p static > S=28 + 1.5)  (mean p: static 9.71, S=28 7.22)
+PASS  T5 perturb-and-observe: p stays in [p_min, p_max] and moves one step per block  
+PASS  T6 same seed -> same trajectory  
+PASS  T6 static during training  
+PASS  T6 range 40..116, mean near 78, clipped < 2 %  (mean 77.9, std 12.7, clipped 0.12 %)
+PASS  T6 autocorrelation follows J0 up to its first zero (max deviation < 0.1)  (max deviation 0.003)
+PASS  T6 mean-crossing rate = sqrt(2) nu within 15 %  (ratio 0.988)
+
+ALL PASS  (15 s)
+exit 0
+===== run_app_chain_tests.py

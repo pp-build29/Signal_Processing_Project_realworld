@@ -69,7 +69,7 @@ def main():
         played = bytes(int(x) for x in open(os.path.join(d, "play.txt")).read().split())
         ok = not errs and nhold > 0
         try:
-            ident = P.parse_ident(rx[:8]); ok &= ident["version"] == 4      # version 4: v4 extension (Z)
+            ident = P.parse_ident(rx[:8]); ok &= ident["version"] == 5      # version 5: v5 extension (V, W)
             pos, want_play = 8, b""
             for (run, data, dec, cnt, ntot) in exp:
                 n = len(data)

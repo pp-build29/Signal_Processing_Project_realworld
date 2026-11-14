@@ -76,6 +76,31 @@ def z_from(rx=None, traj=None, word4=0):
                    jump_seed=jsd, k0=rx.get("nlms_k0", 28))
 
 
+# ---- v5 (bitstream version 5): real-sea effects in the front end ----
+def v_frame(gain=0, g_hs=0, ex_d=0, ex_hq=0, imp_thr=0, imp_sh=0, imp_seed=1):
+    """'V' + 13 bytes: v5 settings for the next 'X' runs (kept until changed or reset; no reply)."""
+    assert 0 <= g_hs < 16 and 0 <= ex_d < 64 and -32768 <= ex_hq < 32768 and 0 <= imp_thr < 2 ** 24 and 0 <= imp_sh < 8
+    b = bytearray(b"V") + bytes([1 if gain else 0, g_hs, ex_d]) + struct.pack("<h", int(ex_hq))
+    b += int(imp_thr).to_bytes(3, "little") + bytes([imp_sh]) + struct.pack("<I", int(imp_seed) & 0xFFFFFFFF)
+    assert len(b) == 14
+    return bytes(b)
+
+
+def w_frames(gtab):
+    """'W' + address(2) + value(2) for every entry of a 4096-entry gain table (Q2.14)."""
+    assert len(gtab) == 4096
+    return b"".join(b"W" + struct.pack("<HH", a, int(v)) for a, v in enumerate(gtab))
+
+
+def v_from(kw=None):
+    """Keyword arguments of app_lib.front_end_v5 -> ('V' frame, 'W' frames or b"")."""
+    kw = kw or {}
+    gt = kw.get("gtab")
+    vf = v_frame(gain=gt is not None, g_hs=kw.get("g_hs", 0), ex_d=kw.get("ex_d", 0), ex_hq=kw.get("ex_hq", 0),
+                 imp_thr=kw.get("imp_thr", 0), imp_sh=kw.get("imp_sh", 0), imp_seed=kw.get("imp_seed", 1))
+    return vf, (w_frames(gt) if gt is not None else b"")
+
+
 # ---- application extension (bitstream version 3) ----
 GEAR_LEN = 39
 

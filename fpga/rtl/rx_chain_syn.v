@@ -54,5 +54,8 @@ module rx_chain_syn #(
         .dec_valid(dec_valid), .dec1(dec1), .dec2(dec2), .dec3(dec3),
         .dd_en(1'b0), .pilot_k(16'd1), .pilot_len(16'd1), .gear_en(1'b0), .p_min(4'd6), .p_max(4'd11), .g_k(16'd16384),
         .fade_sel(1'b0), .sos_inc(256'd0), .sos_ph0(256'd0), .sos_gain(16'd0), .sos_mid(7'd0), .jump_thr(24'd0), .jump_size(6'd0), .jump_seed(32'd1),
-        .nlms_en(1'b0), .nlms_k0(6'd28), .p_cur(), .switches(), .residency());
+        .nlms_en(1'b0), .nlms_k0(6'd28),
+        .g_en(1'b0), .g_hs(4'd0), .g_we(1'b0), .g_wa(12'd0), .g_wd(16'd0), .ex_d(6'd0), .ex_h(16'sd0),
+        .imp_thr(24'd0), .imp_sh(3'd0), .imp_seed(32'd1),
+        .p_cur(), .switches(), .residency());
 endmodule

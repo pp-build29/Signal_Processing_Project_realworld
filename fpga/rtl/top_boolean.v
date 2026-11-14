@@ -111,6 +111,8 @@ module top_boolean #(
     wire x_dd, x_gear, x_fade;  wire [15:0] x_pk, x_plen, x_gk, x_gain;  wire [3:0] x_pmin, x_pmax;  wire [255:0] x_inc, x_ph0;
     wire [3:0] p_cur;  wire [31:0] g_switches;  wire [511:0] residency;
     wire z_nlms, z_word4;  wire [6:0] z_mid;  wire [23:0] z_jthr;  wire [5:0] z_jsize, z_k0;  wire [31:0] z_jseed;
+    wire v_gen, gw_we;  wire [3:0] v_ghs;  wire [5:0] v_exd;  wire signed [15:0] v_exh;  wire [23:0] v_ithr;  wire [2:0] v_ish;
+    wire [31:0] v_iseed;  wire [11:0] gw_a;  wire [15:0] gw_d;
     host_if #(.CLKS_PER_BIT(CLKS_PER_BIT), .B_MUL(B_MUL), .B_ACC(B_ACC), .RND(RND)) u_host (
         .clk(clk), .rst(rst), .rxd(UART_rxd), .txd(UART_txd),
         .p_in(h_p), .S(h_S), .c_lo(h_clo), .c_hi(h_chi), .static_mode(h_static), .sigma_q(h_sig), .n_t(h_nt), .n_total(h_ntot),
@@ -122,7 +124,9 @@ module top_boolean #(
         .x_dd(x_dd), .x_gear(x_gear), .x_fade(x_fade), .x_pk(x_pk), .x_plen(x_plen), .x_gk(x_gk), .x_gain(x_gain),
         .x_pmin(x_pmin), .x_pmax(x_pmax), .x_inc(x_inc), .x_ph0(x_ph0),
         .p_cur(p_cur), .switches(g_switches), .residency(residency),
-        .z_nlms(z_nlms), .z_word4(z_word4), .z_mid(z_mid), .z_jthr(z_jthr), .z_jsize(z_jsize), .z_jseed(z_jseed), .z_k0(z_k0));
+        .z_nlms(z_nlms), .z_word4(z_word4), .z_mid(z_mid), .z_jthr(z_jthr), .z_jsize(z_jsize), .z_jseed(z_jseed), .z_k0(z_k0),
+        .v_gen(v_gen), .v_ghs(v_ghs), .v_exd(v_exd), .v_exh(v_exh), .v_ithr(v_ithr), .v_ish(v_ish), .v_iseed(v_iseed),
+        .gw_we(gw_we), .gw_a(gw_a), .gw_d(gw_d));
 
     // ---- demo start: after reset, BTN0, or a change of the channel switch ----
     reg rst_d = 1'b1;  reg [1:0] ch_d = 2'b00;
@@ -153,6 +157,8 @@ module top_boolean #(
         .x_gk(x_gk), .x_gain(x_gain), .x_pmin(x_pmin), .x_pmax(x_pmax), .x_inc(x_inc), .x_ph0(x_ph0),
         .z_nlms(host_mode & z_nlms), .z_mid(z_mid), .z_jthr(host_mode ? z_jthr : 24'd0), .z_jsize(z_jsize), .z_jseed(z_jseed),
         .z_k0(z_k0),
+        .v_gen(host_mode & v_gen), .v_ghs(v_ghs), .v_exd(host_mode ? v_exd : 6'd0), .v_exh(v_exh),
+        .v_ithr(host_mode ? v_ithr : 24'd0), .v_ish(v_ish), .v_iseed(v_iseed), .gw_we(gw_we), .gw_a(gw_a), .gw_d(gw_d),
         .p_cur(p_cur), .switches(g_switches), .residency(residency));
 
     // ---- error counts per window (demo display) ----

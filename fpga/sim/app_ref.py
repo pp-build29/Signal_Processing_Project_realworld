@@ -24,9 +24,10 @@ def trajectory(kind, ntot, nt, c_lo=C_LO, c_hi=C_HI, S=None, segments=None, nu=N
     raise ValueError(kind)
 
 
-def chain_ext(ntot, nt, p, ebn0, noise_seed, pay_seed, c, build=None, rx=None, return_arrays=False, payload=None):
+def chain_ext(ntot, nt, p, ebn0, noise_seed, pay_seed, c, build=None, rx=None, return_arrays=False, payload=None, v5=None):
     """c: channel counter array (from trajectory()).  rx: receiver options (keys of OFF).  payload: ntot - nt bits from the
-    PC (board payload mode, e.g. audio) instead of the payload LFSR started from pay_seed.  Returns a dict with the
+    PC (board payload mode, e.g. audio) instead of the payload LFSR started from pay_seed.  v5: real-sea effects
+    (keyword arguments of app_lib.front_end_v5: gtab, g_hs, ex_d, ex_hq, imp_thr, imp_sh, imp_seed).  Returns a dict with the
     l2_ref counters [n_eval, e1, e2, e3, sse2, sse3, stalls, updates] and the extension outputs."""
     b = build or dict(B_MUL=12, B_ACC=16, RND=1)
     o = dict(OFF); o.update(rx or {})
@@ -35,7 +36,10 @@ def chain_ext(ntot, nt, p, ebn0, noise_seed, pay_seed, c, build=None, rx=None, r
     assert len(pay) == ntot - nt
     bits = np.concatenate([tr, pay]).astype(np.int64)
     noise = A.noise_cached(R.ff, ntot, noise_seed)
-    rq, dq = R.ff.front_end_int(bits, c, noise, R.ff.sigma_q_from_ebn0(ebn0))
+    if v5:                                   # real-sea effects of bitstream v5 (app_lib.front_end_v5)
+        rq, dq = A.front_end_v5(bits, c, noise, R.ff.sigma_q_from_ebn0(ebn0), nt, **v5)
+    else:
+        rq, dq = R.ff.front_end_int(bits, c, noise, R.ff.sigma_q_from_ebn0(ebn0))
     yA, yF, eA, eF, st, up, res, sw, ptr, ddw = A.fxp_receivers_ext(
         rq, dq, R.L, p, nt, b["B_MUL"], b["B_ACC"], b["RND"], o["gear"], o["g_kavg"], o["g_K"], o["g_hi"], o["g_lo"],
         o["p_min"], o["p_max"], o["dd"], o["pilot_K"], o["pilot_len"], o["nlms"], o["nlms_k0"])

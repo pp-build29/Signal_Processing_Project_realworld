@@ -25,7 +25,8 @@ module mu_ctrl_syn (
     output wire        [16*32-1:0] residency // residency[32*q +: 32] = tracking symbols spent at p = q
 );
     reg        [31:0] res [0:15];
-    reg        [31:0] bsum, bprev;          // |e| <= 2^15, block <= 2^16 symbols -> < 2^31
+    reg        [31:0] bsum;                 // |e| <= 2^15, block <= 2^16 symbols -> < 2^31
+    reg signed [32:0] dif;                  // bprev - bsum (v5 timing: bnew > bprev  <=>  |e| > bprev - bsum)
     reg               have_prev;
     reg               dir_up;              // 1: next move p + 1 (smaller mu), 0: p - 1
     reg        [15:0] kc;
@@ -38,7 +39,9 @@ module mu_ctrl_syn (
     wire [15:0] ae = eu[15] ? -eu : eu;                  // |eu| (eu >= -32768: -(-32768) = 32768 fits in 16 unsigned bits)
     wire [31:0] bnew = bsum + {16'd0, ae};
     wire        blk_end = (kc + 16'd1 == g_k);
-    wire        rev = have_prev && (bnew > bprev);       // worse than the previous block -> reverse
+    // worse than the previous block -> reverse.  Same decision as (bnew > bprev), formed from the registered difference so that
+    // the 32-bit addition is not in front of the step-size logic (timing of bitstream v5).
+    wire        rev = have_prev && (dif[32] || (dif[31:16] == 16'd0 && {1'b0, ae} > {1'b0, dif[15:0]}));
     wire        d1 = rev ? ~dir_up : dir_up;             // direction after the comparison
     wire [4:0]  try1 = d1 ? {1'b0, p} + 5'd1 : {1'b0, p} - 5'd1;
     wire        ok1 = (try1 <= {1'b0, p_max}) && (try1 >= {1'b0, p_min}) && !(d1 == 1'b0 && p == 4'd0);
@@ -50,18 +53,19 @@ module mu_ctrl_syn (
     integer q;
     always @(posedge clk) begin
         if (rst) begin
-            p <= p0; switches <= 32'd0; bsum <= 32'd0; bprev <= 32'd0; have_prev <= 1'b0; dir_up <= 1'b1; kc <= 16'd0;
+            p <= p0; switches <= 32'd0; bsum <= 32'd0; dif <= 33'sd0; have_prev <= 1'b0; dir_up <= 1'b1; kc <= 16'd0;
             for (q = 0; q < 16; q = q + 1) res[q] <= 32'd0;
         end else if (upd && run) begin
             res[p] <= res[p] + 32'd1;
             if (blk_end) begin
-                kc <= 16'd0; bsum <= 32'd0; bprev <= bnew; have_prev <= 1'b1;
+                kc <= 16'd0; bsum <= 32'd0; dif <= {1'b0, bnew}; have_prev <= 1'b1;
                 dir_up <= dn;
                 if (pn != p) switches <= switches + 32'd1;
                 p <= pn;
             end else begin
                 kc <= kc + 16'd1;
                 bsum <= bnew;
+                dif <= dif - $signed({17'd0, ae});
             end
         end
     end

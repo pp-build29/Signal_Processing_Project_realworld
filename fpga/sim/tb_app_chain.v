@@ -30,6 +30,13 @@ module tb_app_chain;
     parameter JSEED  = 1;
     parameter NLMS   = 0;
     parameter K0     = 28;
+    parameter GEN    = 0;        // v5: gain table on ({DIR}/gtab.hex, 4096 entries, written through the table port before load)
+    parameter GHS    = 0;
+    parameter EXD    = 0;
+    parameter EXH    = 0;
+    parameter ITHR   = 0;
+    parameter ISH    = 0;
+    parameter ISEED  = 1;
     parameter DIR    = "vec";
     parameter LUT    = "../rtl/cos_lut.hex";
 
@@ -40,6 +47,10 @@ module tb_app_chain;
     reg [255:0] inc, ph0;
     reg [15:0] gain;
     reg bits_mem [0:NSYM];
+    reg [15:0] gtab_mem [0:4095];
+    reg g_we = 0;
+    reg [11:0] g_wa = 0;
+    reg [15:0] g_wd = 0;
     wire [31:0] sym_idx, n_eval, err1, err2, err3, stalls, updates, switches;
     wire sym_done, front_en, run, dv, d1, d2, d3;
     wire signed [15:0] o_r, o_d, o_ya, o_yf, o_ea, o_ef;
@@ -60,6 +71,8 @@ module tb_app_chain;
         .g_k(GK[15:0]), .fade_sel(FADE != 0), .sos_inc(inc), .sos_ph0(ph0), .sos_gain(gain),
         .sos_mid(MID[6:0]), .jump_thr(JTHR[23:0]), .jump_size(JSIZE[5:0]), .jump_seed(JSEED[31:0]),
         .nlms_en(NLMS != 0), .nlms_k0(K0[5:0]),
+        .g_en(GEN != 0), .g_hs(GHS[3:0]), .g_we(g_we), .g_wa(g_wa), .g_wd(g_wd), .ex_d(EXD[5:0]), .ex_h(EXH[15:0]),
+        .imp_thr(ITHR[23:0]), .imp_sh(ISH[2:0]), .imp_seed(ISEED[31:0]),
         .p_cur(p_cur), .switches(switches), .residency(residency));
     always #5 clk = ~clk;
 
@@ -85,6 +98,13 @@ module tb_app_chain;
         end
         fo = $fopen({DIR, "/out_chain.txt"}, "w");
         fe = $fopen({DIR, "/out_ext.txt"}, "w");
+        if (GEN != 0) begin                       // table writes while the chain is held in reset (the port ignores reset)
+            $readmemh({DIR, "/gtab.hex"}, gtab_mem);
+            for (i = 0; i < 4096; i = i + 1) begin
+                @(posedge clk); g_we <= 1; g_wa <= i; g_wd <= gtab_mem[i];
+            end
+            @(posedge clk); g_we <= 0;
+        end
         repeat (3) @(posedge clk);
         rst <= 0;
         @(posedge clk); load <= 1;

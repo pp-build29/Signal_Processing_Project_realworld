@@ -62,6 +62,17 @@ module rx_chain_app #(
     input  wire [31:0]       jump_seed,
     input  wire              nlms_en,       //     power-of-two NLMS in R3
     input  wire [5:0]        nlms_k0,
+    // ---- v5: real-sea effects in the front end (all 0 = v4; see chan_front_syn.v) ----
+    input  wire              g_en,          //     fading gain from the gain table
+    input  wire [3:0]        g_hs,          //     gain of symbol n = table[n < N_T ? 0 : ((n - N_T) >> g_hs) mod 4096]
+    input  wire              g_we,          //     table write (from the host), any time between runs
+    input  wire [11:0]       g_wa,
+    input  wire [15:0]       g_wd,          //     Q2.14
+    input  wire [5:0]        ex_d,          //     extra arrival delay (0 = none) and gain (units 2^-15)
+    input  wire signed [15:0] ex_h,
+    input  wire [23:0]       imp_thr,       //     impulses: probability per symbol x 2^24, noise << imp_sh, generator seed
+    input  wire [2:0]        imp_sh,
+    input  wire [31:0]       imp_seed,
     output wire [3:0]        p_cur,         // mu in use (2^-p_cur)
     output wire [31:0]       switches,
     output wire [16*32-1:0]  residency
@@ -88,10 +99,24 @@ module rx_chain_app #(
                         .mid(sos_mid), .jthr(jump_thr), .jsize(jump_size), .jseed(jump_seed), .c(c_sos));
     wire [6:0] c = fade_sel ? c_sos : c_tri;
 
+    // v5: gain table (block RAM, written by the host) and the index of the symbol that enters the front end next
+    reg  [15:0] gtab [0:4095];
+    reg  [15:0] g_rd;
+    reg  [31:0] fen;                         // symbols that have entered the front end since load
+    wire [31:0] fdt   = fen - n_t;
+    wire [11:0] gaddr = (fen < n_t) ? 12'd0 : (fdt >> g_hs);
+    always @(posedge clk) begin
+        if (g_we) gtab[g_wa] <= g_wd;
+        g_rd <= gtab[gaddr];
+        if (rst | load) fen <= 32'd0;
+        else if (front_en) fen <= fen + 32'd1;
+    end
+
     wire signed [15:0] r_q, d_q;
     wire fvalid;
     chan_front_syn u_front (.clk(clk), .rst(rst | load), .en(front_en), .x_bit(x_bit), .c(c), .noise(noise_l),
-                            .sigma_q(sigma_q), .r_q(r_q), .d_q(d_q), .valid(fvalid));
+                            .sigma_q(sigma_q), .g_en(g_en), .g(g_rd), .ex_d(ex_d), .ex_h(ex_h), .imp_thr(imp_thr),
+                            .imp_sh(imp_sh), .imp_seed(imp_seed), .r_q(r_q), .d_q(d_q), .valid(fvalid));
 
     wire signed [15:0] ya, yf, ea, ef, eu;
     wire rx_valid, rx_busy;

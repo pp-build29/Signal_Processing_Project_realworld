@@ -53,6 +53,17 @@ module exp_core #(
     input  wire [5:0]        z_jsize,
     input  wire [31:0]       z_jseed,
     input  wire [5:0]        z_k0,
+    // v5 (host_if 'V', 'W'); all off = v4
+    input  wire              v_gen,
+    input  wire [3:0]        v_ghs,
+    input  wire [5:0]        v_exd,
+    input  wire signed [15:0] v_exh,
+    input  wire [23:0]       v_ithr,
+    input  wire [2:0]        v_ish,
+    input  wire [31:0]       v_iseed,
+    input  wire              gw_we,
+    input  wire [11:0]       gw_a,
+    input  wire [15:0]       gw_d,
     output wire [3:0]        p_cur,
     output wire [31:0]       switches,
     output wire [16*32-1:0]  residency
@@ -77,6 +88,8 @@ module exp_core #(
         .dd_en(x_dd), .pilot_k(x_pk), .pilot_len(x_plen), .gear_en(x_gear), .p_min(x_pmin), .p_max(x_pmax), .g_k(x_gk),
         .fade_sel(x_fade), .sos_inc(x_inc), .sos_ph0(x_ph0), .sos_gain(x_gain),
         .sos_mid(z_mid), .jump_thr(z_jthr), .jump_size(z_jsize), .jump_seed(z_jseed), .nlms_en(z_nlms), .nlms_k0(z_k0),
+        .g_en(v_gen), .g_hs(v_ghs), .g_we(gw_we), .g_wa(gw_a), .g_wd(gw_d), .ex_d(v_exd), .ex_h(v_exh),
+        .imp_thr(v_ithr), .imp_sh(v_ish), .imp_seed(v_iseed),
         .p_cur(p_cur), .switches(switches), .residency(residency));
 
     assign tracking = running && run;

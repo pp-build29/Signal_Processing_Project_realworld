@@ -278,3 +278,79 @@ def noise_cached(ff, n, seed):
     np.save(tmp, x)
     os.replace(tmp, os.path.join(CACHE, f"noise_{seed}_{n}.npy"))
     return x
+
+
+# ---------------------------------------------------------------------------------------------------------------- v5
+# Real-sea effects in the front end (chan_front_syn.v / rx_chain_app.v, bitstream v5).  front_end_v5 with its defaults is
+# fxp_front.front_end_int exactly; the arithmetic is the RTL's:
+#   rest  = 512*c*x[n-1] + H2Q*x[n-2] + 2*ex_hq*x[n-ex_d]          (x = 0 before the first symbol; ex_d = 0: no extra arrival)
+#   sig   = 65536*x[n] + rest;  with a gain table: sig = floor((g[n]*sig + 8192) / 2^14), g[n] = gtab[0] for n < N_T and
+#           gtab[((n - N_T) >> g_hs) mod 4096] after, Q2.14
+#   noise = round(sigma_q*noise_int / 65536); a xorshift32 steps once per symbol (from symbol 0, start imp_seed, 0 -> 1) and
+#           when its new state has s[23:0] < imp_thr the noise of that symbol is noise << imp_sh
+#   r_q   = saturate16(floor((sig + noise + 8) / 16)),  d_q = 4096*x[n-2]
+GTAB_N = 4096
+
+
+@njit(cache=True)
+def xorshift_hits(n, thr, seed):
+    s = np.uint32(seed if seed != 0 else 1)
+    hit = np.zeros(n, np.bool_)
+    for i in range(n):
+        s ^= np.uint32(s << np.uint32(13))
+        s ^= np.uint32(s >> np.uint32(17))
+        s ^= np.uint32(s << np.uint32(5))
+        hit[i] = (s & np.uint32(0xFFFFFF)) < thr
+    return hit
+
+
+def front_end_v5(bits, c, noise_int, sigma_q, n_t, gtab=None, g_hs=0, ex_d=0, ex_hq=0, imp_thr=0, imp_sh=0, imp_seed=1,
+                 h2q=6554):
+    x = 2 * np.asarray(bits, dtype=np.int64) - 1
+    n = len(x)
+    def lag(D):
+        return np.concatenate([np.zeros(D, np.int64), x[:-D]])
+    rest = 512 * np.asarray(c, dtype=np.int64) * lag(1) + h2q * lag(2)
+    if ex_d:
+        rest = rest + 2 * int(ex_hq) * lag(int(ex_d))
+    sig = 65536 * x + rest
+    if gtab is not None:
+        k = np.arange(n, dtype=np.int64)
+        idx = np.where(k < n_t, 0, ((k - n_t) >> int(g_hs)) & (GTAB_N - 1))
+        g = np.asarray(gtab, dtype=np.int64)[idx]
+        sig = (sig * g + 8192) >> 14
+    n16 = (int(sigma_q) * np.asarray(noise_int, dtype=np.int64) + 32768) >> 16
+    if imp_thr:
+        hit = xorshift_hits(n, np.uint32(imp_thr), int(imp_seed) & 0xFFFFFFFF)
+        n16 = np.where(hit, n16 << int(imp_sh), n16)
+    r_q = np.clip((sig + n16 + 8) >> 4, -32768, 32767)
+    return r_q.astype(np.int64), (4096 * lag(2)).astype(np.int64)
+
+
+def gain_hs(nu):
+    """Hold of each gain-table entry (2^hs symbols): at least 64 entries per Doppler cycle, at most 2^8 symbols per entry."""
+    if not nu:
+        return 8
+    return int(np.clip(np.floor(np.log2(1.0 / (64.0 * nu))), 0, 8))
+
+
+def gain_table(nu, seed, K=0.0, hs=None, M=16):
+    """Gain table (4096 x Q2.14) of a Rician (K) / Rayleigh (K = 0) fading envelope with Jakes Doppler nu (cycles per symbol),
+    sampled every 2^hs symbols; sum of M sinusoids per quadrature, normalised so that the table's mean of g^2 is 1,
+    limited to < 4."""
+    hs = gain_hs(nu) if hs is None else hs
+    rng = np.random.default_rng(seed + 9100)
+    t = np.arange(GTAB_N, dtype=np.float64) * 2.0 ** hs
+    I = np.zeros(GTAB_N); Q = np.zeros(GTAB_N)
+    for _ in range(M):
+        a = rng.uniform(0, 2 * np.pi); p1, p2 = rng.uniform(0, 2 * np.pi, 2)
+        f = (nu or 0.0) * np.cos(a)
+        I += np.cos(2 * np.pi * f * t + p1); Q += np.cos(2 * np.pi * f * t + p2)
+    h = np.sqrt(K / (K + 1.0)) + np.sqrt(1.0 / (K + 1.0)) * (I + 1j * Q) / np.sqrt(M)
+    h = h / np.sqrt(np.mean(np.abs(h) ** 2))                  # this table's mean power = 1 (average SNR as nominal)
+    return np.clip(np.round(np.abs(h) * 16384), 0, 65535).astype(np.int64), hs
+
+
+def imp_params(rate, k, seed):
+    """Impulses: probability per symbol rate (x 2^24), amplitude noise << sh with 2^sh nearest to k, generator seed."""
+    return int(round(rate * 2 ** 24)), int(np.clip(round(np.log2(k)), 0, 7)), (0x85EBCA6B * (seed + 777)) & 0xFFFFFFFF
