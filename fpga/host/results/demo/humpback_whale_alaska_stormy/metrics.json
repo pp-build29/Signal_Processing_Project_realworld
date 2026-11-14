@@ -1,0 +1,214 @@
+{
+ "clip": "humpback_whale_alaska.ogg",
+ "clip_label": "humpback whale song (NOAA, public domain)",
+ "sea": "stormy",
+ "ebn0_db": 8.0,
+ "board": {
+  "B_MUL": 12,
+  "B_ACC": 16,
+  "RND": 1,
+  "version": 3
+ },
+ "carrier_hz": 12000.0,
+ "symbol_rate": 2000.0,
+ "sound_speed": 1500.0,
+ "rated_speed_m_s": 0.12,
+ "standard_mu": "2^-6",
+ "smart": "gearbox mu 2^-6..2^-11, block 4096 symbols, start 2^-8",
+ "date": "2026-11-14 20:34",
+ "stretches": [
+  {
+   "stretch": "Sensor on a mooring line",
+   "speed_m_s": 0.05,
+   "nu": 0.0002,
+   "times_rated_speed": 0.4166666666666667,
+   "none": {
+    "wrong_bits": 26497,
+    "per_10k": 534.2137096774194,
+    "clarity_db": -5.0
+   },
+   "standard": {
+    "wrong_bits": 2505,
+    "per_10k": 50.50403225806452,
+    "clarity_db": 2.5045283765148847
+   },
+   "smart": {
+    "wrong_bits": 673,
+    "per_10k": 13.568548387096774,
+    "clarity_db": 8.442850249359715
+   },
+   "smart_gear": {
+    "p_end": 9,
+    "switches": 121,
+    "residency": {
+     "7": 8192,
+     "8": 57344,
+     "9": 139656,
+     "10": 192512,
+     "11": 98304
+    }
+   }
+  },
+  {
+   "stretch": "Drifting buoy",
+   "speed_m_s": 0.1,
+   "nu": 0.0004,
+   "times_rated_speed": 0.8333333333333334,
+   "none": {
+    "wrong_bits": 26787,
+    "per_10k": 540.0604838709677,
+    "clarity_db": -4.54325959057112
+   },
+   "standard": {
+    "wrong_bits": 2290,
+    "per_10k": 46.16935483870968,
+    "clarity_db": 6.820552014415814
+   },
+   "smart": {
+    "wrong_bits": 744,
+    "per_10k": 15.0,
+    "clarity_db": 11.750630606790036
+   },
+   "smart_gear": {
+    "p_end": 7,
+    "switches": 121,
+    "residency": {
+     "7": 16776,
+     "8": 57344,
+     "9": 110592,
+     "10": 192512,
+     "11": 118784
+    }
+   }
+  },
+  {
+   "stretch": "Diver gliding",
+   "speed_m_s": 0.3,
+   "nu": 0.0012,
+   "times_rated_speed": 2.5,
+   "none": {
+    "wrong_bits": 26216,
+    "per_10k": 528.5483870967741,
+    "clarity_db": -5.0
+   },
+   "standard": {
+    "wrong_bits": 2498,
+    "per_10k": 50.36290322580645,
+    "clarity_db": 2.5828407006847787
+   },
+   "smart": {
+    "wrong_bits": 786,
+    "per_10k": 15.846774193548388,
+    "clarity_db": 8.156925156548171
+   },
+   "smart_gear": {
+    "p_end": 11,
+    "switches": 121,
+    "residency": {
+     "7": 12288,
+     "8": 65536,
+     "9": 114688,
+     "10": 184320,
+     "11": 119176
+    }
+   }
+  },
+  {
+   "stretch": "Diver swimming",
+   "speed_m_s": 0.5,
+   "nu": 0.002,
+   "times_rated_speed": 4.166666666666667,
+   "none": {
+    "wrong_bits": 27375,
+    "per_10k": 551.9153225806451,
+    "clarity_db": -4.139467204597448
+   },
+   "standard": {
+    "wrong_bits": 2441,
+    "per_10k": 49.21370967741935,
+    "clarity_db": 6.643367747918915
+   },
+   "smart": {
+    "wrong_bits": 900,
+    "per_10k": 18.14516129032258,
+    "clarity_db": 11.052504088726733
+   },
+   "smart_gear": {
+    "p_end": 9,
+    "switches": 121,
+    "residency": {
+     "6": 4096,
+     "7": 24576,
+     "8": 81920,
+     "9": 127368,
+     "10": 163840,
+     "11": 94208
+    }
+   }
+  },
+  {
+   "stretch": "Underwater drone",
+   "speed_m_s": 1.5,
+   "nu": 0.006,
+   "times_rated_speed": 12.5,
+   "none": {
+    "wrong_bits": 26293,
+    "per_10k": 530.1008064516129,
+    "clarity_db": -5.0
+   },
+   "standard": {
+    "wrong_bits": 2733,
+    "per_10k": 55.100806451612904,
+    "clarity_db": 2.327775359741549
+   },
+   "smart": {
+    "wrong_bits": 794,
+    "per_10k": 16.008064516129032,
+    "clarity_db": 8.203859434786727
+   },
+   "smart_gear": {
+    "p_end": 9,
+    "switches": 121,
+    "residency": {
+     "7": 4096,
+     "8": 57344,
+     "9": 127368,
+     "10": 192512,
+     "11": 114688
+    }
+   }
+  },
+  {
+   "stretch": "Drone at top speed",
+   "speed_m_s": 2.5,
+   "nu": 0.01,
+   "times_rated_speed": 20.833333333333336,
+   "none": {
+    "wrong_bits": 27143,
+    "per_10k": 547.2379032258065,
+    "clarity_db": -5.0
+   },
+   "standard": {
+    "wrong_bits": 2820,
+    "per_10k": 56.854838709677416,
+    "clarity_db": 4.796035013306118
+   },
+   "smart": {
+    "wrong_bits": 894,
+    "per_10k": 18.024193548387096,
+    "clarity_db": 9.861507330585686
+   },
+   "smart_gear": {
+    "p_end": 11,
+    "switches": 121,
+    "residency": {
+     "7": 16384,
+     "8": 65536,
+     "9": 110592,
+     "10": 184320,
+     "11": 119176
+    }
+   }
+  }
+ ]
+}

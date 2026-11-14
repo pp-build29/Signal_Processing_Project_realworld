@@ -28,7 +28,7 @@ N_T = 30000
 C_LO, C_HI = 40, 116
 
 
-def stream(board, frame, data, rate=None, source=None, on_words=None, quiet_end=3.0):
+def stream(board, frame, data, rate=None, source=None, on_words=None, quiet_end=3.0, wlen=3):
     """Send 'frame' and then the payload (data + one padding byte, or bytes from 'source' for live audio), keep at most WINDOW
     bytes in flight, and collect the decision words and the final report.  rate: bytes/s pacing (None = as fast as the link).
     source: a queue of byte strings (live); a None item ends the stream.  Returns (R1, R2, R3 byte strings, report, seconds)."""
@@ -50,7 +50,7 @@ def stream(board, frame, data, rate=None, source=None, on_words=None, quiet_end=
                     buf += item
             except queue.Empty:
                 pass
-        words = len(out) // 3
+        words = len(out) // wlen
         allow = words + WINDOW - sent
         if rate:
             allow = min(allow, int((time.time() - t0) * rate) + 64 - sent)
@@ -59,17 +59,20 @@ def stream(board, frame, data, rate=None, source=None, on_words=None, quiet_end=
             s.write(bytes(buf[sent:sent + k])); sent += k
         chunk = s.read(max(1, s.in_waiting))
         if chunk:
-            prev = len(out) // 3
+            prev = len(out) // wlen
             out += chunk; last = time.time()
-            if on_words and len(out) // 3 > prev:
-                on_words(out, prev, len(out) // 3)
+            if on_words and len(out) // wlen > prev:
+                on_words(out, prev, len(out) // wlen)
         n_data = sent - 1 if ended and sent == len(buf) else None
-        if n_data is not None and len(out) >= 3 * n_data + P.REPORT_LEN:
+        if n_data is not None and len(out) >= wlen * n_data + P.REPORT_LEN:
             break
         if time.time() - last > quiet_end + (2.0 if ended else 1e9):
             raise TimeoutError(f"no data from the board; received {len(out)} bytes, sent {sent}")
     n = n_data
-    rep = P.parse_report(bytes(out[3 * n: 3 * n + P.REPORT_LEN]))
+    rep = P.parse_report(bytes(out[wlen * n: wlen * n + P.REPORT_LEN]))
+    if wlen == 4:
+        r1, r2, r3, pw = P.split_words(bytes(out[:4 * n]), 4)
+        return r1, r2, r3, rep, time.time() - t0, pw
     r1, r2, r3 = P.split_words(bytes(out[:3 * n]))
     return r1, r2, r3, rep, time.time() - t0
 

@@ -4,7 +4,7 @@
   "B_MUL": 12,
   "B_ACC": 16,
   "RND": 1,
-  "version": 2
+  "version": 4
  },
  "rows": [
   {
@@ -38,8 +38,8 @@
     6396853
    ],
    "identical": true,
-   "board_seconds": 0.08,
-   "model_seconds": 42.0
+   "board_seconds": 0.07,
+   "model_seconds": 14.2
   },
   {
    "p": 8,
@@ -72,8 +72,8 @@
     6397189
    ],
    "identical": true,
-   "board_seconds": 0.08,
-   "model_seconds": 65.7
+   "board_seconds": 0.07,
+   "model_seconds": 14.1
   },
   {
    "p": 8,
@@ -106,8 +106,8 @@
     6397269
    ],
    "identical": true,
-   "board_seconds": 0.08,
-   "model_seconds": 60.5
+   "board_seconds": 0.07,
+   "model_seconds": 14.2
   },
   {
    "p": 5,
@@ -140,8 +140,8 @@
     4798325
    ],
    "identical": true,
-   "board_seconds": 0.06,
-   "model_seconds": 24.9
+   "board_seconds": 0.05,
+   "model_seconds": 10.8
   },
   {
    "p": 11,
@@ -174,8 +174,8 @@
     4797477
    ],
    "identical": true,
-   "board_seconds": 0.06,
-   "model_seconds": 22.0
+   "board_seconds": 0.05,
+   "model_seconds": 10.8
   },
   {
    "p": 8,
@@ -209,7 +209,7 @@
    ],
    "identical": true,
    "board_seconds": 0.06,
-   "model_seconds": 44.3
+   "model_seconds": 10.7
   },
   {
    "p": 8,
@@ -243,7 +243,7 @@
    ],
    "identical": true,
    "board_seconds": 0.06,
-   "model_seconds": 42.5
+   "model_seconds": 10.9
   },
   {
    "p": 6,
@@ -277,9 +277,9 @@
    ],
    "identical": true,
    "board_seconds": 0.16,
-   "model_seconds": 111.4
+   "model_seconds": 35.4
   }
  ],
  "all_identical": true,
- "date": "2026-11-08 12:41"
+ "date": "2026-11-14 21:54"
 }

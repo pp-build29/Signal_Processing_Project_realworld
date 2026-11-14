@@ -1,0 +1,203 @@
+{
+ "level": "L5 board decisions of the underwater demo == L2 model (app_ref.chain_ext, payload mode)",
+ "run": "humpback_whale_alaska_moderate",
+ "clip": "humpback_whale_alaska.ogg",
+ "sea": "moderate",
+ "ebn0_db": 12.0,
+ "build": {
+  "B_MUL": 12,
+  "B_ACC": 16,
+  "RND": 1
+ },
+ "all_identical": true,
+ "decisions_checked": 8928000,
+ "rows": [
+  {
+   "stretch": "Sensor on a mooring line",
+   "speed_m_s": 0.05,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Sensor on a mooring line",
+   "speed_m_s": 0.05,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 12288,
+     "7": 57344,
+     "8": 114688,
+     "9": 139656,
+     "10": 122880,
+     "11": 49152
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Drifting buoy",
+   "speed_m_s": 0.1,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Drifting buoy",
+   "speed_m_s": 0.1,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 40960,
+     "7": 115080,
+     "8": 155648,
+     "9": 110592,
+     "10": 53248,
+     "11": 20480
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Diver gliding",
+   "speed_m_s": 0.3,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Diver gliding",
+   "speed_m_s": 0.3,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 12288,
+     "7": 40960,
+     "8": 77824,
+     "9": 127368,
+     "10": 159744,
+     "11": 77824
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Diver swimming",
+   "speed_m_s": 0.5,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Diver swimming",
+   "speed_m_s": 0.5,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 12288,
+     "7": 61440,
+     "8": 110592,
+     "9": 115080,
+     "10": 126976,
+     "11": 69632
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Underwater drone",
+   "speed_m_s": 1.5,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Underwater drone",
+   "speed_m_s": 1.5,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 4096,
+     "7": 20480,
+     "8": 86016,
+     "9": 151944,
+     "10": 159744,
+     "11": 73728
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Drone at top speed",
+   "speed_m_s": 2.5,
+   "modem": "standard",
+   "bits": 496000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Drone at top speed",
+   "speed_m_s": 2.5,
+   "modem": "smart",
+   "bits": 496000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 121,
+    "residency": {
+     "6": 4096,
+     "7": 20480,
+     "8": 53248,
+     "9": 126976,
+     "10": 192512,
+     "11": 98696
+    }
+   },
+   "identical": true
+  }
+ ],
+ "date": "2026-11-14 12:50"
+}

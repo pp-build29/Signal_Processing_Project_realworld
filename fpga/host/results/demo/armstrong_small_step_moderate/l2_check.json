@@ -1,0 +1,200 @@
+{
+ "level": "L5 board decisions of the underwater demo == L2 model (app_ref.chain_ext, payload mode)",
+ "run": "armstrong_small_step_moderate",
+ "clip": "armstrong_small_step.ogg",
+ "sea": "moderate",
+ "ebn0_db": 12.0,
+ "build": {
+  "B_MUL": 12,
+  "B_ACC": 16,
+  "RND": 1
+ },
+ "all_identical": true,
+ "decisions_checked": 4608000,
+ "rows": [
+  {
+   "stretch": "Sensor on a mooring line",
+   "speed_m_s": 0.05,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Sensor on a mooring line",
+   "speed_m_s": 0.05,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "7": 12288,
+     "8": 49152,
+     "9": 77824,
+     "10": 79880,
+     "11": 36864
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Drifting buoy",
+   "speed_m_s": 0.1,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Drifting buoy",
+   "speed_m_s": 0.1,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "6": 16384,
+     "7": 40960,
+     "8": 55304,
+     "9": 57344,
+     "10": 57344,
+     "11": 28672
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Diver gliding",
+   "speed_m_s": 0.3,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Diver gliding",
+   "speed_m_s": 0.3,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "6": 20480,
+     "7": 40960,
+     "8": 36864,
+     "9": 36864,
+     "10": 71688,
+     "11": 49152
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Diver swimming",
+   "speed_m_s": 0.5,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Diver swimming",
+   "speed_m_s": 0.5,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "6": 6152,
+     "7": 12288,
+     "8": 45056,
+     "9": 81920,
+     "10": 77824,
+     "11": 32768
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Underwater drone",
+   "speed_m_s": 1.5,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Underwater drone",
+   "speed_m_s": 1.5,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "7": 12288,
+     "8": 57344,
+     "9": 81920,
+     "10": 71688,
+     "11": 32768
+    }
+   },
+   "identical": true
+  },
+  {
+   "stretch": "Drone at top speed",
+   "speed_m_s": 2.5,
+   "modem": "standard",
+   "bits": 256000,
+   "no_correction_identical": true,
+   "standard_identical": true,
+   "bits_differing": 0,
+   "identical": true
+  },
+  {
+   "stretch": "Drone at top speed",
+   "speed_m_s": 2.5,
+   "modem": "smart",
+   "bits": 256000,
+   "smart_identical": true,
+   "gear_identical": true,
+   "bits_differing": 0,
+   "model_gear": {
+    "switches": 62,
+    "residency": {
+     "7": 4096,
+     "8": 20480,
+     "9": 53248,
+     "10": 108552,
+     "11": 69632
+    }
+   },
+   "identical": true
+  }
+ ],
+ "date": "2026-11-14 12:49"
+}

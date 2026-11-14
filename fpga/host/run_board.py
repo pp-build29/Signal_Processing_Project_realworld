@@ -196,6 +196,12 @@ def main():
     b = Board(a.port or find_port())
     ident = b.ident()
     print("board:", ident)
+    # extension settings persist on the board until reset: switch them off so these runs are the original design
+    if ident["version"] >= 3:
+        b.s.write(P.ext_frame())
+    if ident["version"] >= 4:
+        b.s.write(P.z_frame())
+    b.s.flush(); time.sleep(0.01)
     if a.cmd == "ident":
         return 0
     if a.cmd == "verify":
