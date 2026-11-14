@@ -2195,3 +2195,7 @@ The later prompts of this session, verbatim and in order:
       prompts in a separate file; citation of AI usage mandatory]
     also including that phase thing , how that will change our current results will that include any new
       parameters or smth
+    leave that part for now , how we can improve this model before 11.59 pm
+    [answer to the assistant's question which improvements to make before the deadline:] do all 5 overnight, fpga is
+      connected i am sleeping so dont ask permisson and all just do it
+    do hardware verification also, just complete all tasks
