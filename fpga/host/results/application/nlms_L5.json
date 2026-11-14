@@ -9,7 +9,7 @@
 "B_MUL": 12,
 "B_ACC": 16,
 "RND": 1,
-"version": 4
+"version": 5
 },
 "study": "nlms",
 "n_t": 30000,
@@ -50,7 +50,7 @@
 16472117
 ],
 "identical_counters": true,
-"board_seconds": 0.18,
+"board_seconds": 0.17,
 "identical": true,
 "ber": [
 6.2e-05,
@@ -1539,7 +1539,7 @@
 16270278
 ],
 "identical_counters": true,
-"board_seconds": 0.17,
+"board_seconds": 0.16,
 "identical": true,
 "ber": [
 0.036362457868809955,
@@ -1634,7 +1634,7 @@
 16270085
 ],
 "identical_counters": true,
-"board_seconds": 0.16,
+"board_seconds": 0.17,
 "identical": true,
 "ber": [
 0.036362457868809955,
@@ -1683,7 +1683,7 @@
 16270501
 ],
 "identical_counters": true,
-"board_seconds": 0.16,
+"board_seconds": 0.17,
 "identical": true,
 "ber": [
 0.036362457868809955,
@@ -1919,7 +1919,7 @@
 16271077
 ],
 "identical_counters": true,
-"board_seconds": 0.16,
+"board_seconds": 0.17,
 "identical": true,
 "ber": [
 0.036362457868809955,
@@ -1968,7 +1968,7 @@
 16270981
 ],
 "identical_counters": true,
-"board_seconds": 0.16,
+"board_seconds": 0.17,
 "identical": true,
 "ber": [
 0.036362457868809955,
@@ -6986,5 +6986,5 @@
 ],
 "all_identical": true,
 "symbols": 140728784,
-"date": "2026-11-14 21:44"
+"date": "2026-11-15 04:36"
 }

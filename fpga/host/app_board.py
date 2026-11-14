@@ -88,6 +88,8 @@ def main():
                 print(f"{study}: {i + 1}/{len(runs)} runs, identical so far {nok}/{i + 1}"
                       + ("" if same else f"  <- DIFFERS: {s} board {cnt} L2 {r['counters']}"))
         set_ext(b, P.ext_frame())                                                        # extension off again
+        if ident["version"] >= 5:
+            set_ext(b, P.v_frame())
         if v4:
             set_ext(b, P.z_frame())
         ok = nok == len(runs); all_ok &= ok

@@ -9,7 +9,7 @@
 "B_MUL": 12,
 "B_ACC": 16,
 "RND": 1,
-"version": 4
+"version": 5
 },
 "study": "dd",
 "n_t": 30000,
@@ -19619,5 +19619,5 @@
 ],
 "all_identical": true,
 "symbols": 392032144,
-"date": "2026-11-14 21:46"
+"date": "2026-11-15 04:31"
 }

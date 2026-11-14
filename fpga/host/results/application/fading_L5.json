@@ -9,7 +9,7 @@
 "B_MUL": 12,
 "B_ACC": 16,
 "RND": 1,
-"version": 4
+"version": 5
 },
 "study": "fading",
 "n_t": 30000,
@@ -50,7 +50,7 @@
 17495910
 ],
 "identical_counters": true,
-"board_seconds": 0.18,
+"board_seconds": 0.19,
 "identical": true,
 "ber": [
 0.036334586466165414,
@@ -5068,5 +5068,5 @@
 ],
 "all_identical": true,
 "symbols": 126516168,
-"date": "2026-11-14 21:45"
+"date": "2026-11-15 04:30"
 }

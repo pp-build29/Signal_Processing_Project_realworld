@@ -168,6 +168,28 @@ Checks: `run_app_chain_tests.py` (21 cases + 5 negative controls, incl. harsh se
 
     python app_board.py hard_sea nlms gear fading dd     # every L2 run replayed, counters and gearbox readout compared
 
+## Version 5 bitstream: real-sea effects in the front end
+
+`vivado/bitstreams/top_boolean_m12_a16_r1_app3.bit` (identification version 5) adds three effects that the earlier
+channel left out, in `chan_front_syn.v` / `rx_chain_app.v`, behind two new commands (reset = everything off, so all
+earlier scripts behave exactly as before, and the front end keeps its timing):
+
+* `'V'` + 13 bytes: flags (bit 0: fading gain on), `g_hs`, `ex_d`, `ex_h`, `imp_thr`, `imp_sh`, `imp_seed`;
+* `'W'` + 4 bytes: one entry (address, Q2.14 value) of a 4096-entry gain table in block RAM.
+
+Fading: the received signal (not the noise) is multiplied by `g[n]`, the table entry `(n - N_T) >> g_hs` (one DSP48E1;
+since x[n] = +-1 the product g*rest is formed between symbols and only +-(g << 16) is added at the symbol).  The host
+fills the table with a Rayleigh/Rician envelope at the platform's Doppler (`app_lib.gain_table`).  Extra arrival:
+`2*ex_h*x[n-ex_d]`, delay up to 63 symbols (a 64-bit symbol history, no multiplier).  Impulses: a xorshift32 per symbol;
+on a hit the noise of that symbol is `noise << imp_sh` (snapping-shrimp-like bursts, clipped by the 16-bit input).
+Bit-exact model: `app_lib.front_end_v5` (with its defaults it is `front_end_int` exactly).
+
+Checks: `run_app_chain_tests.py` (28 cases + 8 negative controls; v5 cases 22-28, controls N6-N8), `run_top_app_test.py`
+('V' and the gain table through 'W' over the UART model), and all original regressions.  Studies and board replay:
+
+    python realsea_study.py all            # L1 + L2: deep fading, impulses, an arrival beyond the filter, RLS / NLMS / AGC / DFE
+    python realsea_board.py                # every L2 run of the studies replayed on the board (v5), every counter compared
+
 ## Live audio through the underwater link, step size chosen live by the board
 
     python live_sea.py                       # microphone; up/down = sender speed, 0-3 = what you hear, q = stop

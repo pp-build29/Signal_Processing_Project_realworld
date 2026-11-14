@@ -126,7 +126,10 @@ class Session:
                 inc, ph0 = A.sos_params(nu_of(v), 8, SOS_SEED0 + k)
                 b.s.write(P.ext_frame(gear=1, fade=1, p_min=P_MIN, p_max=P_MAX, g_K=G_K, gain=A.SOS_GAIN, inc=inc, ph0=ph0))
                 zf = P.z_from(dict(nlms=int(a.nlms)), dict(HARSH, seed=SOS_SEED0 + k) if a.harsh else None, word4=1)
-                b.s.write(zf); b.s.flush(); time.sleep(0.01)
+                b.s.write(zf)
+                if getattr(a, "version", 4) >= 5:                    # v5 real-sea settings off for the live demo
+                    b.s.write(P.v_frame())
+                b.s.flush(); time.sleep(0.01)
                 frame = RP.frame_for(0, P0, 1, ebn0, NOISE_SEED0 + k, play=False, n_total=0)
                 run = dict(platform=name, speed=v, sea=sea, ebn0_db=ebn0, run_idx=k, sent=bytearray(), r1=bytearray(), r2=bytearray(),
                            r3=bytearray(), p=bytearray(), t0=time.time() - self.t_start)
@@ -193,6 +196,7 @@ def main():
     if ident["version"] < 4:
         raise SystemExit("needs the version-4 bitstream (vivado/bitstreams/top_boolean_m12_a16_r1_app2.bit)")
     print("board:", ident)
+    a.version = ident["version"]
     S = Session(b, a)
     hear = {"src": "r3"}
 
@@ -356,7 +360,10 @@ def main():
     if spk: spk.stop()
     try:                                                   # leave the board's extension settings off
         import protocol as P
-        b.s.write(P.ext_frame()); b.s.write(P.z_frame()); b.s.flush()
+        b.s.write(P.ext_frame()); b.s.write(P.z_frame())
+        if ident["version"] >= 5:
+            b.s.write(P.v_frame())
+        b.s.flush()
     except Exception:
         pass
     os.makedirs(OUT, exist_ok=True)

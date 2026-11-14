@@ -1,0 +1,6 @@
+fading: 60 signals, 16 workers
+fading: done in 195 s -> C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\application\realsea_fading.json
+impulse: 72 signals, 16 workers
+impulse: done in 102 s -> C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\application\realsea_impulse.json
+multipath: 72 signals, 16 workers
+multipath: done in 110 s -> C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\application\realsea_multipath.json

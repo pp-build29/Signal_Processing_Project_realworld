@@ -201,6 +201,8 @@ def main():
         b.s.write(P.ext_frame())
     if ident["version"] >= 4:
         b.s.write(P.z_frame())
+    if ident["version"] >= 5:                                   # v5 real-sea settings off as well (they persist until reset)
+        b.s.write(P.v_frame())
     b.s.flush(); time.sleep(0.01)
     if a.cmd == "ident":
         return 0
