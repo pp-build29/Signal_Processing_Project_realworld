@@ -1,0 +1,37 @@
+01_all_off_S28                 PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (30 s)
+      L2: err R1/R2/R3 = 218/22/0 of 6500
+02_dd_pilot_every_symbol       PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (25 s)
+      L2: err R1/R2/R3 = 204/16/1 of 6500
+03_dd_no_pilots_mu2-6_8dB_S5   PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (41 s)
+      L2: err R1/R2/R3 = 670/163/148 of 10500
+04_dd_K16_mu2-6_6dB_S28        PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (41 s)
+      L2: err R1/R2/R3 = 848/366/253 of 10500
+05_dd_K7_len3_static           PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (25 s)
+      L2: err R1/R2/R3 = 8/0/0 of 6500
+06_gear_G4_K256_S28            PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (65 s)
+      L2: err R1/R2/R3 = 610/57/3 of 18500, residency {6: 1024, 7: 3072, 8: 4864, 9: 4608, 10: 3396, 11: 1536}, switches 72
+07_gear_static_K128_limits     PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (63 s)
+      L2: err R1/R2/R3 = 0/0/0 of 18500, residency {6: 896, 7: 2432, 8: 3328, 9: 4420, 10: 4992, 11: 2432}, switches 144
+08_gear_locked_p8              PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (30 s)
+      L2: err R1/R2/R3 = 279/31/4 of 8500, residency {8: 8500}, switches 0
+09_gear_narrow_7_9_K100_S1     PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (46 s)
+      L2: err R1/R2/R3 = 734/86/15 of 14500, residency {7: 3300, 8: 7300, 9: 3900}, switches 145
+10_gear_and_dd_K16             PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (54 s)
+      L2: err R1/R2/R3 = 1245/326/104 of 18500, residency {6: 2816, 7: 5120, 8: 4164, 9: 3584, 10: 2304, 11: 512}, switches 72
+11_sos_nu1.3e-3                PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (32 s)
+      L2: err R1/R2/R3 = 165/0/0 of 10500
+12_sos_nu1e-2_everything_on    PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (52 s)
+      L2: err R1/R2/R3 = 633/22/8 of 18500, residency {6: 600, 7: 1200, 8: 1800, 9: 3800, 10: 6900, 11: 4200}, switches 92
+13_sos_slow_NT30000            PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (109 s)
+      L2: err R1/R2/R3 = 125/1/0 of 10000
+14_acc26_gear_dd_sos           PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (43 s)
+      L2: err R1/R2/R3 = 312/3/3 of 14500, residency {6: 1024, 7: 2432, 8: 3364, 9: 3456, 10: 2816, 11: 1408}, switches 113
+15_trunc_12_12_gear            PASS | per-symbol identical True (0 differ) | c identical True | counters True | gearbox residency/switches True | overlap False (44 s)
+      L2: err R1/R2/R3 = 506/1202/265 of 14500, residency {6: 3328, 7: 5668, 8: 3456, 9: 1280, 10: 512, 11: 256}, switches 113
+N1_neg_block_length            negative control, must differ: differs -> PASS | per-symbol identical False (18142 differ) | c identical True | counters False | gearbox residency/switches False | overlap False (53 s)
+      L2: err R1/R2/R3 = 610/57/3 of 18500, residency {6: 1024, 7: 3072, 8: 4864, 9: 4608, 10: 3396, 11: 1536}, switches 72
+N2_neg_cos_table_entry         negative control, must differ: differs -> PASS | per-symbol identical False (11988 differ) | c identical False | counters False | gearbox residency/switches True | overlap False (30 s)
+      L2: err R1/R2/R3 = 165/0/0 of 10500
+N3_neg_pilot_length            negative control, must differ: differs -> PASS | per-symbol identical False (9718 differ) | c identical True | counters False | gearbox residency/switches True | overlap False (32 s)
+      L2: err R1/R2/R3 = 848/366/253 of 10500
+ALL PASS

@@ -50,6 +50,62 @@ def payload_total(n_t, n_bytes):
     return n_t + 8 * (n_bytes + 1)
 
 
-def split_words(raw):
-    """Decision stream (3 bytes per payload byte: R1, R2, R3) -> three byte arrays."""
-    return bytes(raw[0::3]), bytes(raw[1::3]), bytes(raw[2::3])
+def split_words(raw, wlen=3):
+    """Decision stream (3 bytes per payload byte: R1, R2, R3; with 'Z' word4 a 4th byte = step size p) -> three byte
+    arrays (and, for wlen = 4, the step sizes as a fourth)."""
+    out = (bytes(raw[0::wlen]), bytes(raw[1::wlen]), bytes(raw[2::wlen]))
+    return out + (bytes(raw[3::wlen]),) if wlen == 4 else out
+
+
+# ---- v4 (bitstream version 4): hard-sea channels, NLMS, live step size ----
+def z_frame(nlms=0, word4=0, mid=0, jump_thr=0, jump_size=0, jump_seed=1, k0=28):
+    """'Z' + 11 bytes: v4 settings for the next 'X' runs (kept until changed or reset; no reply)."""
+    assert 0 <= mid < 128 and 0 <= jump_thr < 2 ** 24 and 0 <= jump_size < 64 and 0 <= k0 < 64
+    b = bytearray(b"Z") + bytes([(1 if nlms else 0) | (2 if word4 else 0), mid]) + int(jump_thr).to_bytes(3, "little")
+    b += bytes([jump_size]) + struct.pack("<I", int(jump_seed) & 0xFFFFFFFF) + bytes([k0])
+    assert len(b) == 12
+    return bytes(b)
+
+
+def z_from(rx=None, traj=None, word4=0):
+    """app_ref receiver options + trajectory dict -> 'Z' frame (jump parameters as app_lib.jump_params)."""
+    import app_lib as A
+    rx = rx or {}; traj = traj or {}
+    jt, js, jsd = A.jump_params(traj.get("jump_gap"), traj.get("jump_size", 19), traj.get("seed", 1))
+    return z_frame(nlms=rx.get("nlms", 0), word4=word4, mid=traj.get("c_mid") or 0, jump_thr=jt, jump_size=js,
+                   jump_seed=jsd, k0=rx.get("nlms_k0", 28))
+
+
+# ---- application extension (bitstream version 3) ----
+GEAR_LEN = 39
+
+
+def ext_frame(dd=0, gear=0, fade=0, pilot_K=1, pilot_len=1, p_min=6, p_max=11, g_K=16384, gain=0, inc=None, ph0=None):
+    """'Y' + 75 bytes: extension settings for the next 'X' runs (kept until changed or reset; no reply)."""
+    inc = list(inc) if inc is not None else [0] * 8
+    ph0 = list(ph0) if ph0 is not None else [0] * 8
+    assert len(inc) == 8 and len(ph0) == 8 and 1 <= pilot_K < 65536 and 0 <= pilot_len < 65536 and 1 <= g_K < 65536
+    flags = (1 if dd else 0) | (2 if gear else 0) | (4 if fade else 0)
+    b = bytearray(b"Y") + struct.pack("<BHHBBHH", flags, pilot_K, pilot_len, p_min, p_max, g_K, gain)
+    for v in inc + ph0:
+        b += struct.pack("<I", int(v) & 0xFFFFFFFF)
+    assert len(b) == 76
+    return bytes(b)
+
+
+def ext_from_rx(rx, sos=None):
+    """app_ref receiver options (+ sum-of-sinusoids parameters (inc, ph0, gain) or None) -> 'Y' frame."""
+    inc, ph0, gain = sos if sos is not None else (None, None, 0)
+    return ext_frame(dd=rx.get("dd", 0), gear=1 if rx.get("gear", 0) == 2 else 0, fade=sos is not None,
+                     pilot_K=rx.get("pilot_K", 1), pilot_len=rx.get("pilot_len", 1), p_min=rx.get("p_min", 6),
+                     p_max=rx.get("p_max", 11), g_K=rx.get("g_K", 16384), gain=gain, inc=inc, ph0=ph0)
+
+
+def parse_gear(r):
+    """'G' reply (39 bytes) -> p in use, switches, residency {p: symbols} for p = 5..12 (nonzero entries)."""
+    r = bytes(r)
+    if len(r) != GEAR_LEN or r[:2] != b"GB":
+        raise ValueError("bad gearbox reply: %r" % r[:4])
+    p, sw = r[2], struct.unpack("<I", r[3:7])[0]
+    res = struct.unpack("<8I", r[7:39])
+    return dict(p=p, switches=sw, residency={5 + k: v for k, v in enumerate(res) if v})

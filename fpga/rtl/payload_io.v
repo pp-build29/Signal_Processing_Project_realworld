@@ -35,10 +35,11 @@ module payload_io #(
     // decisions of one tracking symbol
     input  wire        dec_valid,
     input  wire        d1, d2, d3,
+    input  wire [3:0]  p_now,        // v4: step size used by the decision's symbol (stored with the word)
     output wire        hold,
     // output words to host_if
     input  wire        tx_rd,
-    output wire [23:0] tx_word,      // valid from the clock after tx_rd
+    output wire [27:0] tx_word,      // valid from the clock after tx_rd; [27:24] = step size p (v4)
     output wire        tx_empty,
     // audio
     input  wire        play_en,
@@ -79,9 +80,9 @@ module payload_io #(
     reg [2:0] n1, n23;
     reg [1:0] skip;
     reg       push;
-    reg [23:0] word;
+    reg [27:0] word;
     wire [TX_AW:0] tx_count;
-    fifo_sync #(.W(24), .AW(TX_AW)) u_txf (.clk(clk), .clear(clear), .wr_en(push), .din(word),
+    fifo_sync #(.W(28), .AW(TX_AW)) u_txf (.clk(clk), .clear(clear), .wr_en(push), .din(word),
         .rd_en(tx_rd), .dout(tx_word), .empty(tx_empty), .full(), .count(tx_count));
     assign hold = (tx_count >= (1 << TX_AW) - 4);
     always @(posedge clk) begin
@@ -98,7 +99,7 @@ module payload_io #(
                 s3 <= {s3[6:0], d3};
                 n23 <= n23 + 3'd1;
                 if (n23 == 3'd7) begin
-                    word <= {h1, {s2[6:0], d2}, {s3[6:0], d3}};     // R2/R3 byte j completes at symbol 8j+9, h1 at 8j+7
+                    word <= {p_now, h1, {s2[6:0], d2}, {s3[6:0], d3}};     // R2/R3 byte j completes at symbol 8j+9, h1 at 8j+7
                     push <= 1'b1;
                 end
             end

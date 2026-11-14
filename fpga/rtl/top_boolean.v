@@ -101,12 +101,16 @@ module top_boolean #(
     wire [3:0]  h_p;   wire [15:0] h_S;  wire [6:0] h_clo, h_chi;  wire h_static;  wire [16:0] h_sig;
     wire [31:0] h_nt, h_ntot;  wire [30:0] h_pay;  wire [12*36-1:0] h_seeds;
     wire h_start, h_stop, host_mode, pay_mode, play_en, pay_valid, word_rd, word_empty;
-    wire [7:0]  pay_byte;  wire [23:0] word;
+    wire [7:0]  pay_byte;  wire [27:0] word;
     wire [12:0] pay_count;                                    // payload buffer fill (4096 bytes)
     wire        pay_full = (pay_count == 13'd4096);
     wire running, done, tracking, sym_done;
     wire [31:0] sym_idx, n_eval, err1, err2, err3, stalls, updates;
     wire [63:0] sse2, sse3;
+    // application extension settings ('Y'); used only in host mode, so the switch demo is unchanged
+    wire x_dd, x_gear, x_fade;  wire [15:0] x_pk, x_plen, x_gk, x_gain;  wire [3:0] x_pmin, x_pmax;  wire [255:0] x_inc, x_ph0;
+    wire [3:0] p_cur;  wire [31:0] g_switches;  wire [511:0] residency;
+    wire z_nlms, z_word4;  wire [6:0] z_mid;  wire [23:0] z_jthr;  wire [5:0] z_jsize, z_k0;  wire [31:0] z_jseed;
     host_if #(.CLKS_PER_BIT(CLKS_PER_BIT), .B_MUL(B_MUL), .B_ACC(B_ACC), .RND(RND)) u_host (
         .clk(clk), .rst(rst), .rxd(UART_rxd), .txd(UART_txd),
         .p_in(h_p), .S(h_S), .c_lo(h_clo), .c_hi(h_chi), .static_mode(h_static), .sigma_q(h_sig), .n_t(h_nt), .n_total(h_ntot),
@@ -114,7 +118,11 @@ module top_boolean #(
         .pay_mode(pay_mode), .play_en(play_en), .pay_byte(pay_byte), .pay_valid(pay_valid),
         .word_rd(word_rd), .word(word), .word_empty(word_empty),
         .running(running), .done(done), .tracking(tracking), .sym_idx(sym_idx), .n_eval(n_eval), .err1(err1), .err2(err2),
-        .err3(err3), .sse2(sse2), .sse3(sse3), .stalls(stalls), .updates(updates), .pay_drop(pay_valid && pay_full));
+        .err3(err3), .sse2(sse2), .sse3(sse3), .stalls(stalls), .updates(updates), .pay_drop(pay_valid && pay_full),
+        .x_dd(x_dd), .x_gear(x_gear), .x_fade(x_fade), .x_pk(x_pk), .x_plen(x_plen), .x_gk(x_gk), .x_gain(x_gain),
+        .x_pmin(x_pmin), .x_pmax(x_pmax), .x_inc(x_inc), .x_ph0(x_ph0),
+        .p_cur(p_cur), .switches(g_switches), .residency(residency),
+        .z_nlms(z_nlms), .z_word4(z_word4), .z_mid(z_mid), .z_jthr(z_jthr), .z_jsize(z_jsize), .z_jseed(z_jseed), .z_k0(z_k0));
 
     // ---- demo start: after reset, BTN0, or a change of the channel switch ----
     reg rst_d = 1'b1;  reg [1:0] ch_d = 2'b00;
@@ -124,7 +132,7 @@ module top_boolean #(
     // ---- payload transport and audio output ----
     wire pay_bit, pay_avail, pay_take, hold, dec_valid, dec1, dec2, dec3, audio, playing;
     payload_io #(.TICK(TICK), .TX_AW(PAY_TX_AW), .PREBUF(PLAY_PREBUF)) u_pay (.clk(clk), .clear(rst | h_start), .in_byte(pay_byte), .in_valid(pay_valid), .in_count(pay_count),
-        .bit_avail(pay_avail), .bit_out(pay_bit), .bit_take(pay_take), .dec_valid(dec_valid & pay_mode), .d1(dec1), .d2(dec2), .d3(dec3),
+        .bit_avail(pay_avail), .bit_out(pay_bit), .bit_take(pay_take), .dec_valid(dec_valid & pay_mode), .d1(dec1), .d2(dec2), .d3(dec3), .p_now(p_cur),
         .hold(hold), .tx_rd(word_rd), .tx_word(word), .tx_empty(word_empty), .play_en(play_en), .play_sel(sw_s[11:10]),
         .pwm(audio), .playing(playing));
     assign left_audio_out  = audio;
@@ -140,7 +148,12 @@ module top_boolean #(
         .pay_mode(pay_mode), .pay_bit(pay_bit), .pay_avail(pay_avail), .pay_take(pay_take), .hold(hold),
         .running(running), .done(done), .tracking(tracking), .sym_done(sym_done), .sym_idx(sym_idx),
         .n_eval(n_eval), .err1(err1), .err2(err2), .err3(err3), .sse2(sse2), .sse3(sse3), .stalls(stalls), .updates(updates),
-        .dec_valid(dec_valid), .dec1(dec1), .dec2(dec2), .dec3(dec3));
+        .dec_valid(dec_valid), .dec1(dec1), .dec2(dec2), .dec3(dec3),
+        .x_dd(host_mode & x_dd), .x_gear(host_mode & x_gear), .x_fade(host_mode & x_fade), .x_pk(x_pk), .x_plen(x_plen),
+        .x_gk(x_gk), .x_gain(x_gain), .x_pmin(x_pmin), .x_pmax(x_pmax), .x_inc(x_inc), .x_ph0(x_ph0),
+        .z_nlms(host_mode & z_nlms), .z_mid(z_mid), .z_jthr(host_mode ? z_jthr : 24'd0), .z_jsize(z_jsize), .z_jseed(z_jseed),
+        .z_k0(z_k0),
+        .p_cur(p_cur), .switches(g_switches), .residency(residency));
 
     // ---- error counts per window (demo display) ----
     reg [31:0] p1, p2, p3;

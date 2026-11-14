@@ -1,0 +1,9 @@
+# top_boolean with the application extension ('Y', 'X', 'G') vs L2 app_ref.chain_ext, iverilog, level L3
+identification: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 4}
+gear_and_dd_S28    report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 268/36/5 (L2 [268, 36, 5]) | G {'p': 9, 'switches': 29, 'residency': {6: 256, 7: 1280, 8: 2304, 9: 1356, 10: 1280, 11: 1024}} (L2 switches 29, residency {6: 256, 7: 1280, 8: 2304, 9: 1356, 10: 1280, 11: 1024})
+sos_dd_mu2-6       report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 162/1/4 (L2 [162, 1, 4]) | G {'p': 6, 'switches': 0, 'residency': {6: 4500}} (L2 switches 0, residency {6: 4500})
+all_off_via_Y      report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 117/13/1 (L2 [117, 13, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 3500}} (L2 switches 0, residency {8: 3500})
+v4_harsh_jumps_nlms_gear report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 601/44/15 (L2 [601, 44, 15]) | G {'p': 10, 'switches': 29, 'residency': {7: 512, 8: 2048, 9: 2560, 10: 1612, 11: 768}} (L2 switches 29, residency {7: 512, 8: 2048, 9: 2560, 10: 1612, 11: 768})
+v4_nlms_tri_k27    report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 121/11/1 (L2 [121, 11, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 4500}} (L2 switches 0, residency {8: 4500})
+v4_back_to_off     report identical to L2: True | gearbox readout identical: True | err R1/R2/R3 117/13/1 (L2 [117, 13, 1]) | G {'p': 8, 'switches': 0, 'residency': {8: 3500}} (L2 switches 0, residency {8: 3500})
+ALL PASS

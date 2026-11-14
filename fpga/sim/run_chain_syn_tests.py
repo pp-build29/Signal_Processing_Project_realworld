@@ -12,7 +12,7 @@ import numpy as np
 RTL_DIR = os.path.join(R.REPO, "fpga", "rtl")
 MID_RTL = os.path.join(R.PKG, "09_P7-P8_RTL", "code")
 SOURCES = [os.path.join(R.HERE, "tb_chain_syn.v")] + [os.path.join(RTL_DIR, f) for f in
-           ("rx_chain_syn.v", "lms_rx_syn.v", "chan_front_syn.v", "var_ctrl_syn.v")] + \
+           ("rx_chain_syn.v", "rx_chain_app.v", "mu_ctrl_syn.v", "sos_fading_syn.v", "lms_rx_syn.v", "chan_front_syn.v", "var_ctrl_syn.v")] + \
           [os.path.join(MID_RTL, f) for f in ("lfsr_noise.v", "prbs15.v")]
 LOG = os.path.join(R.HERE, "results", "chain_syn_test_log.txt")
 

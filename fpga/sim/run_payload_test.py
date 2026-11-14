@@ -17,7 +17,7 @@ RTL = os.path.join(R.REPO, "fpga", "rtl")
 MID = os.path.join(R.PKG, "09_P7-P8_RTL", "code")
 SRC = [os.path.join(R.HERE, "tb_payload.v")] + [os.path.join(RTL, f) for f in (
     "top_boolean.v", "host_if.v", "uart_rx.v", "uart_tx.v", "board_io.v", "exp_core.v", "payload_lfsr.v", "payload_io.v",
-    "fifo_sync.v", "rx_chain_syn.v", "lms_rx_syn.v", "chan_front_syn.v", "var_ctrl_syn.v")] + \
+    "fifo_sync.v", "rx_chain_syn.v", "rx_chain_app.v", "mu_ctrl_syn.v", "sos_fading_syn.v", "lms_rx_syn.v", "chan_front_syn.v", "var_ctrl_syn.v")] + \
       [os.path.join(MID, f) for f in ("lfsr_noise.v", "prbs15.v")]
 LOG = os.path.join(R.HERE, "results", "payload_test_log.txt")
 
@@ -69,7 +69,7 @@ def main():
         played = bytes(int(x) for x in open(os.path.join(d, "play.txt")).read().split())
         ok = not errs and nhold > 0
         try:
-            ident = P.parse_ident(rx[:8]); ok &= ident["version"] == 2
+            ident = P.parse_ident(rx[:8]); ok &= ident["version"] == 4      # version 4: v4 extension (Z)
             pos, want_play = 8, b""
             for (run, data, dec, cnt, ntot) in exp:
                 n = len(data)

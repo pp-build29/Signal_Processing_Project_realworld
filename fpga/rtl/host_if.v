@@ -1,10 +1,19 @@
 // host_if.v -- command interface to the PC over the USB-UART (8N1, 1 Mbaud by default).  All multi-byte fields little-endian.
-//   'I'            -> identification: "LMSF", B_MUL, B_ACC, RND, version (8 bytes; version 2 = payload transport)
+//   'I'            -> identification: "LMSF", B_MUL, B_ACC, RND, version (8 bytes; version 2 = payload transport,
+//                     version 3 = application extension: commands 'Y' and 'G'; version 4 = command 'Z')
 //   'X' + 81 bytes -> configure and start one experiment; the report is sent automatically when it is done
 //                     p(1) S(2) c_lo(1) c_hi(1) flags(1) sigma_q(3) n_t(4) n_total(4) pay_seed(4) seeds(12 x 5, 36 bits each)
 //                     flags: bit0 static channel, bit1 payload from the PC, bit2 play the payload on the board's audio output
 //   'Q'            -> report now (current counters)
 //   'S'            -> stop the running experiment (a report follows)
+//   'Y' + 75 bytes -> application-extension settings, kept until changed or reset, used by the next 'X' (no reply):
+//                     flags(1: bit0 decision-directed, bit1 gearbox, bit2 sum-of-sinusoids fading) pilot_k(2) pilot_len(2)
+//                     p_min(1) p_max(1) g_k(2) sos_gain(2) sos_inc(8 x 4) sos_ph0(8 x 4).  Reset values: all off.
+//   'Z' + 11 bytes -> v4 settings, kept until changed or reset (no reply): flags(1: bit0 NLMS, bit1 step size in the payload
+//                     words) sos_mid(1) jump_thr(3) jump_size(1) jump_seed(4) nlms_k0(1).  Reset values: off, jump_seed 1, k0 28.
+//                     With bit1 set, every payload word is 4 bytes: R1, R2, R3, then {4'b0, p} = the gearbox step size used by
+//                     the symbol that completed the word (live step size while audio streams).
+//   'G'            -> gearbox state: "GB", p in use(1), switches(4), residency for p = 5..12 (8 x 4)  (39 bytes)
 //   'D'            -> link diagnostics: "DBG", bytes received(4), framing errors(4), payload bytes accepted(4),
 //                     payload bytes dropped because the payload buffer was full(4)  (19 bytes; counters since reset)
 // Payload mode (flags bit1): every byte received after the 'X' frame is payload (payload_io.v) until the run ends; the run also
@@ -49,7 +58,7 @@ module host_if #(
     output reg               pay_valid,
     // decision words from payload_io
     output reg               word_rd,
-    input  wire [23:0]       word,
+    input  wire [27:0]       word,          // {p, R1 byte, R2 byte, R3 byte}
     input  wire              word_empty,
     // experiment state
     input  wire              running,
@@ -58,9 +67,28 @@ module host_if #(
     input  wire [31:0]       sym_idx, n_eval, err1, err2, err3,
     input  wire [63:0]       sse2, sse3,
     input  wire [31:0]       stalls, updates,
-    input  wire              pay_drop        // a payload byte arrived while the payload buffer was full
+    input  wire              pay_drop,       // a payload byte arrived while the payload buffer was full
+    // application extension ('Y' settings, 'G' readout)
+    output reg               x_dd, x_gear, x_fade,
+    output reg  [15:0]       x_pk, x_plen, x_gk, x_gain,
+    output reg  [3:0]        x_pmin, x_pmax,
+    output reg  [8*32-1:0]   x_inc, x_ph0,
+    input  wire [3:0]        p_cur,
+    input  wire [31:0]       switches,
+    input  wire [16*32-1:0]  residency,
+    // v4 ('Z')
+    output reg               z_nlms, z_word4,
+    output reg  [6:0]        z_mid,
+    output reg  [23:0]       z_jthr,
+    output reg  [5:0]        z_jsize,
+    output reg  [31:0]       z_jseed,
+    output reg  [5:0]        z_k0
 );
+    localparam NY = 75;
+    localparam YO = 8 * (81 - NY);        // the 'Y' bytes end up in the top NY bytes of cbuf
     localparam NCFG = 81;
+    localparam NZ = 11;
+    localparam ZO = 8 * (81 - NZ);
 
     wire [7:0] rx_data;
     wire       rx_valid;
@@ -84,15 +112,20 @@ module host_if #(
     reg [6:0]        ncnt;            // configuration bytes still expected
     reg [22:0]       idle;
     reg [25:0]       pidle;
-    reg              send_id, send_q, send_d, done_d, apply, rep_pending;
+    reg              send_id, send_q, send_d, send_g, done_d, apply, apply_y, apply_z, is_y, is_z, rep_pending;
     reg [1:0]        arm;             // clocks after a start during which the previous run's 'done' is ignored
     reg [5:0]        settle;          // after the end of a run: let the last decision word reach the FIFO
     integer i;
     always @(posedge clk) begin
-        start <= 1'b0; stop <= 1'b0; send_id <= 1'b0; send_q <= 1'b0; send_d <= 1'b0; apply <= 1'b0; pay_valid <= 1'b0;
+        start <= 1'b0; stop <= 1'b0; send_id <= 1'b0; send_q <= 1'b0; send_d <= 1'b0; send_g <= 1'b0; apply <= 1'b0;
+        apply_y <= 1'b0; apply_z <= 1'b0; pay_valid <= 1'b0;
         done_d <= done;
         if (rst) begin
             ncnt <= 7'd0; host_mode <= 1'b0; idle <= 23'd0; pay_mode <= 1'b0; play_en <= 1'b0; pidle <= 26'd0; arm <= 2'd0;
+            is_y <= 1'b0; is_z <= 1'b0;
+            z_nlms <= 1'b0; z_word4 <= 1'b0; z_mid <= 7'd0; z_jthr <= 24'd0; z_jsize <= 6'd0; z_jseed <= 32'd1; z_k0 <= 6'd28;
+            x_dd <= 1'b0; x_gear <= 1'b0; x_fade <= 1'b0; x_pk <= 16'd1; x_plen <= 16'd1; x_pmin <= 4'd6; x_pmax <= 4'd11;
+            x_gk <= 16'd16384; x_gain <= 16'd0; x_inc <= 256'd0; x_ph0 <= 256'd0;
         end else begin
             if (arm != 2'd0) arm <= arm - 2'd1;
             if (clear_host) begin host_mode <= 1'b0; pay_mode <= 1'b0; end
@@ -113,15 +146,44 @@ module host_if #(
                 end else if (ncnt != 0) begin
                     cbuf <= {rx_data, cbuf[8*NCFG-1:8]};
                     ncnt <= ncnt - 7'd1;
-                    if (ncnt == 7'd1) apply <= 1'b1;
+                    if (ncnt == 7'd1) begin
+                        if (is_z) apply_z <= 1'b1; else if (is_y) apply_y <= 1'b1; else apply <= 1'b1;
+                    end
                 end else case (rx_data)
                     "I": send_id <= 1'b1;
                     "D": send_d  <= 1'b1;
                     "Q": send_q  <= 1'b1;
                     "S": stop    <= 1'b1;
-                    "X": ncnt    <= NCFG[6:0];
+                    "X": begin ncnt <= NCFG[6:0]; is_y <= 1'b0; is_z <= 1'b0; end
+                    "Y": begin ncnt <= NY[6:0];   is_y <= 1'b1; is_z <= 1'b0; end
+                    "Z": begin ncnt <= NZ[6:0];   is_y <= 1'b0; is_z <= 1'b1; end
+                    "G": send_g  <= 1'b1;
                     default: ;
                 endcase
+            end
+            if (apply_z) begin
+                z_nlms  <= cbuf[ZO + 0];
+                z_word4 <= cbuf[ZO + 1];
+                z_mid   <= cbuf[ZO + 8 +: 7];
+                z_jthr  <= cbuf[ZO + 16 +: 24];
+                z_jsize <= cbuf[ZO + 40 +: 6];
+                z_jseed <= cbuf[ZO + 48 +: 32];
+                z_k0    <= cbuf[ZO + 80 +: 6];
+            end
+            if (apply_y) begin
+                x_dd   <= cbuf[YO + 0];
+                x_gear <= cbuf[YO + 1];
+                x_fade <= cbuf[YO + 2];
+                x_pk   <= cbuf[YO + 8 +: 16];
+                x_plen <= cbuf[YO + 24 +: 16];
+                x_pmin <= cbuf[YO + 40 +: 4];
+                x_pmax <= cbuf[YO + 48 +: 4];
+                x_gk   <= cbuf[YO + 56 +: 16];
+                x_gain <= cbuf[YO + 72 +: 16];
+                for (i = 0; i < 8; i = i + 1) begin
+                    x_inc[32*i +: 32] <= cbuf[YO + 88 + 32*i +: 32];
+                    x_ph0[32*i +: 32] <= cbuf[YO + 344 + 32*i +: 32];
+                end
             end
             if (apply) begin
                 p_in        <= cbuf[0 +: 4];
@@ -148,7 +210,7 @@ module host_if #(
     reg [8*46-1:0] tbuf;              // bytes still to send, next byte in [7:0]
     reg [5:0]      tleft;
     reg            hdr2;              // the second header byte (5A) of a report is still to be sent
-    reg            busy, wpend, wpend2, id_pend, q_pend, d_pend;
+    reg            busy, wpend, wpend2, id_pend, q_pend, d_pend, g_pend;
     wire [7:0] status = {3'd0, pay_mode, host_mode, tracking, done, running};
     wire [8*45-1:0] rep = {updates, stalls, sse3, sse2, err3, err2, err1, n_eval, sym_idx, status};
     function [7:0] xor_bytes;
@@ -164,25 +226,31 @@ module host_if #(
         word_rd  <= 1'b0;
         if (rst) begin
             tleft <= 6'd0; busy <= 1'b0; wpend <= 1'b0; wpend2 <= 1'b0; rep_pending <= 1'b0; settle <= 6'd0;
-            id_pend <= 1'b0; q_pend <= 1'b0; d_pend <= 1'b0;
+            id_pend <= 1'b0; q_pend <= 1'b0; d_pend <= 1'b0; g_pend <= 1'b0;
         end else begin
             if (send_id) id_pend <= 1'b1;
             if (send_d)  d_pend  <= 1'b1;
             if (send_q)  q_pend  <= 1'b1;
+            if (send_g)  g_pend  <= 1'b1;
             wpend2 <= wpend;                                     // FIFO output is valid two clocks after word_rd is set
             wpend  <= 1'b0;
             if (done && !done_d && host_mode) begin rep_pending <= 1'b1; settle <= 6'd0; end
             else if (rep_pending && settle != 6'd63) settle <= settle + 6'd1;
             if (wpend2) begin                                    // a decision word was read: send it, R1 byte first
-                tbuf    <= {{43{8'h00}}, word[7:0], word[15:8]};
+                tbuf    <= {{42{8'h00}}, {4'd0, word[27:24]}, word[7:0], word[15:8]};
                 tx_data <= word[23:16]; tx_start <= 1'b1;
-                tleft   <= 6'd2; hdr2 <= 1'b0; busy <= 1'b1;
+                tleft   <= z_word4 ? 6'd3 : 6'd2; hdr2 <= 1'b0; busy <= 1'b1;
             end else if (!busy) begin
                 if (id_pend) begin
                     id_pend <= 1'b0;
-                    tbuf    <= {{38{8'h00}}, 8'd2, RND[7:0], B_ACC[7:0], B_MUL[7:0], "F", "S", "M"};
+                    tbuf    <= {{38{8'h00}}, 8'd4, RND[7:0], B_ACC[7:0], B_MUL[7:0], "F", "S", "M"};
                     tx_data <= "L"; tx_start <= 1'b1;
                     tleft   <= 6'd7; hdr2 <= 1'b0; busy <= 1'b1;
+                end else if (g_pend) begin
+                    g_pend  <= 1'b0;
+                    tbuf    <= {{8{8'h00}}, residency[32*5 +: 8*32], switches, {4'd0, p_cur}, "B"};
+                    tx_data <= "G"; tx_start <= 1'b1;
+                    tleft   <= 6'd38; hdr2 <= 1'b0; busy <= 1'b1;
                 end else if (d_pend) begin
                     d_pend  <= 1'b0;
                     tbuf    <= {{28{8'h00}}, n_drop, n_pay, n_ferr, n_rx, "G", "B"};

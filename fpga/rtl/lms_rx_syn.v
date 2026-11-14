@@ -15,8 +15,14 @@
 //   * real word widths instead of 64-bit helpers; the 48 products are B_MUL x 16 or 16 x 16 and map to one DSP48E1 each;
 //   * one symbol is processed in a fixed sequence of 10 clocks (stages below) instead of one clock, so every stage is short;
 //   * mu is a run-time input (p_in, sampled with en) instead of the parameter P;
+//   * application extension (M4, app branch): with dd_now = 1 the update uses eu = dhat - ya, dhat = +-1 from the sign of ya;
+//     ea stays d - ya against the true symbol (counters only).  dd_now = 0 is the original design, bit for bit.
 //   * the rounding constant of the update is added inside the update multiplier (ea*u + half, one DSP48E1 each), and
 //     "exact update nonzero" is evaluated as ea != 0 && u != 0, which is the same as ea*u != 0 for integers.
+//   * v4 (NLMS, power of two): with nlms_en = 1 the update uses mu = 2^-pe, pe = p + k - nlms_k0 limited to 0..15, where
+//     P = sum of r^2 over the 16 samples of the delay line (running sum: + new^2 - leaving^2, two DSP48E1) and
+//     k = msb(P) + bit msb-1 of P (nearest power of two; P = 0 -> k = nlms_k0).  The shift is now formed at k+5 from the p
+//     latched at k (nlms_en = 0: pe = p, the same shift as before, so the original design is unchanged bit for bit).
 // The whole update of symbol n is written to the accumulators before symbol n+1 starts (en at least 10 clocks apart, checked in
 // simulation), so this is plain LMS with no adaptation delay (D = 0), not delayed LMS.
 //
@@ -27,8 +33,8 @@
 //   k+2   partial sums of 4 products
 //   k+3   full sums
 //   k+4   ya, yf (round to s16.12, saturate)
-//   k+5   ea, ef (saturate)                       -> outputs ya, yf, ea, ef hold these values from here on
-//   k+6   16 update products with the rounding constant, ea*u + half; nonzero flags
+//   k+5   ea, ef (saturate); eu = error used for the update (= ea unless dd_now)  -> outputs hold these values from here on
+//   k+6   16 update products with the rounding constant, eu*u + half; nonzero flags
 //   k+7   shift by mu (arithmetic, right or left)
 //   k+8   limit to B_ACC+1 bits; stall flags
 //   k+9   accumulators += update (saturate), stall/update counters; valid = 1 during the following clock
@@ -46,10 +52,15 @@ module lms_rx_syn #(
     input  wire        [3:0]  p_in,        // mu = 2^-p_in
     input  wire               freeze_now,  // only on the symbol n = N_T: store this symbol's coefficients in the R2 bank
     input  wire               use_frozen,  // 0: R2 output copied from R3 (training), 1: R2 uses the stored bank
+    input  wire               dd_now,      // application extension M4: 1 = this symbol updates with its own decision (+-1) instead
+                                           // of the true symbol (decision-directed); 0 = supervised, the original design
+    input  wire               nlms_en,     // v4: power-of-two NLMS
+    input  wire        [5:0]  nlms_k0,     // v4: reference exponent (mu = 2^-p_in when P is near 2^nlms_k0)
     output reg  signed [15:0] ya,
     output reg  signed [15:0] yf,
     output reg  signed [15:0] ea,
     output reg  signed [15:0] ef,
+    output reg  signed [15:0] eu,          // error used for the update: ea (supervised) or dhat - ya (decision-directed)
     output reg                valid,
     output wire               busy,        // a symbol is being processed
     output reg         [31:0] stalls,      // nonzero exact updates that were rounded to zero
@@ -84,8 +95,16 @@ module lms_rx_syn #(
     reg        [8:0]       stg;                     // stg[i] = 1 in the clock after edge k+i
     reg signed [15:0]      d_l;
     reg                    uf_l;
+    reg                    dd_l;
     reg        [5:0]       shr, shl;                // update shift: right by shr (with rounding) or left by shl
     reg signed [TW-1:0]    hr;                      // rounding constant 2^(shr-1) (round to nearest), else 0
+    reg        [3:0]       p_l, pe;                 // mu latched at k; mu used for the update (NLMS-adjusted)
+    reg                    nl_l;
+    reg        [5:0]       k0_l;
+    reg signed [15:0]      u_old;                   // sample leaving the delay line
+    (* use_dsp = "yes" *) reg [31:0] sqn, sqo;
+    reg        [35:0]      pw;                      // sum of r^2 over the delay line
+    reg        [6:0]       kk_r;
     reg signed [B_MUL-1:0] wm  [0:L-1];
     (* use_dsp = "yes" *) reg signed [PW-1:0] pa [0:L-1];
     (* use_dsp = "yes" *) reg signed [PW-1:0] pf [0:L-1];
@@ -131,8 +150,18 @@ module lms_rx_syn #(
         end
     endfunction
 
-    // update shift amount for mu = 2^-p: exact e*u has 2*FR fractional bits, mu adds p, the accumulator keeps FA
-    wire signed [7:0] shu = 2 * FR + $signed({4'd0, p_in}) - FA;
+    // update shift amount for mu = 2^-pe: exact e*u has 2*FR fractional bits, mu adds pe, the accumulator keeps FA
+    wire signed [7:0] shu = 2 * FR + $signed({4'd0, pe}) - FA;
+
+    function [6:0] pow2k;                           // msb(P) + bit msb-1 (P != 0)
+        input [35:0] x;
+        integer j;
+        begin
+            pow2k = 7'd0;
+            for (j = 1; j < 36; j = j + 1) if (x[j]) pow2k = j + x[j - 1];
+        end
+    endfunction
+    wire signed [8:0] pe_s = $signed({5'd0, p_l}) + $signed({2'd0, kk_r}) - $signed({3'd0, k0_l});
 
     integer k;
     reg signed [DW-1:0]    x40;
@@ -147,6 +176,7 @@ module lms_rx_syn #(
             valid   <= 1'b0;
             stalls  <= 32'd0;
             updates <= 32'd0;
+            pw      <= 36'd0;
             for (k = 0; k < L; k = k + 1) begin
                 acc[k] <= 0;
                 wf[k]  <= 0;
@@ -160,15 +190,31 @@ module lms_rx_syn #(
             if (en) begin
                 d_l  <= d_in;
                 uf_l <= use_frozen;
-                shr  <= (shu > 0) ? shu[5:0] : 6'd0;
-                shl  <= (shu < 0) ? -shu[5:0] : 6'd0;
-                hr   <= (RND && shu > 0) ? (34'sd1 <<< (shu - 1)) : 34'sd0;
+                dd_l <= dd_now;
+                p_l  <= p_in;
+                nl_l <= nlms_en;
+                k0_l <= nlms_k0;
+                u_old <= u[L-1];
                 u[0] <= r_in;
                 for (k = 1; k < L; k = k + 1) u[k] <= u[k - 1];
                 for (k = 0; k < L; k = k + 1) begin
                     wm[k] <= coef(acc[k]);
                     if (freeze_now) wf[k] <= coef(acc[k]);
                 end
+            end
+
+            // k+1 .. k+5: NLMS power and the update shift
+            if (stg[0]) begin
+                sqn <= u[0] * u[0];
+                sqo <= u_old * u_old;
+            end
+            if (stg[1]) pw <= pw + {4'd0, sqn} - {4'd0, sqo};
+            if (stg[2]) kk_r <= (pw == 36'd0) ? {1'b0, k0_l} : pow2k(pw);
+            if (stg[3]) pe <= !nl_l ? p_l : (pe_s < 0) ? 4'd0 : (pe_s > 15) ? 4'd15 : pe_s[3:0];
+            if (stg[4]) begin
+                shr  <= (shu > 0) ? shu[5:0] : 6'd0;
+                shl  <= (shu < 0) ? -shu[5:0] : 6'd0;
+                hr   <= (RND && shu > 0) ? (34'sd1 <<< (shu - 1)) : 34'sd0;
             end
 
             // k+1: products
@@ -211,13 +257,14 @@ module lms_rx_syn #(
                 yf <= yf_r;
                 ea <= esat(d_l, ya_r);
                 ef <= esat(d_l, yf_r);
+                eu <= dd_l ? esat(ya_r[15] ? -16'sd4096 : 16'sd4096, ya_r) : esat(d_l, ya_r);   // decision: y >= 0 -> +1
             end
 
             // k+6: update products with the rounding constant (one DSP48E1 each: multiply + post-adder); nonzero flags
             if (stg[5]) begin
                 for (k = 0; k < L; k = k + 1) begin
-                    tr[k] <= ea * u[k] + hr;
-                    nz[k] <= (ea != 0) && (u[k] != 0);
+                    tr[k] <= eu * u[k] + hr;
+                    nz[k] <= (eu != 0) && (u[k] != 0);
                 end
             end
 

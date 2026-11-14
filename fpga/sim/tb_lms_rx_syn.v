@@ -21,7 +21,7 @@ module tb_lms_rx_syn;
 
     lms_rx_syn #(.L(16), .B_MUL(B_MUL), .B_ACC(B_ACC), .RND(RND)) dut (
         .clk(clk), .rst(rst), .en(en), .r_in(r_in), .d_in(d_in), .p_in(P[3:0]),
-        .freeze_now(freeze_now), .use_frozen(use_frozen),
+        .freeze_now(freeze_now), .use_frozen(use_frozen), .dd_now(1'b0), .nlms_en(1'b0), .nlms_k0(6'd28), .eu(),
         .ya(ya), .yf(yf), .ea(ea), .ef(ef), .valid(valid), .busy(busy), .stalls(stalls), .updates(updates));
     always #5 clk = ~clk;
 

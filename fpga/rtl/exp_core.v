@@ -1,4 +1,5 @@
-// exp_core.v -- one experiment on the board: rx_chain_syn + payload source + run control.
+// exp_core.v -- one experiment on the board: rx_chain_app + payload source + run control.
+// Application branch: the chain is rx_chain_app with the extension inputs below (all 0 = the original rx_chain_syn).
 //   start (pulse): load the noise seeds and the payload seed, clear the chain (training starts again from w = 0) and run.
 //   The run stops after n_total symbols (n_total = 0: run until 'stop' or the next 'start').  done stays 1 until the next start.
 //   The configuration inputs are used live (mu, S, sigma can change during a run; the seeds are read only at start).
@@ -40,7 +41,21 @@ module exp_core #(
     output wire [31:0]       n_eval, err1, err2, err3,
     output wire [63:0]       sse2, sse3,
     output wire [31:0]       stalls, updates,
-    output wire              dec_valid, dec1, dec2, dec3
+    output wire              dec_valid, dec1, dec2, dec3,
+    // application extension (host_if 'Y'); all off = original design
+    input  wire              x_dd, x_gear, x_fade,
+    input  wire [15:0]       x_pk, x_plen, x_gk, x_gain,
+    input  wire [3:0]        x_pmin, x_pmax,
+    input  wire [8*32-1:0]   x_inc, x_ph0,
+    input  wire              z_nlms,
+    input  wire [6:0]        z_mid,
+    input  wire [23:0]       z_jthr,
+    input  wire [5:0]        z_jsize,
+    input  wire [31:0]       z_jseed,
+    input  wire [5:0]        z_k0,
+    output wire [3:0]        p_cur,
+    output wire [31:0]       switches,
+    output wire [16*32-1:0]  residency
 );
     reg load;
     wire run, front_en, lfsr_bit;
@@ -51,14 +66,18 @@ module exp_core #(
 
     payload_lfsr u_pay (.clk(clk), .load(load), .seed(pay_seed), .en(front_en && run && !pay_mode), .bit_out(lfsr_bit));
 
-    rx_chain_syn #(.B_MUL(B_MUL), .B_ACC(B_ACC), .RND(RND)) u_chain (
+    rx_chain_app #(.B_MUL(B_MUL), .B_ACC(B_ACC), .RND(RND)) u_chain (
         .clk(clk), .rst(rst), .load(load), .seeds(seeds), .run_en(run_en), .clr_cnt(clr_cnt),
         .bit_in(pay_mode ? pay_bit : lfsr_bit),
         .static_mode(static_mode), .c_lo(c_lo), .c_hi(c_hi), .S(S), .sigma_q(sigma_q), .p_in(p_in), .n_t(n_t),
         .sym_idx(sym_idx), .sym_done(sym_done), .front_en_o(front_en), .run(run),
         .o_r(), .o_d(), .o_ya(), .o_yf(), .o_ea(), .o_ef(),
         .n_eval(n_eval), .err1(err1), .err2(err2), .err3(err3), .sse2(sse2), .sse3(sse3), .stalls(stalls), .updates(updates),
-        .dec_valid(dec_valid), .dec1(dec1), .dec2(dec2), .dec3(dec3));
+        .dec_valid(dec_valid), .dec1(dec1), .dec2(dec2), .dec3(dec3),
+        .dd_en(x_dd), .pilot_k(x_pk), .pilot_len(x_plen), .gear_en(x_gear), .p_min(x_pmin), .p_max(x_pmax), .g_k(x_gk),
+        .fade_sel(x_fade), .sos_inc(x_inc), .sos_ph0(x_ph0), .sos_gain(x_gain),
+        .sos_mid(z_mid), .jump_thr(z_jthr), .jump_size(z_jsize), .jump_seed(z_jseed), .nlms_en(z_nlms), .nlms_k0(z_k0),
+        .p_cur(p_cur), .switches(switches), .residency(residency));
 
     assign tracking = running && run;
 
