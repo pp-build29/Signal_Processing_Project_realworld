@@ -81,3 +81,20 @@ with one it is about 1 in 500."
 - `version: 1` or no answer: power-cycle the board, run PROGRAM_BOARD.bat again.
 - `serial problem ... repeating the run`: harmless, the script retries.
 - Backup: show the saved results in `fpga\host\results\` and the final report.
+
+## Application extension (report Sec. "Application Extension"): L2 + L3 + L5 (737 board runs identical to the model)
+- **M1 speed rating.** nu = v f_c / (c R_s), S = 1/(152 nu), mu rated if S >= S*. Underwater (12 kHz, 2 ksym/s): plain LMS at
+  mu = 2^-6 is rated to ~0.12 m/s -> drifting buoy yes, diver / AUV no (3-10x beyond). Beyond the limit the SMALLEST mu is best.
+- **M2 gearbox.** Threshold rule on |e| (G1) FAILS beyond the limit (goes to 2^-6, the worst; MSE 1.28x best). Kept design G4 =
+  perturb and observe: compare sum |e| of this 16384-symbol block with the last; worse -> reverse; step p by 1. MSE within 7 %
+  (median 2 %) of the best fixed mu at 10/12/14 dB, no SNR knowledge. Cost: no DSP. Trade-off: BER up to 1.8x (3.4x at S=224).
+- **M3 random fading.** 8 sinusoids, 32-bit phase accumulators, 1024-entry cosine table, +-5/8-step hysteresis. Checks:
+  autocorrelation vs J0 within 0.003, crossing rate 0.988 x sqrt(2) nu. Boundary 1.3-1.7x higher nu than the triangle ->
+  application map confirmed within 2x and conservative. BER 3-13x lower at the same nu (moves slower rms, rarely at a ~ 0.9).
+- **M4 decision-directed.** mu = 2^-8: no pilots needed 2-14 dB (<= 1.10x supervised). mu = 2^-6: needs a pilot every 16 symbols
+  (6.25 % overhead) or it can lock onto a wrong solution (12 dB, S=5: 7.9 % BER). K_p = 1 equals supervised exactly (test).
+- **Verification.** All original regressions pass with the extension inside (rx_chain_syn = rx_chain_app with features off);
+  new: 15 RTL cases bit-exact + 3 negative controls that must differ and do; 29 L2 checks.
+- **Board.** Bitstream top_boolean_m12_a16_r1_app1.bit (version 3): 'Y' sets the extension, 'G' reads the gearbox. 52/120 DSP,
+  6218 LUT, WNS +0.177 ns. All 737 board runs = model (M1 27, gearbox 210, fading 108, decision-directed 392). Model only: G1, profile.
+- **Demo:** program app1, then `python speed_rating.py measure --board` (or app_board.py gear --limit 20) live; default bitstream for the switch demo.

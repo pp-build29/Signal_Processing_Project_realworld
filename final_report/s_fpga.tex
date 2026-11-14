@@ -4,11 +4,11 @@
 % Colour rule as in the mid-term report: black = planned in the PPR, blue = new results and calculations.
 % Written with AI assistance (Claude, Anthropic), project decision D-06.
 
-\section{FPGA Implementation and Board Results: P7--P10}
+\section{\nb{FPGA Implementation and Board Results: P7--P10}}
 \label{sec:fpga}
 The PPR planned a fully parallel datapath on the Boolean Board's XC7S50 \cite{realdigitalboard}, verified against the fixed-point model by automated comparison, synthesised at several word lengths and measured on the board with the three receivers running concurrently on one impaired stream (\cref{fig:system}). \nb{All four steps are done. The central result is that the board's counters are \emph{identical} to the bit-true model, not merely close: for eight configurations covering the FPGA step sizes, the variation rates and both channels, every error count, squared-error sum and stall count measured on the board equals the \lvl{L2} value (\lvl{L5} $=$ \lvl{L2}). The \lvl{L2} word-length study of \cref{sec:fxp} therefore also describes this hardware, and the board measurements below are measurements of the designed system, not of an approximation to it.}
 
-\subsection{Architecture (P7)}
+\subsection{\nb{Architecture (P7)}}
 \label{sec:fpgaarch}
 \begin{newtext}
 \noindent\textbf{Symbol timing.} The noise generator (12 LFSRs, sum of uniforms \cite{alfke1996,irwin1927,hall1927}) needs 16 shift steps per sample, so one symbol is processed every 16 clocks: 6.25\,Msymbol/s at 100\,MHz, about $2\times10^7$ evaluated bits in 3\,s of board time. Within a symbol (\cref{fig:fpgatiming}) the front end forms $r[n]$ in two clocks and the LMS core works for ten: coefficients from the accumulators, the 32 filter products, a two-level adder tree, $y$, $e$, the 16 update products, the $\mu$ shift, a limiter, and the accumulator write. The update of symbol $n$ is in the accumulators before symbol $n+1$ starts, so the hardware runs the plain LMS recursion with no adaptation delay ($D=0$); registers were added only \emph{inside} the symbol period, which leaves the algorithm unchanged, never across symbols, which would make it delayed LMS \cite{long1989}. A testbench check enforces this budget; as a negative control, symbols 9 clocks apart are flagged and 3979 of 4000 outputs then differ.
@@ -36,7 +36,7 @@ The PPR planned a fully parallel datapath on the Boolean Board's XC7S50 \cite{re
 \label{fig:fpgatiming}
 \end{figure}
 
-\subsection{RTL verification (P8, \lvl{L3})}
+\subsection{\nb{RTL verification (P8, \lvl{L3})}}
 \label{sec:fpgaver}
 \nb{The behavioural mid-term RTL was rewritten for synthesis with the arithmetic unchanged; its noise generator and PRBS were synthesisable and are used as they were. Every comparison is automated against the \lvl{L2} functions of the mid-term (\cref{tab:fpgaver}); none relies on waveform inspection. Mismatches anywhere in a per-symbol signal or a counter fail a test.}
 
@@ -58,7 +58,7 @@ Top level & two experiments as UART command frames & identical\\
 \label{tab:fpgaver}
 \end{table}
 
-\subsection{Synthesis and timing (P9, \lvl{L4})}
+\subsection{\nb{Synthesis and timing (P9, \lvl{L4})}}
 \label{sec:fpgasyn}
 \nb{The complete design (receivers, noise, UART, board controls) was placed and routed with Vivado~2025.2 at 100\,MHz (\cref{tab:fpgares}). It uses 51 of 120 DSP48E1, against the PPR's estimate of 51 for the datapath and $\approx$54 with the counters: 48 in the two adaptive and frozen filters and the update, one for $\sigma\cdot$noise and two for the squared errors; the channel needs none. Timing is met with positive slack in both builds; the critical path of the 16-bit build is the noise generator's 12-word adder, not the LMS loop. The estimated $F_{\max}$ is $1/(10\,{\rm ns}-{\rm WNS})$, not a measurement at a higher clock.}
 
@@ -88,7 +88,7 @@ $B_{\rm acc}=32$ & 48 & 5080 & 2290 & $+0.97$\,ns & & \\
 
 \nb{\emph{Hardware cost of word length.} (1)~The DSP count is flat at 48 for every $B_{\rm mul}\in\{8,12,16\}$ and $B_{\rm acc}\in\{12,\dots,32\}$, because every product fits one $25\times18$ multiplier. (2)~Flip-flops grow by 32 per accumulator bit (16 accumulators and their update registers). (3)~LUTs are nearly flat up to 26 bits and rise by $\approx$2000 at 32 bits, where the update word no longer fits the DSP post-adder path. (4)~The multiplier width costs nothing measurable. Combined with \cref{sec:fxp}, which found that $B_{\rm acc}\ge16$ with rounding preserves $S^\star_{\rm MSE}$ at all seven FPGA step sizes, the cheapest configuration that preserves tracking is $B_{\rm mul}=12$, $B_{\rm acc}=16$, round to nearest; the 26-bit baseline costs 318 more flip-flops and 26 more LUTs in the complete design, and no DSP. Slack differences of a few hundred picoseconds between neighbouring widths are place-and-route variation, not a trend.}
 
-\subsection{Board measurements (P10, \lvl{L5})}
+\subsection{\nb{Board measurements (P10, \lvl{L5})}}
 \label{sec:board}
 \nb{\emph{Board against model.} For each configuration of \cref{tab:board} the PC sent the seeds, the board ran $N_T=30000$ training symbols and the tracking part, and the PC ran the \lvl{L2} model on the same inputs. All eight counters (symbols, three error counts, two squared-error sums, stalls, updates) agree in every run, for both $B_{\rm acc}=16$ and 26, over 3.4 million symbols per build. This is the strongest available test of the implemented netlist: a single wrong bit anywhere in the datapath would change the squared-error sums.}
 
@@ -127,7 +127,7 @@ $2^{-6}$ & 112 & primary, 6\,dB & 1000k & 82619/33928/21144 & yes\\
 
 \nb{\emph{Image and voice through the board.} For P5's payloads the link was extended: the PC streams the payload bytes at 1\,Mbaud, the board takes them as transmitted bits and returns the decisions of R1, R2 and R3 with their delays removed (0 and $\Delta=2$), pausing symbol generation whenever no payload bit is waiting, which leaves the symbol sequence unchanged. In all 15 runs --- 11 with the $128\times72\times8$-bit image, 4 with the 19.9\,s voice recording --- every returned byte of every receiver equals the bit-true model. The image (10\,dB, $\mu=2^{-8}$) shows the three-receiver story at a glance (\cref{fig:teaser}): R1 loses 2068--2432 pixels whenever the channel moves, R2 251--464, and R3 only 16--89, growing as the channel speeds up; with $\mu=2^{-5}$ at $S=1$ R3 is worse than R2 (992 against 464 pixels), as in simulation (\cref{sec:image}). For the voice (14\,dB, $\mu=2^{-8}$) R3 makes 2, 14 and 43 bit errors in $1.27\times10^6$ at $S=1000$, 28 and 1, with waveform SNR 30.6, 24.6 and 20.9\,dB, against 29.6, 21.7 and 20.0\,dB at \lvl{L1} (\cref{sec:audio}) --- a different noise generator and finite precision, the same ordering; R1 and R2 make about 28\,000 and 1\,500 errors at every rate. Link counters on the board (bytes, framing errors) located an early byte loss in the PC software, which reconfigured the serial port during a transfer; no byte was lost in the final runs.}
 
-\subsection{The mid-term findings re-measured on the board (\lvl{L5}, 100 seeds)}
+\subsection{\nb{The mid-term findings re-measured on the board (\lvl{L5}, 100 seeds)}}
 \label{sec:confirm}
 \nb{The single-seed sweeps above show the trends; to test the findings themselves, the final \lvl{L1} sweep of \cref{sec:p3} was re-run on the board with its frozen grid, rules and seeds: 18 rates and static, the seven FPGA step sizes, $N_T=30000$, whole triangle periods, the same static baseline nodes, seeds 2000--2099, for both channels at the SNRs of \cref{tab:sstar}, and once more with the 26-bit build. The board data (121\,800 runs, $2.5\times10^{10}$ symbols, about 33\,ms per run) went through the mid-term analysis code unchanged; the \lvl{L1} data were restricted to the same step sizes and seeds. Every run checked the evaluated symbol count, and every trajectory was checked against the \lvl{L1} one. Board and \lvl{L1} use different random numbers for the same seed label, so the comparison is statistical; the two builds are compared run by run on identical noise.}
 
@@ -166,7 +166,7 @@ $2^{-11}$ & 224 & 224 & 160 & 224 & 224 & 500\\
 
 \nb{\emph{Not testable on this hardware.} Reacquisition after an abrupt step (the RTL has no step channel), coefficient trajectories (the weights are not read out), decision-directed and pilot-assisted adaptation, half-octave step sizes and the sinusoidal trajectory remain \lvl{L1} results.}
 
-\subsection{Live demonstration on the board}
+\subsection{\nb{Live demonstration on the board}}
 \label{sec:demo}
 \nb{The results above were measured in host mode. Demo mode shows the same behaviour live, without a PC: the switches set the variation rate, $\mu$, Eb/N0 and channel, and the two displays count the errors of R3 and of R2 (or R1) per window of $2^{20}$ tracking symbols, so a count of 1000 is a BER of about $10^{-3}$. For the demonstration a variant of the design adds one switch, SW12, which holds the channel still at its harshest point ($a=0.906$; 0.60 on the control channel) and retrains when it is flipped. The same variant fixes the demo-mode symbol counter, which wrapped after $2^{32}$ symbols (about 11.5 minutes) and silently restarted training. It passes the eight-configuration comparison of \cref{tab:board} unchanged and meets timing (5100 LUTs, 51 DSP slices, WNS $+0.38$\,ns).}
 
@@ -193,7 +193,7 @@ moving, $S=1$ & $\ge$9999 & 7400 & 1500--1700\\
 
 \nb{\emph{Payloads in the demonstration.} The image and voice of \cref{sec:board} can be shown as they pass through the board: the PC draws the received images of R1, R2 and R3 line by line, or plays the receiver selected by a key, and marks each run once the board's bits are found equal to the bit-true model. Recommended settings: the image at 12\,dB, $\mu=2^{-8}$, where the still channel gives an almost perfect image for every receiver (R1 3 wrong pixels, R2 and R3 none) and $S=1000$ gives 1517, 108 and 0 wrong pixels for R1, R2 and R3, so all visible damage is caused by the moving channel; the voice at 14\,dB, $\mu=2^{-8}$, where all three receivers are error-free on the still channel and $S=1000$ gives waveform SNRs of $-8.4$, 5.6 and 30.6\,dB. The board can also equalize a microphone signal in real time; this is a demonstration only (speech is not repeatable) and is not evaluated here.}
 
-\subsection{Significance and limits}
+\subsection{\nb{Significance and limits}}
 \noindent\textbf{Engineering significance.} \nb{(i)~The design question of the PPR, which precision and what hardware a given tracking rate needs, has a measured answer: a 12-bit multiplier word and a 16-bit accumulator with round-to-nearest track as well as the 26-bit baseline, cost 51 DSP slices and about 4.8k LUTs, and close timing at 100\,MHz without delayed LMS. (ii)~The board equals the model, and the full boundary sweep re-measured on the board reproduces every $S^\star_{\rm MSE}$ (\cref{sec:confirm}); the step-size and word-length conclusions of \cref{sec:results14,sec:fxp} therefore hold on the hardware, with the one stated difference in BER below about $10^{-4}$. (iii)~The DSP budget is set by the number of taps and receivers, not by word length; word length is paid for in flip-flops and, above 26 bits, LUTs.}
 
 \noindent\textbf{Limits.} \nb{Below about $10^{-4}$ the hardware BER follows the bounded sum-of-uniforms noise, not Gaussian noise (\cref{sec:confirm}); hardware BER there describes this generator, not a Gaussian channel. The sweeps of \cref{fig:board} use one seed; those of \cref{sec:confirm} use 100. Supervised adaptation only; decision-directed operation and NLMS were not implemented on the board. A live-microphone mode (the board plays the selected receiver on its audio output) is implemented but was not evaluated and is not reported. The bitstream is loaded over JTAG at each power-up. The RTL was written with AI assistance \cite{claude} and reviewed, executed and tested by the team; each module names the team member responsible for it.}

@@ -10,6 +10,36 @@ R1 (no equaliser), R2 (equaliser frozen after training) and R3 (adaptive LMS). T
 channel step (S) the adaptive equaliser needs at each step size μ, first in floating point (L1) and fixed point (L2),
 then in RTL (L3), in Vivado (L4) and measured on a Real Digital Boolean Board (Spartan-7, L5).
 
+## This repository: the version with the real-world extension
+
+This repository holds the **complete project including the real-world application extension** (an underwater
+acoustic link). It starts from the same history as the team repository
+([AniketMoh/Signal_Processing_Project](https://github.com/AniketMoh/Signal_Processing_Project), branch `main` =
+commit `544a7fc`), which stays the version without the extension, and adds the extension on top, so either version
+can be submitted. The work is in this order:
+
+| Step | What | Where |
+|---|---|---|
+| 1. Preliminary report (PPR-22) | research question, plan P1–P10 | `reference/` |
+| 2. Mid-term (P1–P6, tag `midterm-mtr22`) | floating-point and fixed-point simulation, theory | `midterm_mtr-22/`, `docs/` |
+| 3. After the mid-term: FPGA (P7–P10) | bit-exact RTL, synthesis, board measurements, voice and image over the board | `fpga/`, report Sec. 7 |
+| 4. After the mid-term: board confirmation (tag `fpga-board-confirmed`) | the mid-term findings re-measured on the board, live demo | `fpga/host/confirm/`, report Sec. 7.5–7.6 |
+| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board; model, RTL (bitstream v4) and board | report Sec. 9–10, see below |
+
+Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
+`final_report/main.pdf` and `AI_PROMPTS.md` (every prompt given to the AI assistant).
+
+### Real-world extension: where to look
+
+| You want | Go to |
+|---|---|
+| The report section | [`final_report/s_app_ext.tex`](final_report/s_app_ext.tex) (Sec. 10, summary in Table 12) |
+| Bit-true model of the extension | [`fpga/sim/app_lib.py`](fpga/sim/app_lib.py), [`fpga/sim/app_ref.py`](fpga/sim/app_ref.py), tests `fpga/sim/test_app_lib.py` |
+| RTL and its bit-exact tests | `fpga/rtl/rx_chain_app.v`, `mu_ctrl_syn.v`, `sos_fading_syn.v`; `fpga/sim/run_app_chain_tests.py`, `run_top_app_test.py` |
+| Bitstream (version 4) | `fpga/vivado/bitstreams/top_boolean_m12_a16_r1_app2.bit` |
+| Studies and board replays | `fpga/host/speed_rating.py`, `app_study.py`, `hard_sea_study.py`, `nlms_fxp_study.py`, `app_board.py`; results in `fpga/host/results/application/` |
+| Live audio demo (step size chosen on the board) | `fpga/host/live_sea.py`; saved sessions in `fpga/host/results/live_sea/`, each checkable with `python live_sea.py --check <folder>` |
+
 ## Where to start
 
 | You want | Go to |
@@ -43,11 +73,11 @@ Every result in the reports states its level.
 
 ## Branches and tags
 
-- `main` — the complete project (this branch).
+- `main` — in the team repository: the project without the real-world extension.
 - `fpga-implementation` — working branch for the FPGA stage; merged into `main`.
 - Tags mark the milestones: `midterm-mtr22` (mid-term submission), `fpga-board-confirmed` (board re-measurement and live demo).
 
-The underwater/real-world application extension of the submitted final report is developed separately and is not part of this branch.
+- `realworld-extension` (this repository's default branch) — steps 1–4 above plus the real-world extension (step 5).
 
 ## Not in the repository
 
