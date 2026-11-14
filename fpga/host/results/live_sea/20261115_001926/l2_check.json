@@ -1,0 +1,31 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Diver swimming (0.5 m/s), 327600 bytes (41.0 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: Drone at top speed (2.5 m/s), 13600 bytes (1.7 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: Diver gliding (0.3 m/s), 800 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: Drifting buoy (0.1 m/s), 14400 bytes (1.8 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 4: Sensor on a mooring line (0.05 m/s), 1022800 bytes (127.8 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 5: Diver gliding (0.3 m/s), 1200 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 6: Diver swimming (0.5 m/s), 400 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 7: Sensor on a mooring line (0.05 m/s), 179200 bytes (22.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 8: Diver swimming (0.5 m/s), 1200 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 9: Drone at top speed (2.5 m/s), 714000 bytes (89.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 10: Underwater drone (1.5 m/s), 5600 bytes (0.7 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 11: Diver swimming (0.5 m/s), 232400 bytes (29.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 12: Diver gliding (0.3 m/s), 5600 bytes (0.7 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 13: Drifting buoy (0.1 m/s), 1200 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 14: Sensor on a mooring line (0.05 m/s), 6400 bytes (0.8 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 15: Drifting buoy (0.1 m/s), 400 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 16: Diver gliding (0.3 m/s), 22800 bytes (2.9 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 17: Drone at top speed (2.5 m/s), 378800 bytes (47.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 18: Underwater drone (1.5 m/s), 8800 bytes (1.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 19: Diver swimming (0.5 m/s), 4000 bytes (0.5 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 20: Diver gliding (0.3 m/s), 108000 bytes (13.5 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 21: Sensor on a mooring line (0.05 m/s), 138000 bytes (17.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 22: Underwater drone (1.5 m/s), 800 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 23: Drone at top speed (2.5 m/s), 1050000 bytes (131.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}

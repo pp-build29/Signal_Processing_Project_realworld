@@ -1,0 +1,8 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Drifting buoy (0.1 m/s), 143200 bytes (17.9 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}

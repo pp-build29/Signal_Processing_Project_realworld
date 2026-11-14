@@ -1,0 +1,13 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Seabed node, barely moving (0.002 m/s), 22400 bytes (2.8 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: Moored sensor, slow sway (0.005 m/s), 24800 bytes (3.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: Moored sensor, swaying (0.01 m/s), 25200 bytes (3.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: Drifting float (0.02 m/s), 27600 bytes (3.5 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 4: Mooring line in a current (0.05 m/s), 25200 bytes (3.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 5: At the rated speed (0.12 m/s), 25600 bytes (3.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}

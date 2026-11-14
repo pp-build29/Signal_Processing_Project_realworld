@@ -1,0 +1,13 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Mooring line in a current (0.05 m/s), 13200 bytes (1.6 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: Mooring line in a current (0.05 m/s), 17600 bytes (2.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: Mooring line in a current (0.05 m/s), 18000 bytes (2.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: Mooring line in a current (0.05 m/s), 19200 bytes (2.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 4: Mooring line in a current (0.05 m/s), 19200 bytes (2.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 5: Mooring line in a current (0.05 m/s), 17200 bytes (2.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}

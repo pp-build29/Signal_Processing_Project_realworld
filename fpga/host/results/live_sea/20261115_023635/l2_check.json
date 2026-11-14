@@ -1,0 +1,13 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: At the rated speed (0.12 m/s), 234800 bytes (29.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: At the rated speed (0.12 m/s), 234400 bytes (29.3 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: At the rated speed (0.12 m/s), 235200 bytes (29.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: At the rated speed (0.12 m/s), 233200 bytes (29.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 4: At the rated speed (0.12 m/s), 234400 bytes (29.3 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 5: At the rated speed (0.12 m/s), 234400 bytes (29.3 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}

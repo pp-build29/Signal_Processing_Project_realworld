@@ -1,0 +1,46 @@
+{
+ "level": "L5 live session (input not repeatable; every byte checkable against L2 with --check)",
+ "sea": "glassy",
+ "ebn0_db": 30.0,
+ "nlms": false,
+ "harsh": false,
+ "g_K": 16384,
+ "source": "demo_clips/armstrong_small_step.ogg",
+ "runs": [
+  {
+   "platform": "Drifting buoy",
+   "speed": 0.1,
+   "run_idx": 0,
+   "bytes": 143200,
+   "seconds": 17.9,
+   "counters_L5": [
+    1145608,
+    549,
+    0,
+    0,
+    356745807101,
+    79637653438,
+    2061038,
+    18769733
+   ],
+   "wrong_bits": {
+    "r1": 549,
+    "r2": 0,
+    "r3": 0
+   },
+   "per_10k": {
+    "r1": 4.792248603351955,
+    "r2": 0.0,
+    "r3": 0.0
+   },
+   "step_size_share": {
+    "6": 0.4147486033519553,
+    "7": 0.4708449720670391,
+    "8": 0.0715013966480447,
+    "9": 0.028603351955307263,
+    "10": 0.014301675977653631
+   }
+  }
+ ],
+ "date": "2026-11-15 02:00"
+}

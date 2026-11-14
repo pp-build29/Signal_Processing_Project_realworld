@@ -1,0 +1,18 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Mooring line in a current (0.05 m/s), 211200 bytes (26.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: At the rated speed (0.12 m/s), 283600 bytes (35.5 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: At the rated speed (0.12 m/s), 556000 bytes (69.5 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: Mooring line in a current (0.05 m/s), 800 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 4: Moored sensor, slow sway (0.005 m/s), 189600 bytes (23.7 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 5: Moored sensor, slow sway (0.005 m/s), 237200 bytes (29.6 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 6: Mooring line in a current (0.05 m/s), 1200 bytes (0.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 7: At the rated speed (0.12 m/s), 354800 bytes (44.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 8: At the rated speed (0.12 m/s), 10000 bytes (1.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 9: At the rated speed (0.12 m/s), 6400 bytes (0.8 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 10: At the rated speed (0.12 m/s), 2865200 bytes (358.1 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}
