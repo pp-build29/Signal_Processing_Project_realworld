@@ -1,0 +1,32 @@
+PASS  T1 off == mid-term model  p=8 S=28 10.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=None 14.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=5 S=1 8.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=11 S=224 12.0 dB B_acc=16 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=20 14.0 dB B_acc=26 rnd=1  
+PASS  T1 off == mid-term model  p=8 S=20 14.0 dB B_acc=16 rnd=0  
+PASS  T2 profile one segment == triangle S=1  
+PASS  T2 profile one segment == triangle S=5  
+PASS  T2 profile one segment == triangle S=28  
+PASS  T2 profile one segment == triangle S=1000  
+PASS  T2 two segments: slow then fast  (steps in segment 1: 19)
+PASS  T3 gearbox locked at p=6 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=6 == fixed mu  
+PASS  T3 gearbox locked at p=8 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=8 == fixed mu  
+PASS  T3 gearbox locked at p=11 == fixed mu  
+PASS  T3 perturb-and-observe locked at p=11 == fixed mu  
+PASS  T4 decision-directed with K_p = 1 == supervised  
+PASS  T4 negative control: K_p = 2 differs from supervised  (R3 errors 5 vs 5, wrong decisions used 3)
+PASS  T5 static channel -> p settles at p_max = 11  (trace end [11, 11, 11, 11, 11])
+PASS  T5 S = 1 -> p settles at p_min = 6  (trace end [6, 6, 6, 6, 6])
+PASS  T5 residency adds up to the tracking symbols  
+PASS  T5 perturb-and-observe: static channel spends its time at small mu, S = 28 at larger mu (mean p static > S=28 + 1.5)  (mean p: static 9.71, S=28 7.22)
+PASS  T5 perturb-and-observe: p stays in [p_min, p_max] and moves one step per block  
+PASS  T6 same seed -> same trajectory  
+PASS  T6 static during training  
+PASS  T6 range 40..116, mean near 78, clipped < 2 %  (mean 77.9, std 12.7, clipped 0.12 %)
+PASS  T6 autocorrelation follows J0 up to its first zero (max deviation < 0.1)  (max deviation 0.003)
+PASS  T6 mean-crossing rate = sqrt(2) nu within 15 %  (ratio 0.988)
+
+ALL PASS  (31 s)
+exit 0
