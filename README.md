@@ -31,7 +31,7 @@ can be submitted. The work is in this order:
 | 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 2090 board runs identical to the model | report Sec. 9–10, see below |
 
 Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
-`final_report/main.pdf` and the AI prompt record (`prompt_record/prompt_record.pdf`).
+`final_report/main.pdf` and the AI prompt record (`AI_Prompt_Record.pdf`, at the top of the zip).
 
 ### Real-world extension: where to look
 
@@ -54,7 +54,6 @@ Submission package: `fpr-22.zip` holds this repository's code and data, the repo
 | FPGA design, how to build and program the board | [`fpga/README.md`](fpga/README.md) |
 | Board results (L3–L5) | [`fpga/FPGA_RESULTS.md`](fpga/FPGA_RESULTS.md) |
 | Board re-measurement of the mid-term findings | [`fpga/host/results/confirm/CONFIRMATION_REPORT.md`](fpga/host/results/confirm/CONFIRMATION_REPORT.md) |
-| Viva / demo cheat sheet | [`fpga/VIVA_CHEATSHEET.md`](fpga/VIVA_CHEATSHEET.md) |
 | Simulation code and results of the mid-term, by phase | [`midterm_mtr-22/README.txt`](midterm_mtr-22/README.txt) |
 | Project specification and decision log | [`docs/`](docs/) |
 

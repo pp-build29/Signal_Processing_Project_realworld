@@ -3,4 +3,3 @@
 fpga/host/results/payload/custom_*/
 
 __pycache__/
-prompt_record/*.log
