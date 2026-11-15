@@ -63,7 +63,6 @@ Submission package: `fpr-22.zip` holds this repository's code and data, the repo
 |---|---|
 | `reference/` | Preliminary report (PPR-22) and the course project description |
 | `docs/` | Specification, decision log (findings F-1 … F-7), audit, stage notes, misadjustment derivation, L1/L2 results |
-| `figs/` | Plots from the L1 and L2 stages (see `figs/README.md`) |
 | `midterm_mtr-22/` | Mid-term report PDF, its LaTeX source, and all simulation code and results grouped by phase |
 | `fpga/rtl/`, `fpga/sim/` | Synthesisable RTL and the bit-exact regressions against the L2 model |
 | `fpga/vivado/` | Build and programming scripts, timing/utilisation reports, ready bitstreams |

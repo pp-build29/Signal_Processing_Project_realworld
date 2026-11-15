@@ -17,8 +17,7 @@ Team: Pradeep Kumar, Gautam Garg, Bhavyam Shankar, Aniket Mohapatra
       midterm_mtr-22/         the submitted mid-term report and the code and results of phases P1-P6
       fpga/                   the hardware: Verilog (rtl/), simulation and tests (sim/), Vivado scripts, reports and
                               bitstreams (vivado/), and the laptop-side scripts and every board result (host/)
-      docs/                   the team's decision log and specification (DECISIONS.md, PROJECT_SPEC.md, audit notes)
-      figs/                   working figures of the simulation phases
+      docs/                   the team's decision log, specification, frozen configuration and result notes (DECISIONS.md, PROJECT_SPEC.md, ...)
       reference/              the course project description (project.pdf) and our preliminary report (PPR-22.pdf)
       README.md               repository overview;  DEMO.md: how to run the board demonstration
 
