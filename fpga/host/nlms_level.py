@@ -13,9 +13,26 @@ import argparse, json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "sim"))
 import numpy as np
-import realsea_lib as Q
 import l2_ref as R
 import app_lib as A
+import app_ref as X
+
+
+class Q:
+    """The few run helpers this study needs (same conventions as the other board studies)."""
+    NT, PAY_SEED = 30000, 777
+
+    @staticmethod
+    def n_eval_for(S, n):
+        return n if S is None else max(1, round(n / (152 * S))) * 152 * S
+
+    @staticmethod
+    def hw_run(S, seed, kw, n_eval, p, rx=None, ebn0=12.0):
+        """L2: app_ref.chain_ext (the board's receivers, bit-true) with the v5 front end."""
+        ne = Q.n_eval_for(S, n_eval); ntot = Q.NT + ne
+        c = R.triangle_counter(ntot, Q.NT, 40, 116, S)
+        o = dict(X.OFF); o.update(rx or {})
+        return X.chain_ext(ntot, Q.NT, p, ebn0, seed, Q.PAY_SEED, c, rx=o, v5=kw or None)
 
 S, EBN0, N_EVAL, SEEDS = 28, 12.0, 300000, (2000, 2001, 2002)
 LEVELS = [-20, -12, -6, 0, 6, 9, 12]

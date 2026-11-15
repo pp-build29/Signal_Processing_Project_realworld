@@ -7,7 +7,7 @@
 // Differences: real widths (the sigma*noise product is 17 x 20 bits, one DSP48E1) and two clocks per symbol:
 //     edge k (en):   latch bit and counter, sigma*noise product, shift the symbol history, d_q
 //     edge k+1:      sum, round, saturate -> r_q; valid = 1 during the following clock
-// v5 (real-sea effects; bit-exact model fpga/host/realsea_lib.front_end).  With all of them off this is the design above,
+// v5 (real-sea effects; bit-exact model fpga/sim/app_lib.front_end_v5).  With all of them off this is the design above,
 // bit for bit and clock for clock; with them on the timing is also unchanged:
 //     sig  = 65536*x[n] + rest,  rest = 512*c*x[n-1] + H2Q*x[n-2] + 2*ex_h*x[n-ex_d]
 //            (extra arrival: ex_d = 1..63, 0 = none; ex_h in units of 2^-15; x[n-ex_d] = 0 before the first symbol)

@@ -24,7 +24,7 @@ can be submitted. The work is in this order:
 | 2. Mid-term (P1–P6, tag `midterm-mtr22`) | floating-point and fixed-point simulation, theory | `midterm_mtr-22/`, `docs/` |
 | 3. After the mid-term: FPGA (P7–P10) | bit-exact RTL, synthesis, board measurements, voice and image over the board | `fpga/`, report Sec. 7 |
 | 4. After the mid-term: board confirmation (tag `fpga-board-confirmed`) | the mid-term findings re-measured on the board, live demo | `fpga/host/confirm/`, report Sec. 7.5–7.6 |
-| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and real-sea effects (deep fading, impulses, late arrivals; DFE/AGC in floating point), NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 3938 board runs identical to the model | report Sec. 9–10, see below |
+| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 2090 board runs identical to the model | report Sec. 9–10, see below |
 
 Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
 `final_report/main.pdf` and `AI_PROMPTS.md` (every prompt given to the AI assistant).
@@ -36,9 +36,9 @@ Submission package: `fpr-22.zip` holds this repository's code and data, the repo
 | The report section | [`final_report/s_app_ext.tex`](final_report/s_app_ext.tex) (Sec. 10, summary in Table 12) |
 | Bit-true model of the extension | [`fpga/sim/app_lib.py`](fpga/sim/app_lib.py), [`fpga/sim/app_ref.py`](fpga/sim/app_ref.py), tests `fpga/sim/test_app_lib.py` |
 | RTL and its bit-exact tests | `fpga/rtl/rx_chain_app.v`, `mu_ctrl_syn.v`, `sos_fading_syn.v`; `fpga/sim/run_app_chain_tests.py`, `run_top_app_test.py` |
-| Bitstreams | `fpga/vivado/bitstreams/top_boolean_m12_a16_r1_app3.bit` (version 5, current: everything below), `..._app2.bit` (version 4) |
+| Bitstreams | `fpga/vivado/bitstreams/top_boolean_m12_a16_r1_app3.bit` (version 5, current: everything below, plus a programmable gain stage), `..._app2.bit` (version 4) |
 | Studies and board replays | `fpga/host/speed_rating.py`, `app_study.py`, `hard_sea_study.py`, `nlms_fxp_study.py`, `app_board.py`; results in `fpga/host/results/application/` |
-| Real-sea effects (v5): studies, board replay, figure | `fpga/host/realsea_study.py`, `realsea_board.py`, `realsea_plot.py`; results `fpga/host/results/application/realsea_*` |
+| NLMS against an unknown signal level (v5): board study, voice demo | `fpga/host/nlms_level.py`, `nlms_audio.py`; results `fpga/host/results/application/nlms_level.json`, `fpga/host/results/payload/nlms_level_audio/` |
 | Live audio demo (step size chosen on the board) | `fpga/host/live_sea.py`; saved sessions in `fpga/host/results/live_sea/`, each checkable with `python live_sea.py --check <folder>` |
 
 ## Where to start
