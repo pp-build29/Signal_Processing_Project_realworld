@@ -1,0 +1,24 @@
+gear: 4200 runs
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+gear: 200/4200 runs on the board, 38 s, about 763 s left
+gear: 400/4200 runs on the board, 76 s, about 726 s left
+gear: 600/4200 runs on the board, 115 s, about 688 s left
+gear: 800/4200 runs on the board, 153 s, about 650 s left
+gear: 1000/4200 runs on the board, 191 s, about 612 s left
+gear: 1200/4200 runs on the board, 230 s, about 574 s left
+gear: 1400/4200 runs on the board, 268 s, about 536 s left
+gear: 1600/4200 runs on the board, 306 s, about 498 s left
+gear: 1800/4200 runs on the board, 344 s, about 459 s left
+gear: 2000/4200 runs on the board, 383 s, about 421 s left
+gear: 2200/4200 runs on the board, 421 s, about 383 s left
+gear: 2400/4200 runs on the board, 459 s, about 344 s left
+gear: 2600/4200 runs on the board, 497 s, about 306 s left
+gear: 2800/4200 runs on the board, 536 s, about 268 s left
+gear: 3000/4200 runs on the board, 574 s, about 230 s left
+gear: 3200/4200 runs on the board, 612 s, about 191 s left
+gear: 3400/4200 runs on the board, 650 s, about 153 s left
+gear: 3600/4200 runs on the board, 689 s, about 115 s left
+gear: 3800/4200 runs on the board, 727 s, about 77 s left
+gear: 4000/4200 runs on the board, 765 s, about 38 s left
+gear: 4200/4200 runs on the board, 803 s, about 0 s left
+model check: 126 random runs re-run on the bit-true model (16 workers)
