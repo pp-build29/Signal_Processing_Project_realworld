@@ -1,0 +1,63 @@
+{
+ "level": "L5 board, every byte compared with L2",
+ "speed_mps": 0.1,
+ "nu": 0.0004,
+ "S_triangle": 16,
+ "ebn0_db": 12.0,
+ "rows": [
+  {
+   "run": "triangle (the rating's channel)",
+   "sea": "tri",
+   "mu": "2^-6",
+   "bit_errors": [
+    18889,
+    1345,
+    140
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 18.72056801640159,
+   "identical_to_L2": true
+  },
+  {
+   "run": "random Jakes fading (M3)",
+   "sea": "jakes",
+   "mu": "2^-6",
+   "bit_errors": [
+    11172,
+    28,
+    28
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 31.954511670223106,
+   "identical_to_L2": true
+  },
+  {
+   "run": "harsh sea with jumps",
+   "sea": "harsh",
+   "mu": "2^-6",
+   "bit_errors": [
+    40848,
+    97,
+    351
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 16.158188891145898,
+   "identical_to_L2": true
+  },
+  {
+   "run": "harsh sea, smaller step",
+   "sea": "harsh",
+   "mu": "2^-8",
+   "bit_errors": [
+    40848,
+    99,
+    31
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 25.485443512528995,
+   "identical_to_L2": true
+  }
+ ],
+ "all_identical": true,
+ "date": "2026-11-15 14:19"
+}

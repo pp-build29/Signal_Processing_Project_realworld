@@ -1,0 +1,69 @@
+{
+ "level": "L5 board, every byte compared with L2",
+ "ebn0_db": 12.0,
+ "clip": "armstrong_small_step.ogg",
+ "rows": [
+  {
+   "sender": "moored sensor",
+   "speed_mps": 0.05,
+   "times_rated": 0.42735042735042733,
+   "S": 33,
+   "mu": "2^-8",
+   "bit_errors": [
+    18880,
+    1655,
+    23
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 28.88798795340554,
+   "identical_to_L2": true
+  },
+  {
+   "sender": "drifting buoy",
+   "speed_mps": 0.1,
+   "times_rated": 0.8547008547008547,
+   "S": 16,
+   "mu": "2^-6",
+   "bit_errors": [
+    18889,
+    1345,
+    140
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 18.72056801640159,
+   "identical_to_L2": true
+  },
+  {
+   "sender": "diver",
+   "speed_mps": 0.5,
+   "times_rated": 4.273504273504273,
+   "S": 3,
+   "mu": "2^-6",
+   "bit_errors": [
+    18943,
+    1426,
+    504
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 12.485513336640409,
+   "identical_to_L2": true
+  },
+  {
+   "sender": "underwater vehicle",
+   "speed_mps": 1.5,
+   "times_rated": 12.82051282051282,
+   "S": 1,
+   "mu": "2^-6",
+   "bit_errors": [
+    18938,
+    1347,
+    759
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 10.859803860398545,
+   "identical_to_L2": true
+  }
+ ],
+ "all_identical": true,
+ "date": "2026-11-15 13:52"
+}

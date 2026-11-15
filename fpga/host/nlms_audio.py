@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--file", default=os.path.join(HERE, "demo_clips", "armstrong_small_step.ogg"))
     ap.add_argument("--seconds", type=float, default=12.0)
     ap.add_argument("--play", action="store_true"); ap.add_argument("--out", default=None); ap.add_argument("--port")
+    ap.add_argument("--step", action="store_true", help="pause before each run (presentation mode); play each result after it")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     seg = RP.load_clip(a.file, a.seconds).astype(np.uint8).tobytes()
@@ -49,8 +50,32 @@ def main():
     if ident["version"] < 5:
         raise SystemExit("needs the version-5 bitstream (app3)")
     wavfile.write(os.path.join(OUT, "original.wav"), 8000, np.frombuffer(seg, np.uint8))
+    sd = dev = None
+    if a.play:
+        import sounddevice as sd
+        dev = RP.pick_device(sd, a.out, "out") if a.out else None
+
+    view = None
+    if a.step:
+        from demo_view import View, wait_enter
+        view = View("NLMS against an unknown signal level -- on the FPGA")
+    from demo_view import play_audio
+
+    def play(name):
+        if sd is not None:
+            play_audio(sd, os.path.join(OUT, name + ".wav"), dev, view, name)
+
+    print(f"Triangle channel S = {S}, SNR 12 dB (signal and noise scaled together), mu = 2^-{P_MU} for both receivers, "
+          f"noise seed {SEED}", flush=True)
+    if a.step:
+        wait_enter("Press Enter to play the original clip... ", view); play("original")
     rows, all_ok = [], True
     for name, gdb, rx in CASES:
+        if a.step:
+            what = ("the level the receivers were tuned for" if gdb == 0 else
+                    f"the whole received signal {gdb} dB louder (sender closer); the receiver is not told")
+            print(f"\n=== {'NLMS' if rx else 'LMS'} at {gdb:+d} dB ===\n  {what}", flush=True)
+            wait_enter("Press Enter to run it on the board... ", view)
         kw, ebn0, g = level_kw(gdb)
         vf, wf = P.v_from(kw)
         for f in (wf, vf, P.z_from(rx, None), P.ext_from_rx(rx, None)):
@@ -65,19 +90,23 @@ def main():
         wavfile.write(os.path.join(OUT, name + ".wav"), 8000, np.frombuffer(r3, np.uint8))
         print(f"{name:14s} level {gdb:+d} dB {row['receiver']:4s}: bit errors {e} of {row['bits']} ({row['ber']:.1e}), "
               f"audio SNR {row['audio_snr_db']:.1f} dB, board == L2: {same}", flush=True)
+        if a.step:
+            ee = [RP.bit_errors(x, seg) for x in (r1, r2, r3)]
+            view.show(seg, r3, f"{'NLMS' if rx else 'LMS'} at {gdb:+d} dB  (mu = 2^-{P_MU})",
+                      f"Triangle channel S = {S}, SNR 12 dB; the received signal and noise are {gdb:+d} dB from the level the "
+                      f"receivers were tuned for.  Audio SNR of what you hear: {row['audio_snr_db']:.1f} dB",
+                      ee, row["bits"], same, labels=("R1", "R2", "NLMS" if rx else "LMS"))
+            play(name)
     for f in (P.v_frame(), P.z_frame(), P.ext_frame()):
         b.s.write(f)
     b.s.flush()
     json.dump(dict(level="L5 board (bitstream v5), every byte compared with L2", clip=os.path.basename(a.file), S=S,
                    ebn0_db=12.0, rows=rows, all_identical=all_ok, date=time.strftime("%Y-%m-%d %H:%M")),
               open(os.path.join(OUT, "summary.json"), "w"), indent=1)
-    if a.play:
-        import sounddevice as sd
-        dev = RP.pick_device(sd, a.out, "out") if a.out else None
+    print("ALL IDENTICAL TO THE MODEL" if all_ok else "SOME DIFFER", flush=True)
+    if a.play and not a.step:
         for name in ["original"] + [c[0] for c in CASES]:
-            fs, x = wavfile.read(os.path.join(OUT, name + ".wav"))
-            print("playing", name, flush=True)
-            sd.play((x.astype(np.float32) - 128) / 128, fs, device=dev); sd.wait(); time.sleep(1.0)
+            play(name)
 
 
 if __name__ == "__main__":

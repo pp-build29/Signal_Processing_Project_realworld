@@ -39,11 +39,11 @@ JOURNEY = [("Sensor on a mooring line", 0.05), ("Drifting buoy", 0.10), ("Diver 
            ("Diver swimming", 0.50), ("Underwater drone", 1.50), ("Drone at top speed", 2.50)]
 SEA = {"calm": 14.0, "moderate": 12.0, "rough": 10.0, "stormy": 8.0}
 SRC = ("orig", "none", "standard", "smart")
-NAMES = {"orig": "Original (what was sent)", "none": "No echo correction", "standard": "Standard modem (fixed setting)",
-         "smart": "Smart modem (self-tuning, our design)"}
+NAMES = {"orig": "Original (what was sent)", "none": "R1: no equalizer", "standard": "R3, fixed step size 2^-6",
+         "smart": "R3 + gearbox (chooses its step size)"}
 COL = {"orig": "#333333", "none": "#9e9e9e", "standard": "#e8710a", "smart": "#1a73e8"}
-SHORT = {"orig": "original", "none": "no echo correction", "standard": "standard modem", "smart": "smart modem (ours)"}
-REACT = {6: "very\nquick", 7: "quick", 8: "medium", 9: "steady", 10: "calm", 11: "very\ncalm"}
+SHORT = {"orig": "original", "none": "R1: no equalizer", "standard": "R3, fixed 2^-6", "smart": "R3 + gearbox"}
+REACT = {6: "2^-6", 7: "2^-7", 8: "2^-8", 9: "2^-9", 10: "2^-10", 11: "2^-11"}
 BLOCK = 2000                                    # clarity is measured over 0.25 s pieces
 CAP = 45.0                                      # clarity shown for a piece with no wrong bits
 FS = 8000
@@ -137,7 +137,7 @@ class Screen:
         sp = [v for _, v in stages]
         ax.step(self.t_stage, sp + [sp[-1]], where="post", color="#333", lw=2)
         ax.axhline(RATED, ls="--", color=COL["standard"], lw=1.2)
-        ax.text(T, RATED * 1.12, f"fastest the standard modem can handle ({RATED} m/s)", color=COL["standard"],
+        ax.text(T, RATED * 1.12, f"rated speed of R3 at fixed 2^-6 ({RATED} m/s)", color=COL["standard"],
                 ha="right", va="bottom", fontsize=9)
         ax.set_yscale("log"); ax.set_ylim(0.03, 9)
         ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:g}"))
@@ -177,7 +177,7 @@ class Screen:
         # wrong bits in this stretch
         ax = self.ax_err = fig.add_subplot(gs[2, 0])
         self.bars = ax.barh([2, 1, 0], [0.05] * 3, color=[COL[s] for s in SRC[1:]], height=0.6)
-        ax.set_yticks([2, 1, 0]); ax.set_yticklabels(["no echo\ncorrection", "standard\nmodem", "smart\nmodem"])
+        ax.set_yticks([2, 1, 0]); ax.set_yticklabels(["R1", "R3\nfixed 2^-6", "R3 +\ngearbox"])
         ax.set_xscale("log"); ax.set_xlim(0.05, 2000)
         ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
         ax.set_xlabel("wrong bits per 10,000 received")
@@ -199,13 +199,13 @@ class Screen:
         self.gbars = ax.bar(range(len(ps)), [0] * len(ps), color=COL["smart"], width=0.65)
         ax.set_xticks(range(len(ps))); ax.set_xticklabels([REACT[p] for p in ps], fontsize=9)
         ax.set_ylim(0, 115); ax.set_yticks([0, 25, 50, 75, 100]); ax.set_ylabel("% of the time")
-        ax.set_title("Smart modem's reaction setting", loc="left", fontsize=11)
+        ax.set_title("R3 + gearbox: step size it chooses", loc="left", fontsize=11)
         self.g_txt = ax.text(0.02, 0.95, "", transform=ax.transAxes, ha="left", va="top", fontsize=9, color="#333")
 
         # buttons
         from matplotlib.widgets import Button
         self.btns = []
-        lab = {"orig": "0  original", "none": "1  no correction", "standard": "2  standard modem", "smart": "3  smart modem"}
+        lab = {"orig": "0  original", "none": "1  R1", "standard": "2  R3 fixed 2^-6", "smart": "3  R3 + gearbox"}
         for i, s in enumerate(SRC):
             bax = fig.add_axes([0.075 + 0.13 * i, 0.012, 0.12, 0.042])
             bt = Button(bax, lab[s], color=COL[s], hovercolor="#ccc")
@@ -289,20 +289,20 @@ class Screen:
             for i, p in enumerate(REACT):
                 self.gbars[i].set_height(100 * g["residency"].get(p, 0) / tot)
             top = max(g["residency"], key=g["residency"].get)
-            self.g_txt.set_text(f"mostly '{REACT[top].replace(chr(10), ' ')}' in this stretch\n"
-                                f"(standard modem: always 'very quick')")
+            self.g_txt.set_text(f"mostly {REACT[top]} in this stretch\n"
+                                f"(R3 fixed: always 2^-6)")
         # status
         name, v = self.stages[k]
         ratio = v / RATED
-        lim = (f"echoes change {ratio:.0f}x faster than the\nstandard modem can follow" if ratio >= 1.5 else
-               "within the standard modem's limit" if ratio <= 1 else "just past the standard modem's limit")
+        lim = (f"echoes change {ratio:.0f}x faster than the\nrated speed of R3 at 2^-6" if ratio >= 1.5 else
+               "within the rated speed of R3 at 2^-6" if ratio <= 1 else "just past the rated speed of R3 at 2^-6")
         kp, mode, fr = self.prog
         if self.error:
             board = f"board: ERROR {self.error[:60]}"
         elif self.done:
             board = "board: all stretches sent"
         else:
-            board = f"board: stretch {kp + 1}/{len(self.stages)}, {mode} modem, {100 * fr:.0f} %"
+            board = f"board: stretch {kp + 1}/{len(self.stages)}, {'R3 fixed 2^-6' if mode == 'standard' else 'R3 + gearbox'}, {100 * fr:.0f} %"
         if pos == 0 and self.ready == 0:
             heard_line = "first stretch is going through the board ..."
         else:
@@ -335,8 +335,8 @@ def save_run(scr, outdir, meta):
     scr.fig.savefig(os.path.join(outdir, "screen.png"), dpi=110)
     print("saved:", outdir)
     for r in rows:
-        print(f"  {r['stretch']:26s} {r['speed_m_s']:4.2f} m/s  wrong bits per 10,000: none {r['none']['per_10k']:7.1f}  "
-              f"standard {r['standard']['per_10k']:6.2f}  smart {r['smart']['per_10k']:6.2f}   clarity dB: "
+        print(f"  {r['stretch']:26s} {r['speed_m_s']:4.2f} m/s  wrong bits per 10,000: R1 {r['none']['per_10k']:7.1f}  "
+              f"R3 fixed 2^-6 {r['standard']['per_10k']:6.2f}  R3+gearbox {r['smart']['per_10k']:6.2f}   clarity dB: "
               f"{r['none']['clarity_db']:5.1f} / {r['standard']['clarity_db']:5.1f} / {r['smart']['clarity_db']:5.1f}")
 
 
@@ -374,6 +374,12 @@ def main():
         if ident["version"] < 3:
             raise SystemExit("the board has no application extension (version < 3): program "
                              "vivado/bitstreams/top_boolean_m12_a16_r1_app1.bit first")
+        import protocol as PR                                      # settings of other demos persist until reset: clear them
+        if ident["version"] >= 4:
+            b.s.write(PR.z_frame())
+        if ident["version"] >= 5:
+            b.s.write(PR.v_frame())
+        b.s.flush(); time.sleep(0.05)
         base = os.path.splitext(os.path.basename(a.clip))[0]
         label = {"armstrong_small_step": "Neil Armstrong's voice (NASA, public domain)",
                  "humpback_whale_alaska": "humpback whale song (NOAA, public domain)"}.get(base, base)

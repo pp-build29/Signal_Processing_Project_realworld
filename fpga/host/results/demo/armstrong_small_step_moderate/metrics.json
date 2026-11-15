@@ -7,7 +7,7 @@
   "B_MUL": 12,
   "B_ACC": 16,
   "RND": 1,
-  "version": 3
+  "version": 5
  },
  "carrier_hz": 12000.0,
  "symbol_rate": 2000.0,
@@ -15,7 +15,7 @@
  "rated_speed_m_s": 0.12,
  "standard_mu": "2^-6",
  "smart": "gearbox mu 2^-6..2^-11, block 4096 symbols, start 2^-8",
- "date": "2026-11-14 20:28",
+ "date": "2026-11-15 14:10",
  "stretches": [
   {
    "stretch": "Sensor on a mooring line",
