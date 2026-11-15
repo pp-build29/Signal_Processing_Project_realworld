@@ -2199,3 +2199,123 @@ The later prompts of this session, verbatim and in order:
     [answer to the assistant's question which improvements to make before the deadline:] do all 5 overnight, fpga is
       connected i am sleeping so dont ask permisson and all just do it
     do hardware verification also, just complete all tasks
+
+**Same session, continued on 15 Nov 2026 (after the overnight work), verbatim and in order:**
+
+    can you play the live demo and tell me what to expect for different settings and how to explain it
+    input from earbuds and output on laptop and dont analyse the previous one
+    what changes you made to after the prompt when i slept
+    so you are saying that the audio is processed throgh rms and all in software but not in hardware
+    can you play the rls audio and the fpga processed lms audio
+    okkay fine ,can  you now explain me difference between functioning of RLS and LMS
+    forget all these , what were the extension mentioned in the midterm report and what we have done to achieve them
+    so other extension other than these two was mentioned
+    decision-directed operation is what
+    what method we use ddt, pilot one or training one
+    okay then what changes we have made in this repo than the original repo
+    so there is no way we can prove the worth of NLMS
+    yes do it on the board and add to report and can we demonstrate it using audio
+    while you do this , i wanna make the repo clean and ready to submit , so can you give me another chat having all the
+      context and content of this chat
+    can you play the nlms and lms demo and tell me what to expect at each step
+    so now list the differences between my repo and aniket's repo from which was the backup
+    can you remove the RLS part completely and give the reason why you included DFE
+    remove that limitation sentence about RLS too and also i wanna hear the improvements the DFE is making in a live audio
+      demo
+    why we can't run DFS on board
+    so if we can't put it on board why it's on the report
+    what is AGC ,blanking and longer filter results
+    wait the real sea problem wasn't processed on board , it only received samples from board
+    when did you add AGC , blanking , longer filters ,DFE during midnight session or ealier
+    okkay , where these changes were made in what repo
+    don't include the DFE part for now ( that means avoid the echo part ) keep the NLMS part and the problem it solves as
+      the NLMS is board verified also , also ask me about any other things which should we add from option B
+    [answers to the assistant's questions: trim option B; keep the speed rating and gearbox, the fading, pilots and harder
+      seas, and live audio; on the v5 bitstream:] but why are you keeping echo in v5 , why are you even keeping v5
+    [answer to the assistant's question:] keep v5, report gain only
+    [answers to the assistant's questions: keep the generic DFE mentions; leave today's live sessions out; nothing more to
+      remove]
+    now we need our demo to which starts with option A and goes to option B (without change in the essence of the midterm
+      report and our research question ) how should we present it , so you organise the work such that transistion feel
+      smooth and also if any further more test conditions are there to be test please tell , we can as we have plenty of
+      time
+    okay start from 1 as if it were viva day , what should we say at each stage , say to me at what time should we change
+      the settings and all
+    look everything worked as expected
+    it worked, go to stage 4
+    bit errors for R3 reached about 1500 wheras R2 is at about 400 , for earlier runs R3>R2 but not for this last one ,
+      one more thing , bit count on fpga is not exactly same as that shown on live window (though they closer but there
+      is 10 percent error
+    but we what we demonstrated in step 5 , you only give results that's not a demo
+    for stage 5 I should know the settings before each and also should what to expect in each run , so tell in that sense
+    i need to perform it manually by myself
+    what are we exactly trying to convey in stage 5
+    how can our model track a fast moving vehicle
+    go to stage 6
+    what was stage 6 exactly
+    but i didn't hear any sound on my pc
+    it worked, go to stage 7
+    btw what was the difference between stage 5 and 6 conclusions, also we changed names from smart modem and all after
+      stage 5
+    yes change the labels, then go to stage 8
+    can what are all stages and what it stage concludes from 1 to end
+    go to stage 9
+    how to verify it i didn't even hear any audio or real time graph on screen , how to identify it runing on board, also
+      shouldn't we include nlms test before sea test
+    while working with NLMS stage what the left and right display of fpga showing
+    why R2 doesn't shoot up for 9dB lms case
+    now next next stage
+    look i will send the audio when you ask and you change between the settings as you told from 22 to 24.15 item , give
+      timestamps so that i can see changes happening in real time on graphs
+    one doubt regarding the live run is that i heard a lot of echo and also for most time the ber was 0 except for the
+      last few secons
+    yes do that
+    now that most part of this project is done i need a separate terminal knowing the contxt of this file , so that i can
+      make the prompt file more smoother for the examinee to check
+    commit this live mode also and it's analysis , also give 2 commands and all (such that any unknown person who opens
+      it for the first may be able to run it
+    also one more before updating the final report did we need more sample before establishing the conclusions that too on
+      the various cases that we have explored after that 1500 seed , we have numerous parameters changing , so before
+      writting anything shouldn't we have more tested sample space
+    [answers to the assistant's questions: more seeds for M2 gearbox, M3 + harder seas, NLMS level and M4 pilots; replace
+      the old values with the new ones]
+    run the remaining seed studies and update the report
+    notify me when you are done with it , also push everything to github then
+    how much time is left for the seed studies
+    is the chat we are doing here is stored somewhere
+    is github seeing all this
+    can you open a file from downloads folder on my pc
+    can you read the latest downloaded zip file
+    my pc switched off , can you regain the work
+    [pasted the assistant's previous answer, then:] now we need to divide the work among four person ( i hope you remember
+      the name ) also ,so we need work divion among the 4 person (give easiest to Aniket ), also the prompt file which you
+      accessed now , actually during the course of project we use multiply ai at multi[...]ple stages , all prompts were in
+      the same style as in the pdf you can see, so now write the prompt which generated all the contents of the github repo
+      , prompts should be s[...] so the work should be in sequential order, the same level of caution should be there as
+      the in pdf file prompts , each work was checked at every stage , based on your memory , you can add prompts where we
+      suspect smth or eliminated smth which wasn't coping with the theory. ALLL IN ALL , the prompts should be in same
+      fashion as in the pdf file, written by human and whole work should be divided among four. Generate the latex report
+      from starting(already provided ) till the end of project
+    open the prompt record pdf
+    can u make the prompts more descriptive and more technical and remember what each person is doing while writing the
+      prompts and also prompts at the end should lead to the completement of the project
+    closed the viewer, rebuild and open it
+    download it on desktop
+    is the seed work done
+    notify me when the seed studies are done and can we run it on some famous underworld clip (not copyrighted like the
+      armstrong one or on more pic or we can verify some other results more substantially or other method of verification
+    [answer to the assistant's question: run the whale-song demos, the random differential test, the independent SNR
+      check and more images]
+    run this one after the current one finsihes and put everything to the github reop
+    how much time is left for everything
+    remove the names under individual prompt ,make postmidsem prompt more human (add little bit spelling mistake(not on
+      critical terms) also try to make final reports graphs more readible and theory also , and avoid adding unncessary
+      theory references post midsem
+    open the final report pdf
+    updates
+    notify me when everything is pushed
+    how much time is left
+    is there anything which is left now
+    can u open the final report once
+    does the report satisfactorily show all the results and comparision
+    also do 1, 3 and 5 meanwhile

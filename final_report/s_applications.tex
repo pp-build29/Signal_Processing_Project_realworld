@@ -37,7 +37,7 @@
 \label{sec:future}
 \begin{enumerate}\itemsep0pt
 \item \nb{\emph{Random fading.} Replace the triangle controller by a sum-of-sinusoids Doppler generator in RTL \cite{jakes1974} and measure the boundary directly in $f_DT_s$, which tests the map of \cref{fig:appmap}.}
-\item \nb{\emph{Faster adaptation for the high-mobility regime.} RLS \cite{eleftheriou1986} on the same board, reporting tracking gain against hardware cost; 69 of the 120 DSP slices are still free. NLMS \cite{nagumo1967,slock1993} was evaluated and gains at most 3\,\% here (\cref{sec:nlms}).}
+\item \nb{\emph{Faster adaptation for the high-mobility regime.} RLS \cite{eleftheriou1986} on the same board, reporting tracking gain against hardware cost; 63 of the 120 DSP slices are still free with bitstream version 5. NLMS \cite{nagumo1967,slock1993} was evaluated and gains at most 3\,\% here (\cref{sec:nlms}).}
 \item \nb{\emph{A step size that follows the channel.} The optimum step grows with the variation rate (\cref{sec:muopt,sec:theory}); a controller that estimates the rate from the error and selects $\mu$ \cite{haykin2014} would remove the fixed speed rating.}
 \item \nb{\emph{A realisable receiver.} Decision-directed and pilot-assisted adaptation on the board \cite{mazo1980}, with the payload as data rather than as a known reference.}
 \item \nb{\emph{Higher symbol rates.} Beyond the 10-clock update the loop must be pipelined, which turns it into delayed LMS \cite{long1989}; measuring how much tracking that costs is the hardware counterpart of this study.}
