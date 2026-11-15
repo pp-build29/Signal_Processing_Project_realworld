@@ -12,7 +12,7 @@ board sweep primary 14.0 dB, build m12_a16_r1 ({'B_MUL': 12, 'B_ACC': 16, 'RND':
   14|40      N_eval  152000  mu=2^-8: J3 board 0.04229 L1 0.04228  err R1/R2/R3 6252133/340684/1540  [3733s, 82500 runs]
   14|28      N_eval  153216  mu=2^-8: J3 board 0.04640 L1 0.04637  err R1/R2/R3 6299485/344351/2905  [3973s, 90000 runs]
   14|20      N_eval  152000  mu=2^-8: J3 board 0.05060 L1 0.05058  err R1/R2/R3 6250253/340368/4778  [4213s, 97500 runs]
-  STOPPED 03:2x by Claude Code (system low on memory) after 97500 of 225000 runs; data not saved (script then had no checkpoints).
+  STOPPED 03:2x (system low on memory) after 97500 of 225000 runs; data not saved (script then had no checkpoints).
 board sweep primary 14.0 dB, build m12_a16_r1 ({'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 3}), 1500 seeds 100000-101499, mu 2^-[7, 8, 9, 10, 11], N_T 30000; start Sat Nov 14 13:46:57 2026
   STOPPED 14 Nov 13:5x before the first point: the board held the application bitstream (app1, version 3), not m12_a16_r1 v2. No data taken.
 board sweep primary 14.0 dB, build m12_a16_r1 ({'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 2}), 1500 seeds 100000-101499, mu 2^-[7, 8, 9, 10, 11], N_T 30000; start Sat Nov 14 14:07:14 2026

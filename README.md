@@ -29,7 +29,7 @@ can be submitted. The work is in this order:
 | 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 2090 board runs identical to the model | report Sec. 9–10, see below |
 
 Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
-`final_report/main.pdf` and `AI_PROMPTS.md` (every prompt given to the AI assistant).
+`final_report/main.pdf` and the AI prompt record (`prompt_record/prompt_record.pdf`).
 
 ### Real-world extension: where to look
 

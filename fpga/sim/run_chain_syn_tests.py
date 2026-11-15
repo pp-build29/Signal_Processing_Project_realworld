@@ -3,7 +3,6 @@
 # the 26-bit accumulator, the ends of the FPGA mu range, the real N_T = 30000 and the board payload LFSR.
 # Checks: every per-symbol signal (r_q d_q ya yf ea ef) and every counter identical; no symbol-overlap message.
 # Responsible member: Aniket Mohapatra (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage (from fpga/sim):  python run_chain_syn_tests.py
 import os, subprocess, sys
 import l2_ref as R

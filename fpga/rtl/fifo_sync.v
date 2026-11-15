@@ -1,7 +1,6 @@
 // fifo_sync.v -- synchronous FIFO in block RAM.  rd_en with empty = 0 pops one word; dout holds it from the next clock on.
 // 'clear' empties the FIFO.  count = words stored.
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module fifo_sync #(
     parameter W  = 8,
     parameter AW = 12               // depth 2^AW words

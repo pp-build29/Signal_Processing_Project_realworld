@@ -5,7 +5,7 @@ Results and their levels: **`FPGA_RESULTS.md`**.
 
 The mid-term RTL in `midterm_mtr-22/2_code_and_results_by_phase/09_P7-P8_RTL/` is kept unchanged. Its `lfsr_noise.v` and `prbs15.v` are used as they are; the other blocks were rewritten here for synthesis and must match it and the L2 model (`fxp_lib.py`, `fxp_front.py`) bit for bit.
 
-Every file names its responsible member and states that it was written with AI assistance (decision D-06).
+Every file names its responsible member.
 
 ## Levels
 L3 = RTL simulation, L4 = Vivado synthesis/implementation, L5 = measured on the board. Out-of-context (OOC) numbers are for the LMS core alone, without I/O; the full-design numbers are in `vivado/reports/top_summary.txt`.

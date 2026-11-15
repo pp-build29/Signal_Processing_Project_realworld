@@ -10,3 +10,6 @@
 *.fdb_latexmk
 main.pdf
 *.brf
+main_locked_old.pdf
+main_build.*
+main_locked_old.pdf

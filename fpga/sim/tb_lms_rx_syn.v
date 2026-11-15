@@ -1,7 +1,7 @@
 // tb_lms_rx_syn.v -- feeds r.txt and d.txt (one integer per line, s16.12) to lms_rx_syn, one symbol every SPACING clocks,
 // and writes "ya yf ea ef" for every valid output to out_rtl.txt, then a final COUNTERS line.  Level L3.
 // Responsible member: Pradeep Kumar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.  Same file format as tb_lms_rx.v (09_P7-P8_RTL).
+//  Same file format as tb_lms_rx.v (09_P7-P8_RTL).
 `timescale 1ns/1ps
 module tb_lms_rx_syn;
     parameter NSYM    = 4000;

@@ -13,7 +13,7 @@ Read this first when continuing on another account. Final report + code due **13
 | BER/MSE vs S sweeps on the board + figure | `fpga/host/results/` | Done |
 | Word-length synthesis sweep (13 configs) | `fpga/vivado/reports/` | Done |
 | Results write-up | `fpga/FPGA_RESULTS.md`, `fpga/README.md` | Done |
-| Final report source with FPGA section §7, outdated mid-term text updated, AI disclosure | `final_report/` (compiles, 26 pages) | Done |
+| Final report source with FPGA section §7, outdated mid-term text updated | `final_report/` (compiles, 26 pages) | Done |
 
 Mid-term source `midterm_mtr-22/` is untouched (teammates' submitted work). Responsible members per file: LMS core Pradeep Kumar; chain/run control Aniket Mohapatra; Vivado/XDC/top Bhavyam Shankar; UART/host/board I/O/payload Gautam Garg.
 

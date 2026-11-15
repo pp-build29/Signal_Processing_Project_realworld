@@ -14,7 +14,6 @@
 // Flow control: bit_avail = a payload bit is ready; hold = the TX FIFO is nearly full.  exp_core stops making symbols while
 // a payload bit is needed but not available or while hold = 1; the symbols themselves do not depend on when they are made.
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module payload_io #(
     parameter RX_AW   = 12,          // 4096 payload bytes
     parameter TX_AW   = 10,          // 1024 output words (3072 bytes)

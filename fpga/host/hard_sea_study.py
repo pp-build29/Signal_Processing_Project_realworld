@@ -12,7 +12,6 @@
 #   2^-6..2^-11 at S = 1000, 112, 28, 5, 1, 3 seeds.
 #   python hard_sea_study.py [--workers N]   -> results/application/hard_sea_L2.json and a summary on screen
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

@@ -17,7 +17,6 @@
 # channel, tab:sstar): the fastest grid rate at which R3's tracking loss is still below one half.  The triangle is a deterministic
 # one-tap stand-in for random fading, so every rating is an order-of-magnitude statement, not a predicted speed.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

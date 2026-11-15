@@ -3,7 +3,6 @@
 // register bit BEFORE the shift; feedback = bit0 xor bit3 goes into bit 30.  So the host can regenerate the exact payload with
 //     lms_lib.lfsr_bits(n, 31, (31, 28), seed)
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module payload_lfsr (
     input  wire        clk,
     input  wire        load,       // load the start value (must be nonzero; 0 is replaced by 1)

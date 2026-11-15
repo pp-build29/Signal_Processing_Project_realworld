@@ -7,7 +7,6 @@
 #   N4 jump generator seed differs (v4);  N5 NLMS reference exponent differs (v4);
 #   N6 one gain-table entry differs by 1 LSB (v5);  N7 impulse generator seed differs (v5);  N8 extra-arrival delay differs (v5).
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage (from fpga/sim):  python run_app_chain_tests.py [name parts]
 import os, subprocess, sys, time
 import numpy as np

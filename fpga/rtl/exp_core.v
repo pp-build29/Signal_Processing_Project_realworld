@@ -7,7 +7,6 @@
 //   (payload_io.v).  In payload mode no symbol is started while its payload bit is missing or while 'hold' = 1 (output buffer
 //   nearly full); the noise generator simply pauses, so the symbol sequence is the same as without pauses.
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module exp_core #(
     parameter B_MUL = 12,
     parameter B_ACC = 16,

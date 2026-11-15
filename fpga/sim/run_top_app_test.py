@@ -3,7 +3,6 @@
 # + 'G' (gearbox readout).  The report must
 # equal the L2 counters of app_ref.chain_ext exactly, and the gearbox switches and residency must equal the model's.  Level L3.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage (from fpga/sim):  python run_top_app_test.py
 import os, subprocess, sys
 import numpy as np

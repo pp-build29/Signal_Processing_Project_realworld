@@ -1,5 +1,4 @@
 # confirm_analyse.py -- runs the mid-term analysis (sweep_analyse.analyse, unchanged) on the board sweeps and compares with L1.
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # For every board raw file results/confirm/board_<channel>_<snr>_<build>_raw.npz:
 #   * board analysis with the 7 FPGA step sizes                                    -> analysis_board_<...>.json / _log.txt

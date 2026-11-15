@@ -1,6 +1,5 @@
 # confirm_wordlength.py -- paired comparison of the 16-bit and 26-bit accumulator builds on the board (same seeds, same LFSR noise,
 # same payload: the two runs differ only in the accumulator width), primary channel, 16 dB.
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #   python confirm_wordlength.py   -> results/confirm/fig_wordlength_a16_vs_a26.png, wordlength_a16_vs_a26.md
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))

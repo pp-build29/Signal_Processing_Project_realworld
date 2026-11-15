@@ -10,7 +10,6 @@
 #   python seed_study.py summary  (re)compute the summaries from the saved results
 # Options: --port COMx, --check-frac 0.03, --workers 16.   Results: results/application/seeds_<study>.json
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, random, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

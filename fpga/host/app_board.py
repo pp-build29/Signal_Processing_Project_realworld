@@ -8,7 +8,6 @@
 #                                                 settings through 'Z' (results/application/{hard_sea,nlms}_L2.json)
 # Not on the board: G1 (the rejected threshold gearbox, model only) and the speed profile (host mode keeps S fixed in a run).
 # Results: results/application/<study>_L5.json.   Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

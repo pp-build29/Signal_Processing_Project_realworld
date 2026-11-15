@@ -2,7 +2,6 @@
 # Uses the mid-term L2 functions unchanged (lms_lib, fxp_front, fxp_lib); this file only assembles them.  The arithmetic is the
 # one in 09_P7-P8_RTL/code/run_chain_tests.py; the only addition is the board payload, an LFSR x^31 + x^28 + 1 (payload_lfsr.v).
 # Responsible member: Aniket Mohapatra (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import csv, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

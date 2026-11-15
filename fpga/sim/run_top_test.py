@@ -1,7 +1,6 @@
 # run_top_test.py -- end-to-end simulation of top_boolean: 'I', then two 'X' experiments over the UART model; the decoded
 # reports must equal the L2 counters (l2_ref.chain with the payload LFSR) exactly.  Level L3.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage (from fpga/sim):  python run_top_test.py
 import os, subprocess, sys
 import l2_ref as R

@@ -12,7 +12,6 @@
 // Timing of one symbol (clock edges after the noise word is complete): noise latched -> front end (2) -> LMS (10) -> counters;
 // 14 of the 16 clocks, so a symbol is finished before the next noise word arrives.
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module rx_chain_app #(
     parameter B_MUL = 12,
     parameter B_ACC = 16,

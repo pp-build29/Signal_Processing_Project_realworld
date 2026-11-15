@@ -3,7 +3,6 @@
 # board.  Primary channel, triangle at S, 12 dB, 10^6 tracking symbols, fixed mu = 2^-6 .. 2^-11 and the gearbox G4.
 #   python nlms_fxp_study.py   -> results/application/nlms_L2.json, summary on screen
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import os, sys
 import numpy as np
 import app_study as S_

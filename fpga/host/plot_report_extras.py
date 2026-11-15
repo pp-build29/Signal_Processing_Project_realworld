@@ -6,7 +6,6 @@
 # with S*_MSE of the L1 final sweep (primary channel, 16 dB): 112, 28, 10 for mu = 2^-10, 2^-8, 2^-6.  The triangle trajectory
 # is a deterministic stand-in for random fading, so the map is an order-of-magnitude comparison only.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import json, os
 import matplotlib
 matplotlib.use("Agg")

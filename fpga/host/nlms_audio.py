@@ -5,7 +5,6 @@
 #   python nlms_audio.py [--file clip] [--seconds 12] [--play] [--out <speaker name part>]
 # Results: results/payload/nlms_level_audio/ (WAV per case, summary.json).
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

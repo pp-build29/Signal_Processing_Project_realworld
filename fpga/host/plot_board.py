@@ -3,7 +3,6 @@
 #   python plot_board.py            -> results/fig_L5_board_tracking.png (screen version, with a title line)
 #   python plot_board.py --report   -> final_report/figs/board.pdf (print size for the two-column report; the caption carries the title)
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import json, os, sys
 import matplotlib
 matplotlib.use("Agg")

@@ -1,7 +1,6 @@
 # boolean.xdc -- Real Digital Boolean Board (XC7S50-1CSGA324C) pins used by top_boolean.v.
 # Pin numbers copied from Real Digital's Boolean constraints file (realdigital.org/hardware/boolean, "Boolean constraints file").
 # Responsible member: Bhavyam Shankar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 
 set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]

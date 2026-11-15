@@ -18,7 +18,6 @@
 #          --nlms (power-of-two NLMS inside the smart modem), --gk <block length> (gearbox, default 4096), --slow (platforms 0.002..0.12 m/s), --no-play.
 # Saved in results/live_sea/<date_time>/: per run the sent bytes, the three received streams and the step size per byte
 # (session.npz), session.json, screen.png; --check compares every byte and every step size with the L2 model.
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, queue, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

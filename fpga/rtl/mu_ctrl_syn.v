@@ -9,7 +9,6 @@
 // Timing: 'upd' is the LMS valid pulse of a symbol (its update is in the accumulators); p changes on that edge and is used by
 // the next symbol, which starts at least 6 clocks later (16 clocks per symbol, 10 used by the LMS).  No DSP slices.
 // Responsible member: Pradeep Kumar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module mu_ctrl_syn (
     input  wire               clk,
     input  wire               rst,          // synchronous (load): p = p0, block state cleared, counters cleared

@@ -7,7 +7,6 @@
 #   every counter must equal L2.
 #   python nlms_level.py [--no-board] [--port COMx]      -> results/application/nlms_level.json
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

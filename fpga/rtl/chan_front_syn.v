@@ -18,7 +18,6 @@
 //     impulses: a xorshift32 (s ^= s<<13; s ^= s>>17; s ^= s<<5; start imp_seed, 0 -> 1) steps once per symbol from the first
 //            symbol; when the new state has s[23:0] < imp_thr, the noise of that symbol is noise16 << imp_sh.
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module chan_front_syn #(
     parameter H2Q = 6554
 )(

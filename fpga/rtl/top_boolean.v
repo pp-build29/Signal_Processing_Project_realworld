@@ -21,7 +21,6 @@
 // LEDs: LED[11:0] = SW[11:0]; LED12 payload mode; LED13 host mode; LED14 tracking; LED15 training; RGB0 red = audio playing.
 // RGB0: blue = training, green = tracking.   RGB1 (R3 errors per window): green < 100, yellow 100..999, red >= 1000.
 // Level L3 (L4/L5 after implementation).  Responsible member: Bhavyam Shankar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module top_boolean #(
     parameter B_MUL        = 12,
     parameter B_ACC        = 16,

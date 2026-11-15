@@ -4,7 +4,6 @@
 // false byte or flip a bit.  Each bit is decided by a majority of three filtered samples around its middle.
 // ferr pulses for a byte whose stop bit is 0 (framing error; the byte is dropped).
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module uart_rx #(
     parameter CLKS_PER_BIT = 100,
     parameter GLITCH       = 4            // clocks a new input level must persist (40 ns at 100 MHz)

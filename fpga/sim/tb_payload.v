@@ -3,7 +3,6 @@
 // that the playback logic outputs to {DIR}/play.txt.  Fast settings: 16 clocks per UART bit, a decision-word buffer of only
 // 2^TX_AW words (so the output-full pause is exercised), short audio tick and prebuffer.  Level L3.
 // Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 `timescale 1ns/1ps
 module tb_payload;
     parameter CPB    = 16;

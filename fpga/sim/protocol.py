@@ -1,6 +1,5 @@
 # protocol.py -- PC side of the host_if.v command protocol (used by the simulation test and by the board script).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import struct
 
 REPORT_LEN = 48

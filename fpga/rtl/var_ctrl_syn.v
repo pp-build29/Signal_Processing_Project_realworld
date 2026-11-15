@@ -4,7 +4,6 @@
 // Only change: the step test is sc >= S-1 instead of sc == S-1, so that lowering S from the board switches while the counter is
 // running cannot make it miss the comparison (identical sequence for a constant S).
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module var_ctrl_syn (
     input  wire        clk,
     input  wire        rst,          // synchronous: c = c_lo

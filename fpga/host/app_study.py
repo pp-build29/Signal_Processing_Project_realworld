@@ -7,7 +7,6 @@
 # Options: --workers N, --n-eval N.  Results: results/application/<study>_L2.json (level L2: bit-true model of the
 # m12_a16_r1 build; the extension is not on the board yet).  Figures: plot_app.py.
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

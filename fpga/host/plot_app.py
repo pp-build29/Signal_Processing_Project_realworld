@@ -4,7 +4,6 @@
 #   final_report/tab_speedrating.tex  M1 table (rating from S*, measured best mu, BER)
 #   final_report/app_numbers.tex      macros with the numbers quoted in the text (so text and data cannot drift apart)
 # Level L2 (bit-true model of the m12_a16_r1 build).  Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import collections, json, os
 import numpy as np
 import matplotlib

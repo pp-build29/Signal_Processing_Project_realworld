@@ -19,7 +19,6 @@
 #         same channel coefficient counter c (7-bit, a = c/128), integer phase accumulators and a cosine table, so it can be
 #         implemented in RTL exactly as written.
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import os
 import numpy as np
 from numba import njit

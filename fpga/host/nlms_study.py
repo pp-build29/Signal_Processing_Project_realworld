@@ -11,7 +11,6 @@
 # achievable MSE at each rate), and the proxy boundary nu* (rho~ = 0.5, as M3).
 #   python nlms_study.py   -> results/application/nlms_L1.json, summary on screen
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

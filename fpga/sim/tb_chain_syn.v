@@ -1,7 +1,6 @@
 // tb_chain_syn.v -- testbench for rx_chain_syn, same files as tb_chain.v (09_P7-P8_RTL): reads {DIR}/seeds.hex and {DIR}/bits.hex,
 // writes one line per symbol (r_q d_q ya yf ea ef) and a final COUNTERS line to {DIR}/out_chain.txt.  Level L3.
 // Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 `timescale 1ns/1ps
 module tb_chain_syn;
     parameter NSYM   = 6000;

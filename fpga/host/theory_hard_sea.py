@@ -3,7 +3,7 @@
 #   python theory_hard_sea.py   -> results/application/theory_hard_sea.json
 #   python theory_hard_sea.py --seeds20   the 20 seas of seed_study.py sea (sea seeds 1..20), compared with seeds_sea.json
 #                                -> results/application/theory_hard_sea_seeds20.json
-# Level: theory (deterministic computation), compared with L2.   Written with AI assistance (Claude, Anthropic), decision D-06.
+# Level: theory (deterministic computation), compared with L2.
 import json, os, sys, time
 import numpy as np
 import theory_fading as T

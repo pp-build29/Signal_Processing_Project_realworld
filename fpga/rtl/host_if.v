@@ -28,7 +28,6 @@
 //                    checksum(1) = XOR of the 45 bytes after A5 5A.
 // A command whose bytes stop arriving for about 50 ms is discarded.
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module host_if #(
     parameter CLKS_PER_BIT = 100,
     parameter B_MUL = 12,

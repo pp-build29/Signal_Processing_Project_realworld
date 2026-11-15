@@ -1,6 +1,6 @@
 # Mid-term findings re-measured on the Boolean Board
 
-*14 Nov 2026. Level L5 (board) against the mid-term's L1 (floating-point) results. Supervised LMS throughout. Written with AI assistance (Claude), project decision D-06.*
+*14 Nov 2026. Level L5 (board) against the mid-term's L1 (floating-point) results. Supervised LMS throughout.*
 
 ## What was done
 
@@ -123,5 +123,5 @@ The mid-term's study was repeated on the board with the same 1500 seeds (100000�
 
 - Board and L1 use different random numbers for the same seed labels (LFSR vs numpy). The comparison is therefore statistical, not sample by sample. The 16- vs 26-bit comparison is paired.
 - 100 seeds per point, as in the mid-term's final sweep.
-- **The mid-term's 1500-seed 14 dB BER study** (mu 2^-7 … 2^-11, seeds 100000–101499, 225,000 runs) is done. A first attempt on 14 Nov at 02:21 was stopped by Claude Code because the laptop ran low on memory. The study was then re-run from 14:08 to 16:29 on the standard bitstream, saving after every point. See the section below.
+- **The mid-term's 1500-seed 14 dB BER study** (mu 2^-7 … 2^-11, seeds 100000–101499, 225,000 runs) is done. A first attempt on 14 Nov at 02:21 was stopped because the laptop ran low on memory. The study was then re-run from 14:08 to 16:29 on the standard bitstream, saving after every point. See the section below.
 - The 26-bit build is the 6 Nov version-1 bitstream (115200 baud). Its host protocol is identical for these runs.

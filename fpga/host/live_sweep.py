@@ -1,7 +1,6 @@
 # live_sweep.py -- live tracking curve for the viva: short host-mode runs on the Boolean Board over the variation rate S,
 # BER of R1/R2/R3 plotted point by point as the board measures them (level L5, single seed, short runs).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 #   python live_sweep.py                       mu = 2^-8, 10 dB, 2 M symbols per point
 #   python live_sweep.py --mus 6 8 10          overlay R3 for mu = 2^-6, 2^-8, 2^-10

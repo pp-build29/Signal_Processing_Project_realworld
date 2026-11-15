@@ -2,7 +2,6 @@
 // send the K bytes, then wait until W bytes in total have been received.  Every received byte goes to {DIR}/rx.txt.
 // Fast settings for simulation: 16 clocks per UART bit, short debounce.  Level L3.
 // Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 `timescale 1ns/1ps
 module tb_top;
     parameter B_MUL = 12;

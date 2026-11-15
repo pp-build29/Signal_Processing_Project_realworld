@@ -2,7 +2,6 @@
 # Runs repeated payload transfers and reads the board's link counters ('D') before and after each one, so a lost byte can be
 # located: never received by the UART, received with a framing error, or received but not accepted as payload.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage: python diag_link.py [--trials 20] [--bytes 3000] [--gap-ms 0]
 import argparse, os, struct, sys, time
 

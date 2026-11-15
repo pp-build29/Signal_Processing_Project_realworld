@@ -16,7 +16,6 @@
 // 6-clock computation of the following symbol's value (table, sum, gain, rounding, hysteresis, limit: one step per clock
 // so that every stage meets 100 MHz), which is ready long before the next symbol (16 clocks).
 // Responsible member: Pradeep Kumar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module sos_fading_syn #(
     parameter LUT_FILE = "../rtl/cos_lut.hex"
 )(

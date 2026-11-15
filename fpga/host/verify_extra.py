@@ -10,7 +10,6 @@
 #                                    decoded byte compared with the model; a picture grid per image.
 # Results: results/verify/<test>.json (+ PNG).  Options: --port COMx, --workers 8.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, random, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

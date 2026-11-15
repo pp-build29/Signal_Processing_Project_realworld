@@ -2,7 +2,6 @@
 // Boolean Board: buttons and LEDs active high; seven-segment anodes and segments active low (Real Digital reference manual);
 // segment order assumed SEG[0..6] = a..g, SEG[7] = decimal point.
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 
 // debounce: output follows the (synchronised) input after it has been stable for 2^N clocks (N = 20: about 10 ms at 100 MHz)
 module debounce #(

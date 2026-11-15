@@ -8,7 +8,7 @@
 #                  harsh end of the channel range, where the triangle spends 1/3 of its time and the random channel almost none,
 #   * normalisation: each trajectory's proxy is scaled by its own plateau (mu = 2^-10 at S = 1).
 #   python theory_fading.py         -> results/application/theory_fading.json, log on screen
-# Level: theory (deterministic computation), compared with L2.   Written with AI assistance (Claude, Anthropic), decision D-06.
+# Level: theory (deterministic computation), compared with L2.
 import json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

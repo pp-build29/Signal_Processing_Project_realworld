@@ -1,6 +1,5 @@
 # run_board.py -- L5 measurements on the Boolean Board through the host_if.v protocol (USB-UART, 1 Mbaud).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 #   python run_board.py verify     board counters vs the L2 model, count for count, for a set of configurations
 #   python run_board.py sweep      BER of R1/R2/R3 and MSE of R2/R3 against the variation rate S (board only, long runs)

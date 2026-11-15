@@ -1,6 +1,5 @@
 # run_lms_syn_tests.py -- bit-exact regression of fpga/rtl/lms_rx_syn.v against the L2 model (fxp_lib.fxp_receivers).  Level L3.
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Golden vectors are generated exactly as in 09_P7-P8_RTL/code/run_rx_tests.py (same L2 functions, unchanged); the L2 model is
 # imported from a runnable copy of the mid-term package, built once in fpga/sim/build/ from its manifest.csv.

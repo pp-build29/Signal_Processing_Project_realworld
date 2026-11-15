@@ -2,7 +2,6 @@
 # (triangle, speed profile, sum-of-sinusoids) and the extended receivers of app_lib.  With trajectory "triangle" and all
 # receiver features off it is l2_ref.chain exactly (test_app_lib.py T1).
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import numpy as np
 import l2_ref as R
 import app_lib as A

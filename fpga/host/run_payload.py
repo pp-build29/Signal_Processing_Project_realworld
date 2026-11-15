@@ -1,6 +1,5 @@
 # run_payload.py -- audio, image and live-microphone payloads through the Boolean Board (level L5, supervised LMS).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 #   python run_payload.py audio     the P5 voice recording (8 kHz, 8-bit) for the P5 scenarios; board decisions checked against L2
 #   python run_payload.py image     the P5 128x72 8-bit image for the P5 image scenarios; checked against L2

@@ -1,6 +1,5 @@
 # build_top.tcl -- synthesis, implementation and bitstream of top_boolean for the Boolean Board (non-project mode).  Level L4.
 # Responsible member: Bhavyam Shankar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Usage (from fpga/vivado):
 #   vivado -mode batch -nojournal -log build/top.log -source build_top.tcl -tclargs <B_MUL> <B_ACC> <RND> [<tag suffix>]

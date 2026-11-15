@@ -1,7 +1,6 @@
 # demo_view.py -- result window for the step-by-step board demos (speed_demo, nlms_audio, sea_demo, pilot_demo):
 # after each board run it shows the original and the received waveform (samples with a wrong bit in red), the bit errors
 # of R1 / R2 / R3, and whether the board's bytes equal the bit-true model.  Display only.
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import numpy as np
 
 

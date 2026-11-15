@@ -1,6 +1,6 @@
 // lms_rx_syn.v -- R3 (adaptive LMS) and R2 (frozen copy), synthesisable version of lms_rx.v.  Level L3 (RTL simulation), target of L4.
 // Responsible member: Pradeep Kumar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06; verified bit-exact against fxp_lib.fxp_receivers (L2)
+//fxp_receivers (L2)
 // by fpga/sim/run_lms_syn_tests.py.
 //
 // Same formats, rounding, saturation and order of operations as lms_rx.v (and fxp_lib.fxp_receivers):

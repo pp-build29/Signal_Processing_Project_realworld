@@ -7,7 +7,6 @@
 #   --step: before each sender, show its settings and wait for Enter; play each result right after its run.
 # Results: results/payload/speed_demo/ (WAV per sender, summary.json).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

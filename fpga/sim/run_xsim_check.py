@@ -1,7 +1,6 @@
 # run_xsim_check.py -- runs tb_lms_rx_syn in the Vivado simulator (xsim) on vectors made by run_lms_syn_tests.py and checks that
 # the output file is identical to the L2 golden values (so iverilog and xsim agree).  Level L3.
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Usage (from fpga/sim, after run_lms_syn_tests.py):  python run_xsim_check.py [case ...]
 # Vivado location: environment variable VIVADO_BIN, default D:/2025.2/Vivado/bin

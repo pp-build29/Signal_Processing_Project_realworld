@@ -1,5 +1,4 @@
 # confirm_extras.py -- further mid-term claims checked on the board data (static runs of the board sweeps).
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #   1. P1: R1 error floor on static ISI channels (mid-term: 14-20 % at a = 0.91 at every SNR) and the noise-generator effect:
 #      board BER vs exact Gaussian BER vs exact sum-of-12-uniforms (Irwin-Hall) BER of the hardware noise.
 #   2. P1/theory: misadjustment on the control channel, a = 0.60 (c = 77), 14 dB: measured excess MSE / textbook

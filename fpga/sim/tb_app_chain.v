@@ -2,7 +2,6 @@
 // {DIR}/bits.hex -> {DIR}/out_chain.txt) plus {DIR}/sos.hex (8 phase increments, 8 start phases, gain; only with FADE = 1)
 // and {DIR}/out_ext.txt: one line per symbol with the mu in use, and the residency/switch counters at the end.  Level L3.
 // Responsible member: Pradeep Kumar (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 `timescale 1ns/1ps
 module tb_app_chain;
     parameter NSYM   = 6000;

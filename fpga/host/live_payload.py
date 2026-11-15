@@ -8,7 +8,6 @@
 #          audio: --max-seconds (default 20), --save (write the final screen to results/live/),
 #          --play (real time; the chosen receiver on the PC speakers, keys 1/2/3 = R1/R2/R3), --volume, --out
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

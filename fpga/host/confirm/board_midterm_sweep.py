@@ -1,5 +1,4 @@
 # board_midterm_sweep.py -- the mid-term P3/P4 tracking sweep (final_sweep.py, FREEZE-1 grid) re-run on the Boolean Board (level L5).
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Same grid as the L1 sweep: 18 rates S + static, the 7 FPGA step sizes 2^-5..2^-11, N_T = 30000, evaluation over whole triangle
 # periods (n_eval_for, about 152000 symbols), static baselines at the same counter nodes, seeds 2000.. (noise seed + 500000).

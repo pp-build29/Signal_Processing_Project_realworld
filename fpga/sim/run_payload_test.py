@@ -6,7 +6,6 @@
 #   * the played samples are exactly the selected receiver's bytes, in order;
 #   * the output-full pause was exercised (decision buffer of 8 words), and two payload runs follow each other correctly.
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 # Usage (from fpga/sim):  python run_payload_test.py
 import os, subprocess, sys
 import numpy as np

@@ -3,7 +3,6 @@
 # inputs) against rx_chain_syn (the same chain with every extension tied off, i.e. the original design).  Level L4 (chain only,
 # no UART or board I/O).
 # Responsible member: Bhavyam Shankar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Usage (from fpga/vivado):  vivado -mode batch -nojournal -log build/ooc_app.log -source ooc_app.tcl -tclargs rx_chain_app
 # Reports in build/ooc_<top>/ ; a summary line is appended to reports/ooc_app_summary.txt

@@ -5,7 +5,6 @@
 #     smart modem         = R3 with the gearbox, plus the gearbox readout (switches, symbols spent at each mu).
 #   python check_demo.py results/demo/armstrong_small_step_moderate [results/demo/...]      (default: every saved run)
 # Writes l2_check.json next to the run.  Level: L5 board result == L2 model.
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import glob, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 

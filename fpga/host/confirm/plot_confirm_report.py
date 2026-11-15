@@ -1,6 +1,5 @@
 # plot_confirm_report.py -- report figure for the board re-measurement of the mid-term findings -> final_report/figs/confirm.pdf
 # Every number is read from results/confirm (board raw files and the analyses written by confirm_analyse.py).
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #   python plot_confirm_report.py
 import json, os, sys
 from math import comb, factorial

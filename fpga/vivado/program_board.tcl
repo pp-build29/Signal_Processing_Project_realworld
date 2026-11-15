@@ -1,7 +1,6 @@
 # program_board.tcl -- load a bitstream into the Boolean Board over JTAG (volatile: lost at power-off).
 # Usage: vivado -mode batch -nojournal -nolog -source program_board.tcl -tclargs <bitfile>
 # Responsible member: Bhavyam Shankar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 set bit [lindex $argv 0]
 open_hw_manager
 connect_hw_server -allow_non_jtag

@@ -1,7 +1,6 @@
 # ooc_lms_rx_syn.tcl -- out-of-context synthesis + place + route of lms_rx_syn alone on the XC7S50, 100 MHz clock.
 # Gives DSP/LUT/FF use and timing of the LMS core by itself (no I/O buffers, no board).  Level L4 (core only, not the full design).
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 #
 # Usage (from fpga/vivado):
 #   vivado -mode batch -nojournal -log build/ooc.log -source ooc_lms_rx_syn.tcl -tclargs <B_MUL> <B_ACC> <RND>

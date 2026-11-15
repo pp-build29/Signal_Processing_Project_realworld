@@ -11,7 +11,6 @@
 // Application branch: this module is now a wrapper of rx_chain_app.v with every extension off (dd_en = gear_en =
 // fade_sel = 0), so the original regressions also check that the extended chain is unchanged when its features are off.
 // Level L3.  Responsible member: Aniket Mohapatra (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module rx_chain_syn #(
     parameter B_MUL = 12,
     parameter B_ACC = 16,

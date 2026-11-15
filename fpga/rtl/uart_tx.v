@@ -1,6 +1,5 @@
 // uart_tx.v -- UART transmitter, 8N1, LSB first.  CLKS_PER_BIT = f_clk / baud.  'start' with 'data' when ready = 1.
 // Level L3.  Responsible member: Gautam Garg (review, verification, viva)
-// Written with AI assistance (Claude, Anthropic), project decision D-06.
 module uart_tx #(
     parameter CLKS_PER_BIT = 868
 )(

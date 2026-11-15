@@ -6,7 +6,6 @@
 #   T5  gearbox limits: static channel -> settles at p_max; S = 1 -> settles at p_min; residency adds up
 #   T6  sum-of-sinusoids: range, mean, reproducible per seed, autocorrelation close to J0(2 pi nu tau) up to the first zero
 # Responsible member: Pradeep Kumar (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import sys, time
 import numpy as np
 from scipy.special import j0

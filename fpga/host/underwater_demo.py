@@ -17,7 +17,6 @@
 # Options: --port COMx, --sea calm|moderate|rough|stormy, --no-play, --volume, --out <audio device name part>
 # Needs the version-3 bitstream vivado/bitstreams/top_boolean_m12_a16_r1_app1.bit on the board.
 # Saved in results/demo/<clip>_<sea>/: the four sound tracks (wav), metrics.json, the final screen (png), run.npz (replay).
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, queue, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

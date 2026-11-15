@@ -8,7 +8,6 @@
 #   python sea_demo.py [--step] [--play] [--out <speaker name part>] [--seconds 8] [--ebn0 12] [--port COMx]
 # Results: results/payload/sea_demo/ (WAV per run, summary.json).
 # Responsible member: Gautam Garg (review, verification, viva)
-# Written with AI assistance (Claude, Anthropic), project decision D-06.
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
