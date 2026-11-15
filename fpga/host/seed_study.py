@@ -153,6 +153,7 @@ def run_board(study, sp, port):
                   flush=True)
     for f in (P.v_frame(), P.z_frame(), P.ext_frame()):
         send(f)
+    b.s.close()                                                  # free the port before the (long) model check
     return ident
 
 
@@ -338,7 +339,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("study", choices=["gear", "sea", "dd", "level", "summary"])
     ap.add_argument("--port"); ap.add_argument("--check-frac", type=float, default=0.03)
-    ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
+    ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))   # 16 ran out of memory
     ap.add_argument("--resume", action="store_true", help="reuse saved board runs (e.g. after a power cut); only re-check")
     a = ap.parse_args()
     todo = ["gear", "sea", "dd", "level"] if a.study == "summary" else [a.study]

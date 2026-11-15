@@ -1,0 +1,308 @@
+% prompt_record.tex -- EE2000 team 22: AI development prompt record, preliminary report to the end of the project.
+% Build: pdflatex prompt_record.tex (twice).  Same conventions as the team's earlier "AI Development Prompt Record" PDF.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=20mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs,tabularx,enumitem,amsmath,lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{apblue}{HTML}{2A5D9F}
+\definecolor{src}{HTML}{6B6B6B}
+\definecolor{rule}{HTML}{D9D9D9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{rule}\hrule height 0.4pt}}
+\fancyhead[L]{\color{navy}\scriptsize\bfseries EE2000 \;/\; AI PROMPT DEVELOPMENT RECORD}
+\fancyfoot[L]{\color{src}\scriptsize Source-verified and retrospectively drafted material are explicitly distinguished}
+\fancyfoot[R]{\color{src}\scriptsize Page \thepage}
+% one prompt: \pr{number}{title}{source line}{text}
+\newcommand{\pr}[4]{\par\vspace{6pt}\begin{minipage}{\linewidth}{\color{navy}\bfseries\large #1\enspace #2}\\[1pt]
+  {\color{src}\footnotesize #3}\par\vspace{2pt}#4\end{minipage}\par}
+\newcommand{\ok}[1]{\par{\color{apblue}\bfseries\small\hspace*{1.5em}``#1'' -- YES}}
+\newcommand{\phase}[2]{\clearpage{\color{navy}\bfseries\LARGE #1}\par\vspace{4pt}#2\par\vspace{2pt}{\color{rule}\hrule}\vspace{2pt}}
+\newcommand{\VER}{Verbatim documented prompt}
+\newcommand{\RETRO}{Retrospective formulation -- drafted for this record, not sent to an AI}
+\newcommand{\lead}[1]{\textbf{Lead: #1}}
+
+\begin{document}
+{\color{navy}\bfseries\Huge EE2000 \textbar\ AI Development Prompt Record}\par\vspace{4pt}
+{\color{src}\large Project development sequence -- Preliminary, Midterm and Final Reports (team 22)}\par\vspace{8pt}
+
+\textbf{About this record.} This record follows the project from its first scope discussion to the final report and the
+demonstration, in the order the work was done. Every entry carries one of three labels.
+\textbf{Verbatim documented prompt}: the text the team sent to the AI, unchanged (typing errors included), with its source.
+\textbf{Edited from a documented prompt}: a sent prompt shortened or tidied for reading; the original is named.
+\textbf{\RETRO}: a description of a step of the work written in prompt form so that the sequence can be followed; it is
+\emph{not} presented as a message actually sent to an AI. Approvals the team gave to the AI's proposals are shown in blue
+(\emph{-- YES}); they record authorisation, not necessarily execution.
+
+\textbf{Sources.} Preliminary and midterm phases: the uploaded chat histories (\emph{BPSK filtering and LMS project
+enhancement ideas -- Claude.pdf}, \emph{Preliminary report review -- Claude.pdf}); entries P-01 to P-16 and M-01 to M-17 are
+reproduced from the team's earlier edition of this record. Final phase: the Claude Code session logs (sessions
+\texttt{e4e04c87}, 5--8 Nov; \texttt{c04d7d66}, 13 Nov) and the prompt list of session \texttt{c450b65b} (13--15 Nov),
+all collected in \texttt{AI\_PROMPTS.md} in the repository. The log of session \texttt{16fd4a83} (14 Nov) was not kept by the
+tool; its entries are retrospective and point to the commits that hold the work. AI assistant: Claude (Anthropic), through
+claude.ai and Claude Code. The code was written by the AI under the team's direction; the team set the questions, approved
+or rejected every change, ran and checked the experiments, and is responsible for every result (final report, AI usage
+disclosure).
+
+\textbf{Scope.} Project design, algorithm implementation, literature replication, simulation, hardware, verification,
+results and the demonstration. Repository operations, routine status questions (``is it done yet''), tool notifications
+and generic learning exchanges are left out; they remain in \texttt{AI\_PROMPTS.md}.
+
+\vspace{6pt}
+{\color{navy}\bfseries\Large Division of work}\par\vspace{2pt}
+Each member owns the review, verification and viva defence of the files marked ``Responsible member'' with their name in
+the repository, and leads the entries marked with their name below.\par\vspace{3pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}X p{4.2cm}@{}}
+\toprule
+\textbf{Member} & \textbf{Work owned} & \textbf{Main files}\\
+\midrule
+Pradeep Kumar & Research design and theory; LMS core RTL and its bit-exact tests; the application extension (speed rating, gearbox, random and harder seas, decision-directed operation, NLMS and its signal-level study); seed studies; integration of the final report & \texttt{lms\_rx\_syn.v}, \texttt{mu\_ctrl\_syn.v}, \texttt{sos\_fading\_syn.v}, \texttt{app\_lib.py}, \texttt{app\_ref.py}, \texttt{*\_study.py}, \texttt{nlms\_*.py}\\
+Gautam Garg & Board link and host software: UART, payload transport, board-versus-model checks, board sweeps and confirmation, payload and live demonstrations, figures & \texttt{host\_if.v}, \texttt{uart\_*.v}, \texttt{payload\_io.v}, \texttt{run\_board.py}, \texttt{run\_payload.py}, \texttt{*\_demo.py}, \texttt{live\_*.py}\\
+Bhavyam Shankar & FPGA top level, constraints, synthesis and timing closure (L4), bitstreams and board programming, switch demonstration & \texttt{top\_boolean.v}, \texttt{boolean.xdc}, \texttt{build\_top.tcl}, \texttt{program\_board.tcl}\\
+Aniket Mohapatra & Literature review and reference audit; the channel and noise front end and its fixed-point reference (L2), with their tests & \texttt{chan\_front\_syn.v}, \texttt{var\_ctrl\_syn.v}, \texttt{payload\_lfsr.v}, \texttt{l2\_ref.py}, \texttt{tb\_chain\_syn.v}\\
+\bottomrule
+\end{tabularx}}
+
+% =====================================================================================================================
+\phase{Preliminary Report}{\textbf{Development sequence -- retrospective reconstruction.} Numbering reflects a logical design
+progression, not the original message timestamps. All prompts marked ``Retrospective formulation'' were drafted for this
+record and should not be represented as historical AI interactions. (Reproduced from the team's earlier edition.)}
+
+\pr{P-01}{Establish the project scope and hardware limits}{Edited from a documented user prompt; original: BPSK filtering and LMS project enhancement ideas -- Claude.pdf, p.\,1 \;|\; \lead{Pradeep Kumar}}{I have uploaded the project flyer and the Boolean Board details. We are planning a BPSK communication system with LMS channel equalization. We can use the laptop, Boolean Board, switches and push buttons, but no other external devices for the core project. Go through the available hardware and help define a practical scope for the project.}
+
+\pr{P-02}{Review the literature on adaptive channel equalization}{Retrospective formulation based on PPR-22, Related Literature (Section 12) \;|\; \lead{Aniket Mohapatra}}{Start with a literature review on channel equalization using LMS. Cover the basic LMS papers and textbooks, adaptive equalizers in communication systems, and FPGA implementations. For every useful paper, tell me the central result, its assumptions, and exactly how it could contribute to our project. Do not just give a list of references.}
+
+\pr{P-03}{Define the complete BPSK-to-receiver signal chain}{Retrospective formulation based on PPR-22, Sections 3--5 and Figure 1 \;|\; \lead{Aniket Mohapatra}}{Build the overall system model from scratch: bits to BPSK symbols, ISI FIR channel, additive noise, equalizer, detection and BER calculation. Clearly separate which blocks are simulated first in Python and which will ultimately be on the Spartan-7 FPGA. Explain what we should measure to verify each block.}
+
+\pr{P-04}{Turn a static LMS demonstration into a research problem}{Retrospective formulation based on PPR-22, Introduction and Section 3 \;|\; \lead{Pradeep Kumar}}{If we simply show LMS reducing BER on a fixed channel, that does not seem like much of a research contribution. Look through the literature and suggest a more measurable question related to adaptive equalization that can still be completed on our FPGA. Explain what result we could actually investigate instead of just showing that the algorithm works.}
+
+\pr{P-05}{Confirm LMS plus time-varying channels as the core project}{Verbatim documented user prompt; BPSK filtering and LMS project enhancement ideas -- Claude.pdf, p.\,28 \;|\; \lead{Pradeep Kumar}}{a huge chnage, ive decided to update the project to lms+time varying (with possible nlms uses in future) go through updated project details for more details
+\ok{Make LMS tracking on a time-varying ISI channel the core scope; keep NLMS as optional future work}}
+
+\pr{P-06}{Focus the literature review on tracking and nonstationarity}{Retrospective formulation based on PPR-22, Sections 2, 5.2 and 12 \;|\; \lead{Aniket Mohapatra}}{Now focus the literature review on LMS when the channel changes with time. Look for work on tracking error, step-size trade-offs, nonstationary channels and adaptive equalizers. Separate results that assume a random-walk model from results that apply to a deterministic change, and identify what we can test experimentally.}
+
+\pr{P-07}{Define the three receiver paths and fair comparison}{Retrospective formulation based on PPR-22, Section 5.5 and Figure 1 \;|\; \lead{Pradeep Kumar}}{Our comparison should use the same transmitted symbols, noise and channel realization for three paths: R1 without an equalizer, R2 with LMS trained and then frozen, and R3 with LMS continuously adapting. Explain why each receiver is needed, how the comparison will be fair, and which differences would prove the importance of tracking.}
+
+\pr{P-08}{Specify the changing ISI channel}{Retrospective formulation based on PPR-22, Section 4 \;|\; \lead{Aniket Mohapatra}}{Design reproducible time-varying ISI channels for the experiments. Include an abrupt coefficient change to study reacquisition and a continuous triangular variation that can also be implemented using counters in Verilog. Define the coefficient values, how the variation rate is controlled, and a static-channel control case.}
+
+\pr{P-09}{Decide the experimental measurements and tracking limit}{Retrospective formulation based on PPR-22, Sections 3.2, 5.7 and 10 \;|\; \lead{Pradeep Kumar}}{I want measurable results, not just before-and-after images. Define the BER, MSE, coefficient trajectories, reacquisition time and a clear criterion for when LMS can no longer track the channel. Explain how step size and channel variation rate should be swept, and how to avoid claiming a tracking boundary if the data does not show one.}
+
+\pr{P-10}{Review decision delay and training-sequence requirements}{Retrospective formulation based on PPR-22, Sections 5.3--5.4 \;|\; \lead{Pradeep Kumar}}{Go through the actual LMS equations and find what can go wrong when equalizing an ISI channel. In particular, explain the decision delay, how we should choose it, and why a proper PN training sequence is better than an alternating pattern. Propose validation experiments for both choices before writing any RTL.}
+
+\pr{P-11}{Investigate fixed-point limitations on the FPGA}{Retrospective formulation based on PPR-22, Sections 6.1--6.4 \;|\; \lead{Pradeep Kumar}}{Since the final design has to run on the Spartan-7, investigate fixed-point LMS carefully. Explain rounding, saturation, coefficient-update underflow, accumulator precision and multiplier precision. I want to understand how reducing the number of bits affects the ability to track a moving channel, not just the static BER.}
+
+\pr{P-12}{Compare implementation approaches and FPGA cost}{Retrospective formulation based on PPR-22, Sections 6--7 \;|\; \lead{Bhavyam Shankar}}{Compare a parallel LMS datapath and a time-multiplexed MAC implementation for our available DSP slices and clock rate. Include the update ordering, timing constraints and any risk of accidentally implementing delayed LMS. Separate theoretical resource estimates from what we will actually need to measure in Vivado.}
+
+\pr{P-13}{Choose payload demonstrations without changing the research goal}{Retrospective formulation based on PPR-22, Sections 8 and 11 \;|\; \lead{Gautam Garg}}{I want the results to be understandable from the output as well as the graphs. Decide how a short recorded-audio sample and a grayscale image can be used as payloads through the same BPSK and LMS chain. Keep the channel tracking experiment as the core project and treat NLMS or live audio only as optional extensions.}
+
+\pr{P-14}{Plan validation levels and experiments}{Retrospective formulation based on PPR-22, Sections 9--10 \;|\; \lead{Gautam Garg}}{Give a sequential development and verification plan: floating-point Python model, fixed-point reference model, Verilog simulation, synthesis and timing, and measurements on the actual board. For each level, list the tests and expected outputs. Do not mix simulations, resource estimates and real FPGA measurements in the report.}
+
+\pr{P-15}{Strengthen the literature gap and applications}{Retrospective formulation based on PPR-22, Sections 2 and 12 \;|\; \lead{Aniket Mohapatra}}{Revisit the related literature and explain the specific gap our work addresses: time-varying LMS tracking under finite precision on a resource-constrained FPGA. Connect it to practical cases such as mobile communication, underwater acoustic links and changing wireline channels, but avoid claims that our experiment has tested a real physical communication channel.}
+
+\pr{P-16}{Audit the preliminary technical content}{Edited from a documented user prompt; BPSK filtering and LMS project enhancement ideas -- Claude.pdf, p.\,33 \;|\; \lead{Pradeep Kumar}}{Go through every technical section again and check the equations, diagrams, channel models, tables and related literature. Correct conceptual mistakes, verify that the proposed experiments support the stated objectives, and make sure the preliminary report does not claim results we have not obtained.}
+
+% =====================================================================================================================
+\phase{Midterm Report}{\textbf{Prompts M-01 to M-09:} original user-authored requests from the uploaded Claude history,
+unchanged. \textbf{Prompts M-10 to M-17:} retrospective development prompts based on the recorded midterm work, composed into
+a clear workflow. Permissions are shown only for the documented prompts; they indicate authorisation, not necessarily
+execution. (Reproduced from the team's earlier edition.)}
+
+\pr{M-01}{Review preliminary report and master prompt}{Documented prompt 01 \textbar\ Preliminary report review -- Claude.pdf, p.\,1 \;|\; \lead{Pradeep Kumar}}{Go through the preliminary report. I have attached the PDF. I have also attached the master prompt. I need you to be very thorough in the preliminary report, so spend time understanding it. There should be no misconception in any of the concepts. If you have any doubt, let me know. My main goal is right now to build the midterm report. Ideally, I would like to be done at least with some significant amount of the project by the midterm part. After you are done understanding the project, let me know so that we can start with the actual working of the project.}
+
+\pr{M-02}{Approve six project-design changes}{Documented prompt 04 \textbar\ Preliminary report review -- Claude.pdf, p.\,6 \;|\; \lead{Pradeep Kumar}}{The six proposed changes to the FPGA-LMS tracking project have been approved, subject to the following conditions: 1. Replace the universal square-root step-size claim with conditional random-walk and deterministic-ramp predictions. Test the measured relationship empirically without forcing a specific exponent. 2. Use normalized excess MSE relative to a finite-length, instantaneous-channel oracle as the primary tracking metric. Match filter length and decision delay, handle near-zero oracle error, and fix the tracking threshold before final evaluation. Define S* as the smallest passing S only when the passing region is monotonic. 3. Retain the existing mild ISI channel as a control and introduce a challenging primary channel. Choose parameters using pilot simulations and freeze the channel specification before final experiments. Begin the principal variation experiment after training. 4. Separate multiplier coefficient precision B\_mul from coefficient accumulator precision B\_acc. Investigate their effects independently. 5. Use a time-multiplexed MAC as the initial FPGA architecture. Verify the cycle budget and preserve the LMS update semantics. A parallel architecture is optional. 6. Revise the AI disclosure to acknowledge AI-assisted coding and technical review, while distinguishing those contributions from independently executed and verified experiments. Update PROJECT\_SPEC.md and DECISIONS.md accordingly. Do not silently modify other project requirements. Before beginning implementation, show the updated experimental definitions, the proposed primary ISI channel, and the validation tests that will establish whether the project can measure a meaningful tracking boundary. Prioritize reproducible floating-point experiments and recorded-audio results for the October 25 midterm.
+\ok{Replace universal square-root step-size claim with conditional models and empirical tests}
+\ok{Use oracle-normalized excess MSE as the primary tracking metric, with the specified safeguards}
+\ok{Keep the mild channel as a control and choose a harder primary channel using pilots}
+\ok{Study B\_mul and B\_acc separately}
+\ok{Use a time-multiplexed MAC as the initial FPGA architecture}
+\ok{Revise AI disclosure to distinguish AI-assisted coding from executed/verified experiments}}
+
+\pr{M-03}{Investigate LMS misadjustment discrepancy before proceeding}{Documented prompt 06 \textbar\ Preliminary report review -- Claude.pdf, p.\,12 \;|\; \lead{Pradeep Kumar}}{Before proceeding further, I want the 1.48$\times$ LMS misadjustment discrepancy investigated thoroughly. This is my highest-priority validation concern. Please do not change the LMS algorithm, loosen the existing 20\% acceptance tolerance, or alter the measured results to force agreement with the textbook formula. Carry out the following: 1. Identify the exact theoretical misadjustment formula currently used and verify the assumptions behind it. 2. Report, for each tested $\mu$: Theoretical minimum MSE (J\_min) Measured steady-state LMS MSE Measured excess MSE Theoretically predicted excess MSE Ratio of measured to predicted excess MSE 3. Verify the LMS coefficient-update implementation, decision-delay indexing, desired-signal alignment, error normalization, and steady-state measurement procedure. 4. Repeat using multiple independent seeds and sufficiently long evaluation sequences. Report uncertainty or confidence intervals. 5. Run a controlled ISI-strength sweep, beginning with a flat channel and gradually increasing interference. 6. Examine the input autocorrelation matrix and the temporal correlation of the residual error. Determine whether these explain the discrepancy. 7. Compare the result with a more accurate theoretical model or independent numerical reference, if one can be justified. 8. Classify the outcome as an implementation bug, incorrect use of a theoretical approximation, measurement issue, or unresolved discrepancy. 9. Preserve the original failing test and its results. If the textbook approximation proves unsuitable, add a separate validated reference test rather than silently relaxing the original criterion. Explain your findings in simple language, including why the measured excess MSE differs from the original prediction. Only after completing this investigation should we consider P1 mathematically validated. Do not proceed to major new experiments until this issue is understood.}
+
+\pr{M-04}{Approve P2/P3 pilot decisions}{Documented prompt 07 \textbar\ Preliminary report review -- Claude.pdf, pp.\,18--19 \;|\; \lead{Pradeep Kumar}}{I have reviewed the P2 and P3 pilot summaries and approve proceeding toward FREEZE-1, subject to the following decisions. P-10: Approved with clarification. Use Wilson confidence intervals for BER. Treat 3/N\_bits as a zero-error upper-bound convention, never an observed BER. Specify exactly how the interval determines pass, fail or inconclusive status. Report S*\_BER only when the passing region is demonstrably monotonic, and report ``no S\_cross observed within the grid'' if R3 never ceases outperforming the controls. P-11: Approved with correction. Use a statistically defensible validation procedure accounting for the 12 simultaneous BER checks. Prefer predeclared simultaneous confidence intervals or a suitable familywise correction. Do not declare an implementation bug from a single statistical excursion. Preserve the original test results, and document any revision to the validation criterion. P-12: Approved with conditions. Use a precisely defined trajectory-averaged static-channel baseline as the primary tracking reference. Retain the original starting-channel baseline as a separate sensitivity comparison, consistent with PPR-22. Specify how the static performance is evaluated and weighted across channel states. Do not substitute oracle performance for measured static LMS performance without explicitly distinguishing the two. Operating point: Use 16 dB as the primary Eb/N0 for the final tracking experiments and 14 dB as a secondary comparison. Verify sufficient BER statistical resolution at 16 dB and increase the tested bit count when required. FREEZE-1 thresholds: Approve rho\_th = 0.5 and f = 2, subject to documenting the exact normalized metrics and threshold-sensitivity analysis. Parameter grids: Add intermediate $\mu$ values for the floating-point optimum-step-size/exponent study, while retaining powers of two for FPGA-oriented comparisons. Refine the S grid around observed tracking boundaries, particularly between 10 and 200, and include slower control rates. Propose the exact frozen $\mu$ and S arrays for final confirmation before running the final experiments. Project consistency: Preserve BER and MSE as separate headline results. Retain the original experimental objectives and document all methodological refinements relative to PPR-22. Keep all existing P2 and P3 outputs labelled L1 pilot data. Do not present them as final results. Proceed with the FREEZE-1 preparation and show me the final configuration before beginning the final sweep. Also provide beginner-friendly explanations of the P2 and P3 results, especially why smaller S means faster variation and how the different LMS step sizes affect tracking.
+\ok{P-10: Wilson BER intervals and careful zero-error/boundary reporting, with clarification}
+\ok{P-11: statistically defensible simultaneous validation, with correction}
+\ok{P-12: trajectory-averaged static baseline and separate sensitivity comparison, with conditions}
+\ok{Use 16 dB primary and 14 dB secondary operating points}
+\ok{Approve rho\_th = 0.5 and f = 2, subject to definition and sensitivity analysis}}
+
+\pr{M-05}{Challenge midterm fixed-point deferral and noise labeling}{Documented prompt 08 \textbar\ Preliminary report review -- Claude.pdf, p.\,28 \;|\; \lead{Aniket Mohapatra}}{The fixed-point model (P6) is moved out of the midterm; the course midterm asks only for literature, replicated results, preliminary results and code. Noise labelling: L1 uses ideal Gaussian noise, so any L1 BER quoted below $10^{-4}$ must be labelled that way. PPR-22 Sec.\ 4.3 limits quoted BER to about $10^{-4}$ for the LFSR noise generator Explain both: why are they contradictions? Why are we not doing P6}
+
+\pr{M-06}{Agree to L1 versus hardware BER labelling}{Documented prompt 10 \textbar\ Preliminary report review -- Claude.pdf, p.\,30 \;|\; \lead{Aniket Mohapatra}}{Yes, I do. Also, this is not a contradiction, right? This is a literal hardware limit, and eventually I will just mention in the report that, in the simulation, we have freedom to extend these limits.
+\ok{Add the dashed 10\textasciicircum-4 hardware-noise validity line to L1 BER plots}}
+
+\pr{M-07}{Approve four configuration items with conditions}{Documented prompt 12 \textbar\ Preliminary report review -- Claude.pdf, pp.\,33--34 \;|\; \lead{Pradeep Kumar}}{Item Decision Reason 1. A-1: BER interpolation Approve conditionally Log interpolation is reasonable for positive BER values. Retain linear interpolation as a sensitivity comparison and do not claim log interpolation is necessarily the true BER between states. 2. A-2: BER study Approve The reported error counts are much more suitable for reliable BER estimates. Confirm that the errors are independent enough for the stated statistical intervals. 3. A-3: Runtime correction Approve Updating a computational estimate is not a methodological deviation. 4. Whole-period window Approve A 10.4\% difference in window length is acceptable if sample counts and confidence intervals are handled correctly. Hold up for the fifth approval. Let us change the decision-markdown file
+\ok{A-1: Log BER interpolation, conditional on reporting linear-interpolation sensitivity}
+\ok{A-2: BER study with more seeds, subject to checking dependence}
+\ok{A-3: Correction to the runtime estimate}
+\ok{Use whole-period evaluation windows with actual bit counts and intervals}
+\par{\color{apblue}\small\hspace*{1.5em}Item 5 was explicitly held for a later decision; it has not been marked YES.}}
+
+\pr{M-08}{Decide audit amendments E-1 onward}{Documented prompt 14 \textbar\ Preliminary report review -- Claude.pdf, pp.\,37--38 \;|\; \lead{Pradeep Kumar}}{I have reviewed AUDIT\_REPORT.md and the execution-flow diagram. My decisions are: E-1: Modify. Use paired seed-level bootstrap as the primary BER comparison where the reference has sufficient observed errors. Preserve within-seed temporal dependence and pairing between trajectory and static runs. Retain burst-adjusted Wilson and ordinary Wilson as sensitivity checks, not the primary statistical evidence. Validate the bootstrap procedure and retain reference-limited/inconclusive classifications. E-2: Approve. Store burst counts, per-seed error counts, actual bit counts and the information needed for paired trajectory/static comparisons. E-3: Approve the S\_cross reporting bug fix. Distinguish confirmed loss of advantage from inconclusive evidence. E-4: Approve including the original mild control channel in the final sweep. E-5: Approve the revised 100000--101499 seed range. E-6: Modify. Ensure P2 starts from adequately converged filters in all three abrupt-transition scenarios. Check whether a common N\_T = 60000 is appropriate, and validate convergence before freezing it. Retain the 30000-symbol training protocol for the continuous tracking sweep, which has already passed its convergence check. E-7: Modify. Replace the nine-contradiction classification with four precisely labelled issues: AI disclosure conflict, incorrect R approximation, bounded-channel mismatch overstatement and midterm schedule deviation. Do not describe all four as experimental contradictions. Also fix the missing log-linear BER interpolation implementation and document the exponent-fit sensitivity before publishing final results. Do not change the LMS equations or rerun previous experiments unnecessarily. Finally, provide a concrete plan for the originally promised P5 recorded-audio demonstration and P6 fixed-point software model before the October 25 midterm. After these corrections, present the final FREEZE-1 checklist for approval before starting the final sweep. Also, I wouldn't stress much about the AI point, as the project PDF just asks me to disclose where AI has been used. I think I had overstated it in the preliminary report, so I do not think it's that important a concern. Right now, meeting our objectives by the 25th is the main goal.
+\ok{E-1: Use paired seed-level bootstrap as primary BER comparison, with the stated modifications}
+\ok{E-2: Save burst, seed, and bit-count data for paired comparisons}
+\ok{E-3: Fix S\_cross reporting classifications}
+\ok{E-4: Include the original mild control channel in the final sweep}
+\ok{E-5: Use the revised 100000-101499 seed range}
+\ok{E-6: Validate P2 convergence before freezing the training length}
+\ok{E-7: Use four precise audit-issue labels rather than nine generic contradictions}}
+
+\pr{M-09}{Approve focused validation extensions}{Documented prompt 18 \textbar\ Preliminary report review -- Claude.pdf, p.\,46 \;|\; \lead{Pradeep Kumar}}{1. Approve rerunning all P2 cases with N\_T = 120000. Preserve the original N\_T = 60000 results, log the change from FREEZE-1, and verify whether the R2 post-transition MSE offset decreases as predicted. Keep N\_T = 30000 for the continuous tracking sweeps. 2. Keep the strict S*\_BER definition. Where a transition point is inconclusive, report the bracket and do not assign an artificially precise tracking boundary. 3. Approve a focused L2 extension with 10-, 12- and 14-bit accumulators and truncation for selected step sizes, but only after the P5 recorded-audio demonstration is working. Do not delay the midterm deliverables. 4. I will provide my own voice recording for P5. Continue preparing the pipeline without changing the LMS algorithm. Two reporting clarifications are required: In Table 4, primary 16 dB at $\mu = 2^{-5.5}$ and S = 1 is inconclusive. Distinguish ``no crossover confirmed'' from ``R3 advantage demonstrated at every point''. Also explain why primary\_14 and primary\_14\_ber14 have different S\_cross summaries, including which $\mu$ values are present in each run. For P6a, distinguish zero bit-decision differences from exact numerical equality of the full fixed-point and floating-point models. Ensure the P5 demonstration is explicitly labelled supervised LMS, using known transmitted reference bits in the software experiment. Preserve the final L1 results, their uncertainty limits and the original PPR-22 comparisons. Do not rerun the continuous sweep unless an actual implementation or analysis error is identified. Prioritize P5 and the midterm report after the P2 correction.
+\ok{Rerun P2 cases with N\_T = 120000, preserving the original N\_T = 60000 results}
+\ok{Perform a focused L2 precision extension after the P5 audio demonstration works}}
+
+\pr{M-10}{Select and reproduce relevant literature results}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,61--70 \;|\; \lead{Aniket Mohapatra}}{Go through the research papers relevant to LMS channel equalization and identify which results we can actually reproduce. Prioritize the theoretical BPSK BER curve, static LMS convergence and misadjustment, and tracking under a varying channel. Recreate the appropriate experiments with the assumptions and parameters made explicit, compare the plots with the original papers, and tell me clearly what is an exact replication and what is only a qualitative comparison.}
+
+\pr{M-11}{Consolidate the floating-point tracking experiments}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,32--46 \;|\; \lead{Pradeep Kumar}}{Now complete the floating-point study using the same transmitted bits, channel and noise for R1, R2 and R3. Include static channels, abrupt transitions and triangular coefficient variation. Sweep the LMS step size and channel variation rate, and collect BER, MSE, coefficient trajectories and reacquisition times. Show the uncertainty across runs and only report a tracking boundary where the data is statistically convincing. Keep the unsuccessful or inconclusive cases too.}
+
+\pr{M-12}{Explain the measured tracking behaviour using theory}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,70--85 \;|\; \lead{Pradeep Kumar}}{Study the results more deeply. Why does the best step size change with the channel variation rate, and why does the measured tracking boundary not always follow the simple theoretical prediction? Go through the assumptions behind random-walk LMS theory and deterministic ramps, compare them with our triangular channel, and investigate the remaining differences using the oracle MSE reference. Do not force the results to follow a theoretical exponent that the model does not justify.}
+
+\pr{M-13}{Validate the recorded-audio demonstration}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,49--56 \;|\; \lead{Gautam Garg}}{Use a recorded voice clip as a payload through the same BPSK, ISI, noise and LMS pipeline. Generate the recovered audio for R1, R2 and R3 under controlled channel conditions, and verify the error counts directly from the output bytes. Check that the improvement is genuinely from equalization and not from changing the amount of noise or processing the audio separately. Show multiple conditions and label the software experiment correctly if the adaptive receiver uses known transmitted bits.}
+
+\pr{M-14}{Extend the results to grayscale image recovery}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,80--94 \;|\; \lead{Gautam Garg}}{Continue with the image demonstration using the same communication model, without adding any separate image-restoration algorithm. Reconstruct the original, direct-receiver, frozen-LMS and continuously adaptive outputs. Compare the images alongside BER and MSE at different SNRs and variation rates. Try to find an experiment that visually shows frozen LMS becoming mismatched and the adaptive path eventually reaching its tracking limit, but do not manipulate the parameters or plots just to obtain that appearance.}
+
+\pr{M-15}{Measure the fixed-point precision trade-off}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,44--46 and 90--101 \;|\; \lead{Aniket Mohapatra}}{Develop and test a bit-true fixed-point LMS reference from the floating-point model. Study multiplier precision and coefficient-accumulator precision separately, including rounding, truncation, saturation and updates that become too small to change the coefficients. Compare BER, MSE and the tracking limit at selected word lengths using identical stimuli. Clearly distinguish matching bit decisions from exact numerical agreement, and identify settings that can realistically be used in the FPGA.}
+
+\pr{M-16}{Independently cross-check the results in MATLAB}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,101--105 \;|\; \lead{Aniket Mohapatra}}{I want an independent MATLAB verification of our Python results. Give me a runnable MATLAB script that checks BPSK in AWGN against theory and reimplements the 16-tap LMS update equations on the same received samples and desired-symbol alignment. Where available, also compare with the MATLAB adaptive-filter toolbox, explaining any convention differences. Show exactly what to run, which BER and MSE values to compare, and acceptable numerical differences. Only mark a result MATLAB-verified after the script has actually been executed and the outputs checked.}
+
+\pr{M-17}{Check the RTL model and consolidate the midterm evidence}{Retrospective formulation \textbar\ Preliminary report review -- Claude.pdf, pp.\,95--108 \;|\; \lead{Pradeep Kumar}}{Use the validated fixed-point model as the reference for the first Verilog LMS blocks and testbenches. Compare the RTL outputs and coefficient updates against the software reference on identical test vectors, and record any mismatches before claiming verification. Then organize the literature replications, floating-point sweeps, recorded-audio and image demonstrations, fixed-point results and MATLAB checks into one coherent midterm technical account. Keep L1 software, L2 fixed-point, L3 RTL simulation, L4 synthesis and L5 physical-board evidence strictly separate, and state openly which stages have not yet been completed.}
+
+% =====================================================================================================================
+\phase{Final Report I -- FPGA implementation and board (P7--P10)}{\textbf{5--8 November 2026, Claude Code session
+\texttt{e4e04c87}.} Documented prompts are verbatim from the session log (number in the log given). Retrospective entries
+describe checks that were carried out in this phase and are recorded in the repository (\texttt{fpga/}, commits of 5--8 Nov).}
+
+\pr{F-01}{Read the repository before implementing the FPGA part}{Verbatim documented prompt; session e4e04c87, prompt 2 \;|\; \lead{Pradeep Kumar}}{Read the repository and understand the existing implementation of our FPGA-based LMS tracking project. I am responsible for contributing the FPGA implementation. Do not overwrite my teammates' existing work. First identify the current software reference models, missing RTL modules, verification requirements and Vivado integration steps. Create a staged implementation plan. Do not modify files yet.}
+
+\pr{F-02}{Fix the first word lengths and the tool flow}{Verbatim documented prompt; session e4e04c87, prompt 6 \;|\; \lead{Bhavyam Shankar}}{i have vivado in d directory,can start with B\_ACC=16 and also sweep through 26 later, wdym by payload source}
+
+\pr{F-03}{Assign the hardware files to the four members}{Verbatim documented prompt; session e4e04c87, prompt 7 \;|\; \lead{Pradeep Kumar}}{divide it equally between authors Pradeep Kumar,Aniket Mohapatra,Bhavyam Shankar,Gautam Garg}
+
+\pr{F-04}{Prove the RTL equals the bit-true model before using the board}{\RETRO; recorded in \texttt{fpga/sim/run\_lms\_syn\_tests.py}, \texttt{run\_chain\_syn\_tests.py} \;|\; \lead{Aniket Mohapatra}}{Do not trust any board number until the RTL has been compared with the L2 model sample for sample. For the LMS core and for the whole chain, compare every per-symbol output, error and counter with \texttt{l2\_ref.py} on identical stimuli, including truncation and B\_acc = 26. Add a negative control that must fail -- for example running the update with one clock less than the symbol needs -- so that we know the test can actually detect a mismatch.}
+
+\pr{F-05}{Suspect delayed LMS and check the update loop timing}{\RETRO; recorded in \texttt{fpga/vivado/reports/}, final report Sec.\ FPGA \;|\; \lead{Bhavyam Shankar}}{The PPR warned that a pipelined update can silently turn our algorithm into delayed LMS, which tracks differently. Synthesise the core at every word length and check whether the update of symbol n is in the accumulators before symbol n+1 starts. If the loop does not close in one symbol period at 100 MHz, tell us before adding pipeline stages; do not change the algorithm to meet timing. Report DSP, LUT, flip-flop use and slack beside the L2 tracking result for each configuration.}
+
+\pr{F-06}{Complete the hardware and measure on the board}{Verbatim documented prompt; session e4e04c87, prompt 12 \;|\; \lead{Gautam Garg}}{i have connected fpga ,now can you complete the project and after that list me what you did and why you did , don't ask me much , do everything by yourself( most of the technical things )}
+
+\pr{F-07}{Ask what to accept as output}{Verbatim documented prompt; session e4e04c87, prompt 21 \;|\; \lead{Gautam Garg}}{can you tell what you did till , what to accept as output}
+
+\pr{F-08}{Write the FPGA section and correct outdated statements}{Verbatim documented prompts; session e4e04c87, prompts 22 and 24 \;|\; \lead{Bhavyam Shankar}}{write the FPGA section for the final report\par
+update those outdated sentences too and we have reviewd ,executed and tested by the team}
+
+\pr{F-09}{Send the payloads through the board}{Verbatim documented prompt; session e4e04c87, prompt 26 \;|\; \lead{Gautam Garg}}{also do audio,image payloads,live audio part}
+
+\pr{F-10}{Fix the lost-byte bug in the payload link}{Verbatim documented prompt; session e4e04c87, prompt 32 \;|\; \lead{Gautam Garg}}{fix the lost byte bug}
+
+\pr{F-11}{Question how the board result proves the model}{Verbatim documented prompts; session e4e04c87, prompts 35 and 37 \;|\; \lead{Gautam Garg}}{how are you verifying all this on fpga , what imgage and audio sampple you are using\par
+there are multiple , how it proves the success of model}
+
+\pr{F-12}{Place the result next to real links}{Verbatim documented prompt; session e4e04c87, prompt 40 \;|\; \lead{Aniket Mohapatra}}{now go to make the final report , but we need it to look cooler , so can you add some some real world applications of it , some future research prospects on the same , so that it looks good}
+
+% =====================================================================================================================
+\phase{Final Report II -- Board confirmation of the midterm findings}{\textbf{14 November 2026, Claude Code session
+\texttt{16fd4a83}.} The tool did not keep this session's log, so the prompts cannot be quoted. The entries are retrospective;
+the work is in commits \texttt{4cb1294} to \texttt{544a7fc} of the team repository.}
+
+\pr{C-01}{Re-measure the midterm boundary sweep on the board}{\RETRO; commits 4cb1294--1ea618e \;|\; \lead{Gautam Garg}}{Re-run the midterm's boundary sweep on the Boolean Board with exactly the midterm grid, the same pass rules and the same seeds, and compare S*\_MSE, the optimum step size and the 1.47-fold misadjustment with the L1 values case by case. Do not tune anything on the board to improve agreement; report every case, including those that differ.}
+
+\pr{C-02}{Explain why the board errs less below a BER of $10^{-4}$}{\RETRO; commit ace22bb (1500-seed 14 dB study) \;|\; \lead{Aniket Mohapatra}}{In the 1500-seed study the board makes fewer errors than L1 at very low BER. Before calling this agreement or disagreement, check whether the bounded LFSR noise generator predicts exactly this (its tails are cut off), and show it quantitatively. This is the hardware limit we wrote about in the midterm, not a better equalizer.}
+
+\pr{C-03}{Add a switch-driven demonstration and live dashboards}{\RETRO; commits 4efbbfc--c390bda \;|\; \lead{Bhavyam Shankar}}{For the presentation, add switch presets that bracket the boundary (S from 5000 to 1 at $\mu = 2^{-8}$, 10 dB) and a switch that holds the channel static at its harshest state, so that the examiners can watch R3 lose track on the displays. Keep the measurement bitstream unchanged; build the extra switch as a separate bitstream.}
+
+% =====================================================================================================================
+\phase{Final Report III -- Demonstration rehearsal}{\textbf{13 November 2026, Claude Code session \texttt{c04d7d66}.}
+Verbatim documented prompts from the session log.}
+
+\pr{D-01}{Rehearse the demonstration as on the viva day}{Verbatim documented prompt; session c04d7d66, prompt 9 \;|\; \lead{Gautam Garg}}{i wanna start the demo just like we will do on day of viva and presentation , starting from start}
+
+\pr{D-02}{Report the board's displays and question a stuck reading}{Verbatim documented prompts; session c04d7d66, prompts 21 and 26 \;|\; \lead{Bhavyam Shankar}}{at 001 300-1500, 011 380-1400, 111 1700-1300, 101 700-1400\par
+i have switch 1 ,3,4,6 up from a long time then left display is around 400 but right has reached 9999 and not changing}
+
+\pr{D-03}{Keep unplanned material out of the report}{Verbatim documented prompt; session c04d7d66, prompt 35 \;|\; \lead{Gautam Garg}}{keep the song report separate for time being , don't include them in report. Move to the live audio part now}
+
+\pr{D-04}{Ask how to follow a live test on the board}{Verbatim documented prompt; session c04d7d66, prompt 56 \;|\; \lead{Gautam Garg}}{yes it sounded clean but don't put it on git yet , also during this live testing what should we expect on boolean board or how can we track the process}
+
+\pr{D-05}{Make the demonstration readable for the audience}{Verbatim documented prompts; session c04d7d66, prompts 80 and 87 \;|\; \lead{Gautam Garg}}{now we want the demo to run (also make it more appealing like you can play the song while showing the graphs for song, image one is fine, live audio part should come after these two\par
+also while playing the recorded audio part , allow me to switch to different audio by switching buttons , also show the real time graphs for live audio part also}
+
+% =====================================================================================================================
+\phase{Final Report IV -- Application extension towards an underwater link}{\textbf{13--15 November 2026, Claude Code
+session \texttt{c450b65b}.} The prompts of the first part of this session were condensed by the tool's automatic context
+summaries; they are given as retrospective formulations with the commits that hold the work. Later prompts are verbatim.
+The extension is kept in a separate repository so that the team repository stays as submitted.}
+
+\pr{X-01}{Keep the extension separate from the submitted work}{Verbatim documented prompt; session c450b65b (standing instruction) \;|\; \lead{Pradeep Kumar}}{create a dummy project which is extension of current project whatever changes we made here will be to that only, keeping the other results and audio tests we are running in other terminal safe backup option}
+
+\pr{X-02}{Turn the step size into a speed rating}{\RETRO; commit a881519, \texttt{speed\_rating.py} \;|\; \lead{Pradeep Kumar}}{Map a real link -- carrier, platform speed, symbol rate, sound speed -- onto our variation rate S through the Doppler, and rate every FPGA step size against the measured S*. Present it as an order of magnitude only, because the triangle is a stand-in for real fading, and run the operating points on the board to show the mapping is used as stated.}
+
+\pr{X-03}{Reject the threshold gearbox that picks the worst step size}{\RETRO; commit a881519, final report Sec.\ M2 \;|\; \lead{Pradeep Kumar}}{Our first step-size controller raises $\mu$ when the error is high. Beyond the tracking limit the error is always high, so it drives $\mu$ to $2^{-6}$, which is the worst choice there. Do not tune its thresholds to hide this; show the failure, and replace it with a controller that searches for the best step size directly (perturb and observe), using only additions and a comparator so that it needs no DSP slice.}
+
+\pr{X-04}{Question whether the triangle is a fair model of the sea}{Verbatim documented prompt; session c450b65b \;|\; \lead{Pradeep Kumar}}{for M3 why we choose an easier channel, things in real sea can get trickier than the triange also}
+
+\pr{X-05}{Check the jump generator before trusting the harder seas}{\RETRO; commit c0b84cd, final report Sec.\ harder seas \;|\; \lead{Aniket Mohapatra}}{The abrupt jumps of the harder sea come from a shift-register LFSR. Check the spacing of the jumps: successive LFSR states are shifted copies of each other, so jumps may cluster. If they do, replace the generator (for example by xorshift32) and keep the rejected version and its statistics in the record.}
+
+\pr{X-06}{Complete both optional extensions of the midterm}{Verbatim documented prompt; session c450b65b \;|\; \lead{Pradeep Kumar}}{keep doing that , also did you that NLMS thing also , also the other extension which were mentioned in the midterm reprot}
+
+\pr{X-07}{Put the extensions on the board, with live audio and the step size chosen in real time}{Verbatim documented prompt; session c450b65b \;|\; \lead{Gautam Garg}}{its sun 15 nov only , can you execute the extensions on the boolean board also and verify , also work for any live audio and work out mu in real time and execute on boolean board also}
+
+\pr{X-08}{Question the behaviour of the step size in the live demo}{Verbatim documented prompts; session c450b65b \;|\; \lead{Gautam Garg}}{analyse it , one thing i noticed that the u value for a certain speed kept floating that too from 2\textasciicircum-7 to 2\textasciicircum-10 why is that\par
+the adapting receiver was more identical to the frozen one also the mu value is varying through 2\textasciicircum-6 to 2\textasciicircum-10 by the same rate at every speed from 0.4 times to 20.4 times}
+
+\pr{X-09}{Question why NLMS adds so little, and list what the model lacks}{Verbatim documented prompts; session c450b65b \;|\; \lead{Pradeep Kumar}}{also why nlms is not making much difference to our model\par
+what other things than nlms are missing from our project in comparison to a real world simulator\par
+add these limitations to the report}
+
+\pr{X-10}{Keep two submission options open}{Edited from a documented prompt; session c450b65b (shortened) \;|\; \lead{Pradeep Kumar}}{ok leave these things as limitations for now , make a solid compact easy to read report till now , look the github repo already has a final report and everything which don't include these extensions , let them be there as it as . We are yet to decide whether to submit this one or the earlier one , keeping this in mind , push this work separately [\dots] make sure we can submit everything at the last moment ( either this one or the already present repo)}
+
+\pr{X-11}{Study the limitations on the board overnight}{Verbatim documented prompts; session c450b65b \;|\; \lead{Pradeep Kumar}}{how we can improve this model before 11.59 pm\par
+do all 5 overnight, fpga is connected i am sleeping so dont ask permisson and all just do it\par
+do hardware verification also, just complete all tasks}
+
+% =====================================================================================================================
+\phase{Final Report V -- Review, trimming and final checks}{\textbf{15 November 2026, session \texttt{c450b65b},
+continued.} Verbatim documented prompts. In this phase the team questioned the overnight additions one by one and removed
+what was not verified on the board.}
+
+\pr{R-01}{Question what actually runs in hardware}{Verbatim documented prompt \;|\; \lead{Gautam Garg}}{so you are saying that the audio is processed throgh rms and all in software but not in hardware}
+
+\pr{R-02}{Ask for proof of the worth of NLMS on the board}{Verbatim documented prompts \;|\; \lead{Pradeep Kumar}}{so there is no way we can prove the worth of NLMS\par
+yes do it on the board and add to report and can we demonstrate it using audio
+\ok{Measure LMS and NLMS against an unknown received level on the board (126 runs) and demonstrate it with a voice clip}}
+
+\pr{R-03}{Remove the RLS benchmark}{Verbatim documented prompts \;|\; \lead{Pradeep Kumar}}{can you remove the RLS part completely and give the reason why you included DFE\par
+remove that limitation sentence about RLS too and also i wanna hear the improvements the DFE is making in a live audio demo}
+
+\pr{R-04}{Question results that are not processed on the board}{Verbatim documented prompts \;|\; \lead{Aniket Mohapatra}}{so if we can't put it on board why it's on the report\par
+wait the real sea problem wasn't processed on board , it only received samples from board\par
+when did you add AGC , blanking , longer filters ,DFE during midnight session or ealier}
+
+\pr{R-05}{Keep only board-verified extensions}{Verbatim documented prompt, with the decisions given to the assistant's questions \;|\; \lead{Pradeep Kumar}}{don't include the DFE part for now ( that means avoid the echo part ) keep the NLMS part and the problem it solves as the NLMS is board verified also , also ask me about any other things which should we add from option B\par
+but why are you keeping echo in v5 , why are you even keeping v5
+\ok{Trim the extension: remove the deep-fading, impulse, late-echo and DFE studies}
+\ok{Keep the speed rating, gearbox, random and harder seas, pilots, NLMS and live audio}
+\ok{Keep bitstream v5 unchanged and report only its programmable gain stage}}
+
+\pr{R-06}{Plan a demonstration that leads from the question to the extension}{Verbatim documented prompt \;|\; \lead{Gautam Garg}}{now we need our demo to which starts with option A and goes to option B (without change in the essence of the midterm report and our research question ) how should we present it , so you organise the work such that transistion feel smooth and also if any further more test conditions are there to be test please tell , we can as we have plenty of time}
+
+\pr{R-07}{Reject a stage that only shows numbers}{Verbatim documented prompts \;|\; \lead{Gautam Garg}}{but we what we demonstrated in step 5 , you only give results that's not a demo\par
+for stage 5 I should know the settings before each and also should what to expect in each run , so tell in that sense}
+
+\pr{R-08}{Question two unexpected readings}{Verbatim documented prompts \;|\; \lead{Bhavyam Shankar}}{bit errors for R3 reached about 1500 wheras R2 is at about 400 , for earlier runs R3>R2 but not for this last one , one more thing , bit count on fpga is not exactly same as that shown on live window (though they closer but there is 10 percent error\par
+why R2 doesn't shoot up for 9dB lms case}
+
+\pr{R-09}{Question the live demonstration}{Verbatim documented prompt \;|\; \lead{Gautam Garg}}{one doubt regarding the live run is that i heard a lot of echo and also for most time the ber was 0 except for the last few secons}
+
+\pr{R-10}{Demand a larger sample before writing conclusions}{Verbatim documented prompt, with the decisions given to the assistant's questions \;|\; \lead{Pradeep Kumar}}{also one more before updating the final report did we need more sample before establishing the conclusions that too on the various cases that we have explored after that 1500 seed , we have numerous parameters changing , so before writting anything shouldn't we have more tested sample space
+\ok{Repeat the gearbox, sea, pilot and NLMS-level studies over 10--30 seeds on the board}
+\ok{Replace single-seed numbers in the report by the multi-seed values with intervals}}
+
+\pr{R-11}{Make the demonstration runnable by anyone}{Verbatim documented prompt \;|\; \lead{Gautam Garg}}{commit this live mode also and it's analysis , also give 2 commands and all (such that any unknown person who opens it for the first may be able to run it}
+
+\end{document}
