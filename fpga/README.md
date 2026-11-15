@@ -187,7 +187,7 @@ Bit-exact model: `app_lib.front_end_v5` (with its defaults it is `front_end_int`
 Checks: `run_app_chain_tests.py` (28 cases + 8 negative controls; v5 cases 22-28, controls N6-N8), `run_top_app_test.py`
 ('V' and the gain table through 'W' over the UART model), and all original regressions.  Studies and board replay:
 
-    python realsea_study.py all            # L1 + L2: deep fading, impulses, an arrival beyond the filter, RLS / NLMS / AGC / DFE
+    python realsea_study.py all            # L1 + L2: deep fading, impulses, an arrival beyond the filter, NLMS / AGC / DFE
     python realsea_board.py                # every L2 run of the studies replayed on the board (v5), every counter compared
 
 ## Live audio through the underwater link, step size chosen live by the board

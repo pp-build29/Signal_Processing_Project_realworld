@@ -24,7 +24,7 @@ can be submitted. The work is in this order:
 | 2. Mid-term (P1–P6, tag `midterm-mtr22`) | floating-point and fixed-point simulation, theory | `midterm_mtr-22/`, `docs/` |
 | 3. After the mid-term: FPGA (P7–P10) | bit-exact RTL, synthesis, board measurements, voice and image over the board | `fpga/`, report Sec. 7 |
 | 4. After the mid-term: board confirmation (tag `fpga-board-confirmed`) | the mid-term findings re-measured on the board, live demo | `fpga/host/confirm/`, report Sec. 7.5–7.6 |
-| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and real-sea effects (deep fading, impulses, late arrivals; RLS/DFE/AGC in floating point); model, RTL (bitstreams v3–v5) and board: 3812 board runs identical to the model | report Sec. 9–10, see below |
+| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and real-sea effects (deep fading, impulses, late arrivals; DFE/AGC in floating point), NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 3938 board runs identical to the model | report Sec. 9–10, see below |
 
 Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
 `final_report/main.pdf` and `AI_PROMPTS.md` (every prompt given to the AI assistant).

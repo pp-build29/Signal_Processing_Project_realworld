@@ -1,7 +1,7 @@
 # realsea_plot.py -- report figure and numbers of the real-sea studies (results/application/realsea_<study>.json, and the
 # board replays realsea_<study>_L5.json when present):
-#   final_report/figs/realsea.pdf         (a) RLS vs LMS, no fading  (b) deep fading: LMS, NLMS, AGC + LMS, RLS, board
-#                                         (c) impulses: BER of the receivers  (d) an arrival beyond the filter: LMS 16/32/64, DFE
+#   final_report/figs/realsea.pdf         (a) deep fading: LMS, NLMS, AGC + LMS, board  (b) impulses: BER of the receivers
+#                                         (c) an arrival beyond the filter: LMS 16/32/64, DFE
 #   results/application/realsea_numbers.json   every number quoted in the text
 #   results/application/realsea_summary.txt
 # Responsible member: Pradeep Kumar (review, verification, viva)
@@ -90,52 +90,37 @@ def board(study):
 def main():
     N = {}; lines = []
     fig = plt.figure(figsize=(7.0, 2.3), facecolor=SURF)
-    gs = fig.add_gridspec(1, 4, wspace=0.45, left=0.07, right=0.99, top=0.86, bottom=0.2)
-    ax = [fig.add_subplot(gs[0, i]) for i in range(4)]
+    gs = fig.add_gridspec(1, 3, wspace=0.32, left=0.06, right=0.99, top=0.86, bottom=0.2)
+    ax = [fig.add_subplot(gs[0, i]) for i in range(3)]
     for a in ax:
         style(a)
 
-    # ---- fading study: (a) RLS vs LMS without fading, (b) deep fading
+    # ---- fading study: (a) deep fading
     d, L1, L2 = load("fading")
     Smov = [S for S in d["S"] if S is not None]
     plat = L1[("none", 1, "LMS16", 12)][0]
     curves = {}
     for cond in ("none", "rayleigh"):
-        for rx in ("LMS16", "NLMS16", "AGC+LMS16", "RLS16"):
+        for rx in ("LMS16", "NLMS16", "AGC+LMS16"):
             curves[(cond, rx)] = {S: env1(L1, cond, S, rx)[1] for S in d["S"]}
         curves[(cond, "HW")] = {S: env2(L2, cond, S, "p")[1] for S in d["S"]}
         curves[(cond, "G4")] = {S: L2[(cond, S, "G4")][0] for S in d["S"]}
         curves[(cond, "G4+NLMS")] = {S: L2[(cond, S, "G4+NLMS")][0] for S in d["S"]}
     a = ax[0]
-    for rx, col, ls, lab in (("LMS16", BLUE3[1], "-", "LMS (best $\\mu$)"), ("RLS16", ORANGE, "-", "RLS (best $\\lambda$)"),
-                             ("HW", GRAY, ":", "board LMS (L2)")):
-        c = curves[("none", rx)]
-        a.plot([nu(S) for S in Smov], [c[S] for S in Smov], color=col, ls=ls, lw=1.3, marker="o", ms=2.4)
-    a.set_xscale("log"); a.set_xlabel("$\\nu$ (cycles per symbol)"); a.set_ylabel("best MSE")
-    a.set_title("(a) RLS against LMS, no fading", loc="left")
-    a.legend(handles=[Line2D([], [], color=c, ls=l, lw=1.3, marker="o", ms=2.4, label=t) for c, l, t in
-                      ((BLUE3[1], "-", "LMS (best $\\mu$)"), (ORANGE, "-", "RLS (best $\\lambda$)"), (GRAY, ":", "board LMS, bit-true"))],
-             frameon=False, loc="upper left")
-    for rx in ("LMS16", "RLS16"):
-        N[f"nustar{rx[:3]}"] = nu_star(curves[("none", rx)], plat)
-    N["rlsratio"] = N["nustarRLS"] / N["nustarLMS"] if N["nustarRLS"] and N["nustarLMS"] else None
-    for S in (1000, 112, 28, 5, 1):
-        N[f"rlsgainS{S}"] = curves[("none", "RLS16")][S] / curves[("none", "LMS16")][S]
-    a = ax[1]
     for rx, col, ls, lab in (("LMS16", BLUE3[1], "-", "LMS"), ("NLMS16", BLUE3[2], "--", "NLMS"),
-                             ("AGC+LMS16", GREEN, "-.", "AGC + LMS"), ("RLS16", ORANGE, "-", "RLS"),
+                             ("AGC+LMS16", GREEN, "-.", "AGC + LMS"),
                              ("G4", GRAY, ":", "board G4 (L2)"), ("G4+NLMS", INK2, ":", "board G4 + NLMS (L2)")):
         c = curves[("rayleigh", rx)]
         a.plot([nu(S) for S in Smov], [c[S] for S in Smov], color=col, ls=ls, lw=1.2, marker="o", ms=2.2, label=lab)
     c0 = curves[("none", "LMS16")]
     a.plot([nu(S) for S in Smov], [c0[S] for S in Smov], color=BLUE3[0], lw=0.9, label="LMS, no fading")
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel("$\\nu$ (cycles per symbol)"); a.set_ylim(0.03, 20)
-    a.set_title("(b) Rayleigh fading of the power", loc="left")
+    a.set_title("(a) Rayleigh fading of the power", loc="left")
     a.legend(frameon=False, loc="upper left", ncol=2, fontsize=4.4, columnspacing=0.8)
     for S in (1000, 112, 28, 5):
         base = curves[("rayleigh", "LMS16")][S]
         N[f"fadeLMSoverNoneS{S}"] = base / curves[("none", "LMS16")][S]
-        for rx in ("NLMS16", "AGC+LMS16", "RLS16"):
+        for rx in ("NLMS16", "AGC+LMS16"):
             N[f"fade{rx.replace('+', '').replace('16', '')}overLMSS{S}"] = curves[("rayleigh", rx)][S] / base
         N[f"fadeGfourNLMSoverGfourS{S}"] = curves[("rayleigh", "G4+NLMS")][S] / curves[("rayleigh", "G4")][S]
         N[f"fadeNLMSoverLMSnoneS{S}"] = curves[("none", "NLMS16")][S] / curves[("none", "LMS16")][S]
@@ -143,7 +128,7 @@ def main():
         N[f"noneHWberS{S}"] = env2(L2, "none", S, "p")[2]
         N[f"fadeGfourOverBestS{S}"] = curves[("rayleigh", "G4")][S] / curves[("rayleigh", "HW")][S]
         N[f"fadeHWoverLone{S}"] = curves[("rayleigh", "HW")][S] / base
-    lines.append("fading: " + json.dumps({k: v for k, v in N.items() if k.startswith(("fade", "none", "nustar", "rls"))}, indent=0))
+    lines.append("fading: " + json.dumps({k: v for k, v in N.items() if k.startswith(("fade", "none"))}, indent=0))
 
     # ---- impulses (c): BER at S = 28
     d, L1, L2 = load("impulse")
@@ -154,13 +139,13 @@ def main():
             ("LMS", lambda c: env1(L1, c, S0, "LMS16")[2], BLUE3[1]),
             ("clipped error", lambda c: env1(L1, c, S0, "LMS16-clip")[2], ORANGE),
             ("blanking", lambda c: env1(L1, c, S0, "LMS16-blank")[2], GREEN)]
-    a = ax[2]
+    a = ax[1]
     w = 0.16
     for j, (lab, f, col) in enumerate(rows):
         a.bar(np.arange(len(conds)) + (j - 2) * w, [f(c) * 1e4 for c in conds], w * 0.9, color=col, label=lab)
     a.set_yscale("log"); a.set_xticks(range(len(conds)))
     a.set_xticklabels(["none" if c == "none" else c.replace("_x", "\n$\\times$") for c in conds], fontsize=5)
-    a.set_ylabel("BER $\\times10^{4}$ ($S=28$)"); a.set_title("(c) impulses: rate, size", loc="left"); a.set_ylim(top=1e3)
+    a.set_ylabel("BER $\\times10^{4}$ ($S=28$)"); a.set_title("(b) impulses: rate, size", loc="left"); a.set_ylim(top=1e3)
     a.legend(frameon=False, loc="upper left")
     for c in conds:
         k = c.replace("-", "m").replace("_x", "x").replace(".", "")
@@ -173,7 +158,7 @@ def main():
     # ---- multipath (d): BER envelope against nu for each receiver, arrival d24 h0.5
     d, L1, L2 = load("multipath")
     Smov = [S for S in d["S"] if S is not None]
-    a = ax[3]
+    a = ax[2]
     cm = "d24_h0.5"
     for lab, f, col, ls in (("board LMS, 16 taps (L2)", lambda S: env2(L2, cm, S, "p")[2], GRAY, ":"),
                             ("LMS, 16 taps", lambda S: env1(L1, cm, S, "LMS16")[2], BLUE3[0], "-"),
@@ -190,7 +175,7 @@ def main():
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlabel("$\\nu$ (cycles per symbol)"); a.set_ylabel("BER $\\times10^{4}$")
     a.set_ylim(3e-3, 3e7); a.set_yticks([1e-2, 1e-1, 1, 10, 100, 1000, 1e4])
     a.text(1.2e-5, 1e-2, "DFE: no errors ($\\blacktriangledown$ on the axis)", fontsize=4.6, color=ORANGE)
-    a.set_title("(d) echo 24 late, gain 0.5", loc="left")
+    a.set_title("(c) echo 24 late, gain 0.5", loc="left")
     a.legend(frameon=False, loc="upper left", ncol=1, fontsize=4.3)
     for c in d["conds"]:
         k = c.replace("_h", "h").replace(".", "")

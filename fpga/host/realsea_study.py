@@ -1,6 +1,6 @@
 # realsea_study.py -- the limitations of the final report (Sec. 11) that the board can model, measured on the same link:
 #   python realsea_study.py fading      deep (Rayleigh) fading of the received power at the platform's Doppler; LMS, NLMS,
-#                                       LMS behind an AGC and RLS (L1); the board's receivers incl. G4 and NLMS (L2)
+#                                       LMS behind an AGC (L1); the board's receivers incl. G4 and NLMS (L2)
 #   python realsea_study.py impulse     Bernoulli impulses (snapping shrimp); LMS, clipped-error LMS, blanking (L1); board (L2)
 #   python realsea_study.py multipath   an arrival beyond the 16-tap filter; LMS of 16/32/64 taps, a DFE (L1); board (L2)
 #   python realsea_study.py all
@@ -52,8 +52,6 @@ def job(spec):
         for p in P_L1:
             add1("NLMS16", p, Q.lms(r, d, nt, 16, 2.0 ** -p * P, 1, 1e-3, 0.0))
             add1("AGC+LMS16", p, Q.lms(ra, d, nt, 16, 2.0 ** -p, 0, 1e-3, 0.0))
-        for k in range(4, 13):
-            add1("RLS16", k, Q.rls(r, d, nt, 16, 1.0 - 2.0 ** -k, 1e-2))
     if study == "impulse":
         rb = np.where(np.abs(r) > 3.0, 0.0, r)                    # blanking: samples beyond 3 (the clean signal stays below 2.1)
         for p in P_L1:

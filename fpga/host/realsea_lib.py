@@ -1,11 +1,10 @@
 # realsea_lib.py -- effects of a real sea that the project's channel left out (final report, Sec. 11), on the same link:
-# deep fading of the received power, impulsive noise (snapping shrimp), an arrival beyond the 16-tap filter, and a
-# faster-tracking receiver (RLS).
+# deep fading of the received power, impulsive noise (snapping shrimp) and an arrival beyond the 16-tap filter.
 #   Channel: the bit-true front end of bitstream v5 (app_lib.front_end_v5 = chan_front_syn.v): gain table (Rayleigh
 #   envelope at the Doppler of the platform), one extra arrival x[n-D], Bernoulli impulses (noise << sh).
 #   L2: the hardware receivers, bit-true (app_lib.fxp_receivers_ext: LMS at fixed mu, gearbox G4, power-of-two NLMS).
 #   L1: floating-point receivers on the same received samples (r_q / 4096): LMS, NLMS, LMS with a clipped error, LMS
-#       behind an automatic gain control, RLS, longer LMS filters, and an LMS decision-feedback equalizer (supervised).
+#       behind an automatic gain control, longer LMS filters, and an LMS decision-feedback equalizer (supervised).
 # Responsible member: Pradeep Kumar (review, verification, viva)
 # Written with AI assistance (Claude, Anthropic), project decision D-06.
 import os, sys
@@ -109,46 +108,6 @@ def agc(r, shift):
         if P < 1e-4:
             P = 1e-4
     return out
-
-
-@njit(cache=True)
-def rls(r, d, nt, L, lam, delta):
-    """Exponentially weighted RLS (forgetting factor lam), a priori error.  (MSE, BER) over n >= nt."""
-    w = np.zeros(L); u = np.zeros(L); P = np.eye(L) / delta; sse = 0.0; nerr = 0
-    k = np.zeros(L); Pu = np.zeros(L)
-    il = 1.0 / lam
-    for n in range(len(r)):
-        for i in range(L - 1, 0, -1):
-            u[i] = u[i - 1]
-        u[0] = r[n]
-        y = 0.0
-        for i in range(L):
-            y += w[i] * u[i]
-        e = d[n] - y
-        if n >= nt:
-            sse += e * e
-            if (y >= 0.0) != (d[n] >= 0.0):
-                nerr += 1
-        den = lam
-        for i in range(L):
-            s = 0.0
-            for j in range(L):
-                s += P[i, j] * u[j]
-            Pu[i] = s
-            den += u[i] * s
-        for i in range(L):
-            k[i] = Pu[i] / den
-            w[i] += k[i] * e
-        for i in range(L):
-            for j in range(L):
-                P[i, j] = (P[i, j] - k[i] * Pu[j]) * il
-        # keep P symmetric (numerical drift over 10^6 updates)
-        for i in range(L):
-            for j in range(i + 1, L):
-                s = 0.5 * (P[i, j] + P[j, i])
-                P[i, j] = s; P[j, i] = s
-    m = len(r) - nt
-    return sse / m, nerr / m
 
 
 @njit(cache=True)
