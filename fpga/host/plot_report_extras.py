@@ -40,7 +40,7 @@ def nu_range(app):
 
 
 def appmap():
-    fig, ax = plt.subplots(figsize=(3.4, 2.55), facecolor=SURF)
+    fig, ax = plt.subplots(figsize=(3.4, 3.15), facecolor=SURF)
     ax.set_facecolor(SURF)
     rows = []
     for i, app in enumerate(APPS):
@@ -50,15 +50,15 @@ def appmap():
     for (lab, S), ha in zip(LIMITS, ("right", "center", "left")):    # labels left of, on and right of their lines
         nu = 1.0 / (152 * S)
         ax.axvline(nu, color=LIM, lw=1.1, ls="--")
-        ax.text(nu * (0.92 if ha == "right" else 1.08 if ha == "left" else 1.0), -0.75, lab, color=INK, fontsize=5.5,
+        ax.text(nu * (0.92 if ha == "right" else 1.08 if ha == "left" else 1.0), -0.75, lab, color=INK, fontsize=7.2,
                 ha=ha, va="bottom")
     ax.set_xscale("log")
     ax.set_xlim(5e-6, 2e-2)
     ax.set_yticks(range(len(APPS)))
-    ax.set_yticklabels([r[0] for r in rows], fontsize=5)
-    ax.set_ylim(len(APPS) - 0.5, -0.85)                         # top row first, room for the limit labels
-    ax.set_xlabel("normalised variation $f_D T_s$ (cycles/symbol)", fontsize=6, color=INK2)
-    ax.tick_params(axis="x", labelsize=5.5, colors=INK2)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=6.8, linespacing=1.15)
+    ax.set_ylim(len(APPS) - 0.5, -1.05)                         # top row first, room for the limit labels
+    ax.set_xlabel("normalised variation $f_D T_s$\n(cycles per symbol)", fontsize=7.8, color=INK2)
+    ax.tick_params(axis="x", labelsize=7.2, colors=INK2)
     ax.tick_params(axis="y", length=0, colors=INK)
     ax.grid(True, axis="x", which="major", color=GRID, linewidth=0.5)
     ax.set_axisbelow(True)
@@ -78,20 +78,20 @@ def teaser():
     m = {r["scenario"]: r for r in json.load(open(os.path.join(RES, "image_metrics.json")))["rows"]}
     rows = [("10dB_S1000", "$S=1000$, $\\mu=2^{-8}$"), ("10dB_S1_mu2-5", "$S=1$, $\\mu=2^{-5}$")]
     orig = mpimg.imread(os.path.join(RES, "image_original_128x72.png"))
-    fig, ax = plt.subplots(2, 4, figsize=(7.0, 2.35), facecolor=SURF)
+    fig, ax = plt.subplots(2, 4, figsize=(7.0, 3.0), facecolor=SURF)
     names = {"R1": "R1 direct", "R2": "R2 frozen LMS", "R3": "R3 adaptive LMS"}
     for i, (sc, lab) in enumerate(rows):
         r = m[sc]
         ims = [orig] + [mpimg.imread(os.path.join(RES, f"image_{sc}_{rx}.png")) for rx in ("R1", "R2", "R3")]
-        titles = ["transmitted"] + [f"{names[rx]}: {w} wrong pixels" for rx, w in zip(("R1", "R2", "R3"), r["wrong_pixels"])]
+        titles = ["transmitted\n "] + [f"{names[rx]}\n{w} wrong pixels" for rx, w in zip(("R1", "R2", "R3"), r["wrong_pixels"])]
         for j in range(4):
             a = ax[i, j]
             a.imshow(ims[j], interpolation="nearest")
             a.set_xticks([]); a.set_yticks([])
             for s in a.spines.values(): s.set_visible(False)
-            a.set_title(titles[j], fontsize=6.5, color=INK, pad=2)
-        ax[i, 0].set_ylabel(lab, fontsize=6, color=INK2)
-    fig.tight_layout(pad=0.3, h_pad=0.6, w_pad=0.4)
+            a.set_title(titles[j], fontsize=7.8, color=INK, pad=2.5, linespacing=1.1)
+        ax[i, 0].set_ylabel(lab, fontsize=7.8, color=INK2)
+    fig.tight_layout(pad=0.3, h_pad=1.0, w_pad=0.6)
     out = os.path.join(FIGS, "teaser.pdf")
     fig.savefig(out, facecolor=SURF, bbox_inches="tight", pad_inches=0.02)
     print("written", out)

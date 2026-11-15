@@ -18,8 +18,8 @@ MU = [("6", "#86b6ef", "D"), ("8", "#2a78d6", "o"), ("10", "#184f95", "v")]     
 SCREEN = dict(size=(15, 4.6), lw=2.0, ms=6, mew=1.5, f_lab=9, f_tit=10, f_ann=8, f_leg=8, f_tick=9, f_note=7, dx=6,
               xlabel="symbols per channel step S (faster variation to the right)",
               titles=("(a) BER, 10 dB, mu = 2^-8 (dotted: static channel)", "(b) R3 BER against step size, 10 dB", "(c) MSE, 10 dB"))
-REPORT = dict(size=(7.0, 2.75), lw=1.3, ms=3.2, mew=0.8, f_lab=6.5, f_tit=7, f_ann=5.5, f_leg=5.5, f_tick=6, f_note=5, dx=3,
-              xlabel="S, symbols per step (faster to the right)",
+REPORT = dict(size=(7.0, 3.3), lw=1.4, ms=3.6, mew=0.8, f_lab=8.3, f_tit=8.5, f_ann=7, f_leg=7.2, f_tick=7.8, f_note=6.8, dx=3,
+              xlabel="$S$, symbols per step (faster $\\rightarrow$)",
               titles=("(a) BER, 10 dB, $\\mu=2^{-8}$", "(b) R3 BER, 10 dB", "(c) MSE, 10 dB"))
 
 
@@ -77,7 +77,7 @@ def main():
             line(ax, k, xs, ys, col, mk, f"R3, $\\mu=2^{{-{p}}}$", f"$2^{{-{p}}}$")
     ax.axhline(1e-4, color=INK2, lw=0.8, ls="--")
     style(ax, k, k["titles"][1], "bit error rate")
-    ax.legend(frameon=False, fontsize=k["f_leg"], labelcolor=INK, loc="lower right", bbox_to_anchor=(1.0, 0.07))
+    ax.legend(frameon=False, fontsize=k["f_leg"], labelcolor=INK, loc="upper left", bbox_to_anchor=(0.0, 1.0))
     # (c) R3 MSE for three step sizes, and R2
     ax = axs[2]
     for (p, col, mk) in MU:
