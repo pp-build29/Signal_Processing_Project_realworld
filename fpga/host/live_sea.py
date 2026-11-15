@@ -12,6 +12,7 @@
 #   python live_sea.py                         microphone, start as a diver (0.5 m/s), moderate sea, play the smart modem
 #   python live_sea.py --file demo_clips/armstrong_small_step.ogg     a clip instead of the microphone (paced in real time)
 #   python live_sea.py --check results/live_sea/<run>                 re-run a saved live session through the bit-true model
+#   python live_sea.py --mic "OnePlus Buds" --out "Speakers (Realtek" --speed 0 --sea rough --harsh --plan    viva: scripted changes
 # Keys: up / down = faster / slower sender; left / right = quieter / noisier sea (new run); 0 = hear the original, 1 = no correction, 2 = frozen, 3 = smart; q = stop.
 # Options: --harsh (fading at the harsh end of the channel with abrupt jumps, v4), --sea glassy|still|calm|moderate|rough|stormy, --speed <index>, --seconds, --mic <name part>, --out <name part>, --gain, --port,
 #          --nlms (power-of-two NLMS inside the smart modem), --gk <block length> (gearbox, default 4096), --slow (platforms 0.002..0.12 m/s), --no-play.
@@ -175,6 +176,8 @@ def main():
     ap.add_argument("--no-play", action="store_true")
     ap.add_argument("--harsh", action="store_true", help="harsh sea: fading at the harsh end with abrupt jumps (v4)")
     ap.add_argument("--auto", type=float, default=0.0, help="test: change the speed up every N seconds and stop after the last")
+    ap.add_argument("--plan", action="store_true", help="viva schedule: R1 at 20 s, R3 at 35 s, diver at 50 s, glassy sea at "
+                                                        "80 s, stormy at 110 s, stop at 135 s; every change marked on the graphs")
     a = ap.parse_args()
     global G_K, PLATFORMS
     G_K = a.gk
@@ -288,10 +291,34 @@ def main():
             S.stop.set()
     fig.canvas.mpl_connect("key_press_event", on_key)
 
+    # --plan: the viva schedule -- the settings change by themselves at fixed session times, each change marked on the graphs
+    plan = [] if not a.plan else [
+        (20, "hear", "r1", "you hear R1 (no equalizer)"), (35, "hear", "r3", "you hear R3 again"),
+        (50, "speed", 3, "sender -> diver, 0.5 m/s"), (80, "sea", 0, "sea -> glassy, 30 dB"),
+        (110, "sea", 5, "sea -> stormy, 8 dB"), (135, "stop", None, "end of the demo")]
+    events = []                                                  # (session time, label) of the changes made
+    if plan:
+        print("plan (session time): " + ";  ".join(f"{t} s {lab}" for t, _, _, lab in plan), flush=True)
     t_auto = time.time()
     while not S.stop.is_set() and plt.fignum_exists(fig.number):
         if time.time() - S.t_start > a.seconds:
             break
+        now_p = time.time() - S.t_start
+        while plan and now_p >= plan[0][0]:
+            tp, kind, val, lab = plan.pop(0)
+            if kind == "hear":
+                hear["src"] = val
+            elif kind == "speed":
+                S.want_idx = val
+            elif kind == "sea":
+                S.want_sea = val
+            elif kind == "stop":
+                S.stop.set()
+            events.append((now_p, lab))
+            print(f"[{now_p:6.1f} s] {lab}", flush=True)
+        if a.plan:
+            nxt = f"next at {plan[0][0]} s: {plan[0][3]}  (in {plan[0][0] - now_p:.0f} s)" if plan else ""
+            keys.set_text(f"session time {now_p:5.1f} s     {nxt}")
         if a.auto and time.time() - t_auto > a.auto:
             t_auto = time.time()
             if a.auto_sea and S.want_sea < len(S.seas) - 1:
@@ -329,6 +356,10 @@ def main():
                     e = np.unpackbits(np.bitwise_xor(rx, sent[:m * B])).reshape(m, -1).sum(axis=1) / (8 * B) * 1e4
                     ax_err.plot(r["t0"] + 0.5 + (np.arange(m) + 0.5) * B / FS, np.maximum(e, 0.3), color=COL[x], lw=1.5,
                                 label=LAB[x] if r is runs[-1] else None)
+        for te, lab in events:
+            for ax in (ax_mu, ax_err):
+                ax.axvline(te, color="#8e24aa", ls="--", lw=1.2)
+            ax_mu.text(te + 0.2, 11.45, f"{te:.0f} s: {lab}", fontsize=8, color="#8e24aa", va="bottom", rotation=90)
         ax_mu.set_ylim(11.6, 5.4); ax_mu.set_yticks(range(6, 12))
         ax_mu.set_yticklabels([f"{REACT[q]}  (2^-{q})" for q in range(6, 12)], fontsize=8.5)
         ax_mu.set_xlim(max(0, now - WIN), max(WIN, now)); ax_mu.set_xlabel("time (s)")
