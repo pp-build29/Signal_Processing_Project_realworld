@@ -41,3 +41,24 @@ The PPR asked how fast the channel may change before a fixed-point LMS equalizer
 \nb{The AI assistant Claude (Anthropic) \cite{claude} was used throughout the project, under the team's direction. It wrote most of the code -- the Python simulation and analysis scripts, the theory model, the Verilog modules and testbenches, and the Vivado and board scripts -- and drafted the report text, tables and figures from the results. It also helped to find literature sources.}
 
 \nb{Most of the work was checked manually by the team and edited in places. The team set the research question and the plan, decided which experiments to run and which results to keep, ran the experiments and the demonstrations on the board, reviewed and tested the code, and checked the sources and the results against the literature and against each other. Doubtful results were questioned and measured again, for example with many more seeds, and studies that could not be verified on the board were removed. Every number in this report comes from running this code and the tools (iverilog, Vivado, the Boolean Board); the logs are in the code package. The prompts given to the AI are documented, in the order of the work, in the separate file \texttt{AI\_Prompt\_Record.pdf}. This replaces the PPR's statement that no simulation output is AI-generated, which does not describe this work. The team is responsible for explaining and defending every part of this report.}
+
+\section{\nb{Team Contributions}}
+\label{sec:team}
+\nb{The research question, the plan and the reports were shared by the whole team. Each member owned the parts below: they reviewed, tested and verified them, and will defend them in the viva. Every code file names its responsible member in its header.}
+
+\begin{table}[h]
+\centering\small
+\caption{\nb{Work of each team member.}}
+\label{tab:team}
+\begin{tabular}{@{}>{\color{blue}}p{0.24\linewidth}>{\color{blue}}p{0.70\linewidth}@{}}
+\toprule
+Member & Work owned\\
+\midrule
+Pradeep Kumar & Research design and theory model; the LMS core RTL and its bit-exact tests; the application extension (speed rating, gearbox, random and harder seas, decision-directed operation with pilots, NLMS and the signal-level study); the multi-seed studies; integration of the final report.\\
+Gautam Garg & Board link and host software: UART, payload transport, board-versus-model checks, board sweeps and the board confirmation of the midterm results, the audio, image and live demonstrations, and the board figures.\\
+Bhavyam Shankar & FPGA top level and pin constraints, synthesis and timing closure, the bitstreams and board programming, and the switch demonstration.\\
+Aniket Mohapatra & Literature review and reference audit; the channel and noise front end and its bit-true reference model, with their tests.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
