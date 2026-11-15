@@ -10,6 +10,8 @@ R1 (no equaliser), R2 (equaliser frozen after training) and R3 (adaptive LMS). T
 channel step (S) the adaptive equaliser needs at each step size μ, first in floating point (L1) and fixed point (L2),
 then in RTL (L3), in Vivado (L4) and measured on a Real Digital Boolean Board (Spartan-7, L5).
 
+**First time here? Read [`READ_ME_FIRST.txt`](READ_ME_FIRST.txt)**: what is where, the order to read the report in, and how to check the claims.
+
 **To run the board demonstration (presentation, 20 Nov), start with [`DEMO.md`](DEMO.md):** setup, two quick-start commands, and every stage with its command and expected result. Python packages: [`requirements.txt`](requirements.txt).
 
 ## This repository: the version with the real-world extension
