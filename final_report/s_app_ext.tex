@@ -7,6 +7,27 @@
 \label{sec:appext}
 \nb{\Cref{sec:applications} placed the measured tracking limit next to real links. This section turns it into four pieces of a receiver that could be used on such a link, with underwater acoustic communication as the target, because there the normalised Doppler is largest (\cref{fig:appmap}). M1 rates every step size for a given platform; M2 lets the receiver choose $\mu$ itself; M3 replaces the deterministic triangle by random fading and checks the map; M4 removes the known reference. Harder seas, NLMS and live audio follow. \Cref{tab:appglance} summarises the answers. Every hardware feature is in the bit-true model (\lvl{L2}), in RTL that equals it bit for bit (\lvl{L3}), and on the Boolean Board, where all 2090 runs of this section (27 of M1, 1937 of M2--M4, the harder seas and NLMS, and 126 with an unknown signal level; about $2.4\times10^9$ tracking symbols) equal the model count for count (\lvl{L5}); 15\,040 further board runs repeat the conclusions over 10--30 seeds (\cref{sec:seeds}). Model-only are the rejected threshold design of M2 and the speed profile; the floating-point NLMS study is \lvl{L1}. Every feature is off by default, and with all of them off the extended design is the original one (checked below). Unless stated: primary channel, 12\,dB, $N_T=30\,000$, $10^6$ tracking symbols per point ($2\times10^6$ for M1), one noise seed, build $B_{\rm mul}=12$, $B_{\rm acc}=16$, round to nearest.}
 
+
+\nb{\emph{Relation to the problem statement.} The extension does not change the research question of the PPR (Sec.~3.1): how fast may the channel vary before a fixed-point LMS equalizer can no longer track it \emph{well enough to be useful}? It asks what that limit means for a real link, and whether a receiver can respect it without being told the channel's speed. As the PPR requires for every extension (Sec.~11), it was started only after the core plan P1--P10 was complete (\cref{sec:fpga}). Each piece answers either a part of the PPR's question or one of the two extensions it named (\cref{tab:appppr}). The core results of \cref{sec:results14,sec:fpga} do not depend on any of them.}
+
+\begin{table}[t]
+\centering\small
+\caption{\nb{What the PPR asked and which part of the extension answers it.}}
+\label{tab:appppr}
+\label{sec:appppr}
+\begin{tabular}{@{}>{\color{blue}}p{0.36\linewidth}>{\color{blue}}p{0.58\linewidth}@{}}
+\toprule
+In the PPR & Answered by\\
+\midrule
+``well enough to be useful'' (Sec.~3.1) & M1: the boundary $S^\star\approx0.11/\mu$ as a speed limit for a link; about 0.12\,m/s underwater at 2\,ksymbol/s\\
+Objective 4: an optimum $\mu$ exists for each variation rate & M2 (\cref{sec:muopt}): a receiver that finds it without knowing the rate; MSE within 6\,\% of the best fixed $\mu$\\
+Triangle and sinusoid should track alike at matched rates & M3 and harder seas (\cref{sec:trisin}): random and harsh seas; the rating holds within a factor of two, and theory predicts each ratio within 0.04\\
+Adaptation after training: supervised or decision-directed (Sec.~5.3) & M4 (\cref{sec:dd}): no pilots needed at $\mu=2^{-8}$; one per 16 symbols at $\mu=2^{-6}$\\
+Extension 1 (Sec.~11.1): does NLMS extend the trackable rate enough to justify its hardware? & No: at most 3\,\% lower MSE (\cref{sec:nlms}); its value is robustness to an unknown received level\\
+Extension 2 (Sec.~11.2): live audio & Live microphone audio through the board, with $\mu$ chosen in real time; every session reproduced exactly by the model (\cref{sec:livesea})\\
+\bottomrule
+\end{tabular}
+\end{table}
 \begin{table*}[t]
 \centering\small
 \caption{\nb{The application extension at a glance (underwater acoustic link, 12\,kHz carrier, 2\,ksymbol/s). Every board run equals the bit-true model.}}
