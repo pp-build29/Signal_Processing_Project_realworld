@@ -1,0 +1,11 @@
+{
+ "level": "L5 live session vs L2 bit-true model",
+ "lines": [
+  "run 0: Sensor on a mooring line (0.05 m/s), 370000 bytes (46.2 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 1: Diver swimming (0.5 m/s), 235200 bytes (29.4 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 2: Diver swimming (0.5 m/s), 231200 bytes (28.9 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "run 3: Diver swimming (0.5 m/s), 194400 bytes (24.3 s): R1/R2/R3 bytes True/True/True, step size per byte True, counters True -> IDENTICAL",
+  "ALL IDENTICAL to the L2 model"
+ ],
+ "all_identical": true
+}
