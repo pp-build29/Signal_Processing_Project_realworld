@@ -1,0 +1,8 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+
+sender                  speed  x rated    S     mu | bit errors R1 / R2 / R3 (of 512000) | R3 audio SNR | board == model
+moored sensor          0.05m/s     0.4x   33   2^-8 |  18411 /  1580 /    31 |   23.2 dB | True
+drifting buoy          0.10m/s     0.9x   16   2^-6 |  18626 /  1278 /   141 |   14.6 dB | True
+diver                  0.50m/s     4.3x    3   2^-6 |  18475 /  1275 /   491 |    8.2 dB | True
+underwater vehicle     1.50m/s    12.8x    1   2^-6 |  18424 /  1305 /   771 |    6.5 dB | True
+ALL IDENTICAL TO THE MODEL

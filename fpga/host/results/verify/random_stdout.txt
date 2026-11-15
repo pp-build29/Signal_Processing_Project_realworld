@@ -1,0 +1,9 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+random: 100/500 on the board, 14 s
+random: 200/500 on the board, 28 s
+random: 300/500 on the board, 42 s
+random: 400/500 on the board, 55 s
+random: 500/500 on the board, 70 s
+random: model runs (8 workers)
+random: 500/500 identical; by kind: G4 137/137, G4+nlms 55/55, dd 57/57, fixed 129/129, level 49/49, nlms 73/73
+written C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\verify\random.json

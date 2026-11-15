@@ -1,0 +1,8 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+Triangle channel S = 5 (a diver gliding, about 0.33 m/s), 10 dB, noise seed 1; training preamble 30000 known symbols, then the clip
+1. supervised (knows every symbol)      mu=2^-6 | bit errors R1 / R2 / R3 =  24574 /  2860 /   1305 of 512000 | R3 audio SNR   4.8 dB | board == model True
+2. own decisions, no pilots             mu=2^-6 | bit errors R1 / R2 / R3 =  24574 /  2860 / 145672 of 512000 | R3 audio SNR -13.0 dB | board == model True
+3. own decisions, 1 pilot every 64      mu=2^-6 | bit errors R1 / R2 / R3 =  24574 /  2860 /   2689 of 512000 | R3 audio SNR   2.0 dB | board == model True
+4. own decisions, 1 pilot every 16      mu=2^-6 | bit errors R1 / R2 / R3 =  24574 /  2860 /   3250 of 512000 | R3 audio SNR   1.5 dB | board == model True
+5. own decisions, no pilots, mu 2^-8    mu=2^-8 | bit errors R1 / R2 / R3 =  24574 /  3219 /    518 of 512000 | R3 audio SNR   8.1 dB | board == model True
+ALL IDENTICAL TO THE MODEL

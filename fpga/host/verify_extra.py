@@ -121,6 +121,10 @@ def model(s):
     return [int(x) for x in o["counters"]]
 
 
+def model_group(specs):
+    return [model(s) for s in specs]
+
+
 def test_random(a):
     import protocol as P, l2_ref as R, app_lib as A, seed_study as Q
     sp = random_specs(500)
@@ -150,11 +154,15 @@ def test_random(a):
         send(f)
     b.s.close()
     print(f"random: model runs ({a.workers} workers)", flush=True)
-    nmax = NT + max(s["n_eval"] for s in sp)
-    for sd in sorted({s["noise_seed"] for s in sp}):
-        A.noise_cached(R.ff, nmax, sd)
+    groups = {}                                         # one worker per noise seed: it builds that seed's noise cache
+    for i, s in enumerate(sp):                          # itself, and no two workers ever write the same cache file
+        groups.setdefault(s["noise_seed"], []).append(i)
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
-        res = list(ex.map(model, sp, chunksize=2))
+        out = list(ex.map(model_group, [[sp[i] for i in g] for g in groups.values()], chunksize=1))
+    res = [None] * len(sp)
+    for g, r in zip(groups.values(), out):
+        for i, c in zip(g, r):
+            res[i] = c
     nok = 0
     for s, c in zip(sp, res):
         s["counters_L2"] = c; s["identical"] = c == s["counters_L5"]; nok += s["identical"]

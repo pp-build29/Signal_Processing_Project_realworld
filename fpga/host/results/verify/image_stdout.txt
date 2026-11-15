@@ -1,0 +1,12 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+astronaut 10 dB, static           : bit errors R1/R2/R3 = 248/1/0 of 294912 | board == model True
+astronaut 10 dB, S = 1000         : bit errors R1/R2/R3 = 13647/1601/97 of 294912 | board == model True
+astronaut 10 dB, S = 28           : bit errors R1/R2/R3 = 13193/1600/166 of 294912 | board == model True
+astronaut 10 dB, S = 1            : bit errors R1/R2/R3 = 13137/1615/428 of 294912 | board == model True
+astronaut 10 dB, S = 1, mu = 2^-5 : bit errors R1/R2/R3 = 13137/2041/5569 of 294912 | board == model True
+hubble 10 dB, static           : bit errors R1/R2/R3 = 296/1/1 of 294912 | board == model True
+hubble 10 dB, S = 1000         : bit errors R1/R2/R3 = 13203/1007/74 of 294912 | board == model True
+hubble 10 dB, S = 28           : bit errors R1/R2/R3 = 12855/957/102 of 294912 | board == model True
+hubble 10 dB, S = 1            : bit errors R1/R2/R3 = 12877/957/253 of 294912 | board == model True
+hubble 10 dB, S = 1, mu = 2^-5 : bit errors R1/R2/R3 = 12877/1521/5656 of 294912 | board == model True
+written C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\verify\image.json

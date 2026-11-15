@@ -67,6 +67,12 @@ Add `--out "Speakers (Realtek"` (your speaker) to each command. With `--step` th
 Enter), plays the result, and shows a window with the sent and received waveforms (wrong samples in red), the bit
 errors, and whether the board equals the model.
 
+**Underwater sound instead of speech:** stages 5, 8 and 9 also run on a humpback whale song (NOAA, public domain):
+add `--file demo_clips/humpback_whale_alaska.ogg`. Results go to their own folder (`results/payload/<demo>_humpback_whale_alaska/`).
+The numbers differ from the table below, because the clip is different, but every byte still equals the model. In stage
+9 the whale clip happens not to lose lock with one pilot every 64 symbols, because losing lock is a chance event (15 %
+of runs over 30 seeds). Use the speech clip if you want to show the loss.
+
 | # | Stage | Command | What you should get (R3 bit errors) | What it shows |
 |---|---|---|---|---|
 | 5 | Speed rating (M1) | `python speed_demo.py --step --play` | Moored sensor 0.05 m/s: 23. Buoy 0.10 m/s: 140. Diver 0.5 m/s: 504. Vehicle 1.5 m/s: 759 (of 512 000). | The limit is a speed limit, about 0.12 m/s for plain LMS here, and you hear quality fall beyond it. |

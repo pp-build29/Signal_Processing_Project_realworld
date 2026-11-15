@@ -1,0 +1,90 @@
+{
+ "level": "L5 board, every byte compared with L2",
+ "S": 5,
+ "ebn0_db": 10.0,
+ "rows": [
+  {
+   "run": "supervised (knows every symbol)",
+   "mu": "2^-6",
+   "settings": "supervised",
+   "bit_errors": [
+    24574,
+    2860,
+    1305
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 4.753073805217277,
+   "identical_to_L2": true
+  },
+  {
+   "run": "own decisions, no pilots",
+   "mu": "2^-6",
+   "settings": {
+    "dd": 1,
+    "pilot_K": 32768,
+    "pilot_len": 0
+   },
+   "bit_errors": [
+    24574,
+    2860,
+    145672
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": -12.993155286336826,
+   "identical_to_L2": true
+  },
+  {
+   "run": "own decisions, 1 pilot every 64",
+   "mu": "2^-6",
+   "settings": {
+    "dd": 1,
+    "pilot_K": 64,
+    "pilot_len": 1
+   },
+   "bit_errors": [
+    24574,
+    2860,
+    2689
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 2.026089259541017,
+   "identical_to_L2": true
+  },
+  {
+   "run": "own decisions, 1 pilot every 16",
+   "mu": "2^-6",
+   "settings": {
+    "dd": 1,
+    "pilot_K": 16,
+    "pilot_len": 1
+   },
+   "bit_errors": [
+    24574,
+    2860,
+    3250
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 1.4718158375155297,
+   "identical_to_L2": true
+  },
+  {
+   "run": "own decisions, no pilots, mu 2^-8",
+   "mu": "2^-8",
+   "settings": {
+    "dd": 1,
+    "pilot_K": 32768,
+    "pilot_len": 0
+   },
+   "bit_errors": [
+    24574,
+    3219,
+    518
+   ],
+   "bits": 512000,
+   "r3_audio_snr_db": 8.129015423050138,
+   "identical_to_L2": true
+  }
+ ],
+ "all_identical": true,
+ "date": "2026-11-15 17:50"
+}

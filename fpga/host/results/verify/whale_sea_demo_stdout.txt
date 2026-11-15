@@ -1,0 +1,7 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+Sender: drifting buoy, 0.1 m/s (about the rated 0.12 m/s): nu = 0.00040 cycles/symbol, triangle S = 16; 12 dB; noise seed 1, sea seed 300
+1. triangle (the rating's channel)  mu=2^-6 | bit errors R1 / R2 / R3 =  18626 /  1278 /   141 of 512000 | R3 audio SNR  14.6 dB | board == model True
+2. random Jakes fading (M3)         mu=2^-6 | bit errors R1 / R2 / R3 =  10908 /    16 /    36 of 512000 | R3 audio SNR  21.8 dB | board == model True
+3. harsh sea with jumps             mu=2^-6 | bit errors R1 / R2 / R3 =  40037 /   110 /   386 of 512000 | R3 audio SNR  11.3 dB | board == model True
+4. harsh sea, smaller step          mu=2^-8 | bit errors R1 / R2 / R3 =  40037 /   110 /    53 of 512000 | R3 audio SNR  20.7 dB | board == model True
+ALL IDENTICAL TO THE MODEL

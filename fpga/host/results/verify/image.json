@@ -1,0 +1,161 @@
+{
+"level": "L5 board, every decoded byte compared with L2",
+"ident": {
+"B_MUL": 12,
+"B_ACC": 16,
+"RND": 1,
+"version": 5
+},
+"images": {
+"astronaut": {
+"source": "NASA astronaut Eileen Collins (public domain, scikit-image data.astronaut)",
+"size": [
+144,
+256
+],
+"rows": [
+{
+"scenario": "10 dB, static",
+"mu": "2^-8",
+"S": null,
+"ebn0_db": 10.0,
+"bit_errors": [
+248,
+1,
+0
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1000",
+"mu": "2^-8",
+"S": 1000,
+"ebn0_db": 10.0,
+"bit_errors": [
+13647,
+1601,
+97
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 28",
+"mu": "2^-8",
+"S": 28,
+"ebn0_db": 10.0,
+"bit_errors": [
+13193,
+1600,
+166
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1",
+"mu": "2^-8",
+"S": 1,
+"ebn0_db": 10.0,
+"bit_errors": [
+13137,
+1615,
+428
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1, mu = 2^-5",
+"mu": "2^-5",
+"S": 1,
+"ebn0_db": 10.0,
+"bit_errors": [
+13137,
+2041,
+5569
+],
+"bits": 294912,
+"identical_to_L2": true
+}
+]
+},
+"hubble": {
+"source": "Hubble eXtreme Deep Field (NASA, public domain, scikit-image data.hubble_deep_field)",
+"size": [
+144,
+256
+],
+"rows": [
+{
+"scenario": "10 dB, static",
+"mu": "2^-8",
+"S": null,
+"ebn0_db": 10.0,
+"bit_errors": [
+296,
+1,
+1
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1000",
+"mu": "2^-8",
+"S": 1000,
+"ebn0_db": 10.0,
+"bit_errors": [
+13203,
+1007,
+74
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 28",
+"mu": "2^-8",
+"S": 28,
+"ebn0_db": 10.0,
+"bit_errors": [
+12855,
+957,
+102
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1",
+"mu": "2^-8",
+"S": 1,
+"ebn0_db": 10.0,
+"bit_errors": [
+12877,
+957,
+253
+],
+"bits": 294912,
+"identical_to_L2": true
+},
+{
+"scenario": "10 dB, S = 1, mu = 2^-5",
+"mu": "2^-5",
+"S": 1,
+"ebn0_db": 10.0,
+"bit_errors": [
+12877,
+1521,
+5656
+],
+"bits": 294912,
+"identical_to_L2": true
+}
+]
+}
+},
+"seconds": 130,
+"date": "2026-11-15 17:48"
+}
