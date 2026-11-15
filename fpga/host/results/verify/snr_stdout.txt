@@ -1,0 +1,11 @@
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+ 4.0 dB: R1 BER 3.428e-02 [3.424e-02, 3.432e-02]  closed form: bounded noise 3.429e-02 (inside)  Gaussian 3.420e-02 (outside)
+ 5.0 dB: R1 BER 2.369e-02 [2.366e-02, 2.372e-02]  closed form: bounded noise 2.370e-02 (inside)  Gaussian 2.373e-02 (outside)
+ 6.0 dB: R1 BER 1.538e-02 [1.535e-02, 1.540e-02]  closed form: bounded noise 1.539e-02 (inside)  Gaussian 1.554e-02 (outside)
+ 7.0 dB: R1 BER 9.216e-03 [9.197e-03, 9.235e-03]  closed form: bounded noise 9.224e-03 (inside)  Gaussian 9.459e-03 (outside)
+ 8.0 dB: R1 BER 4.992e-03 [4.979e-03, 5.006e-03]  closed form: bounded noise 4.997e-03 (inside)  Gaussian 5.257e-03 (outside)
+ 9.0 dB: R1 BER 2.379e-03 [2.369e-03, 2.388e-03]  closed form: bounded noise 2.381e-03 (inside)  Gaussian 2.612e-03 (outside)
+10.0 dB: R1 BER 9.575e-04 [9.515e-04, 9.636e-04]  closed form: bounded noise 9.600e-04 (inside)  Gaussian 1.129e-03 (outside)
+11.0 dB: R1 BER 3.072e-04 [3.037e-04, 3.106e-04]  closed form: bounded noise 3.090e-04 (inside)  Gaussian 4.096e-04 (outside)
+12.0 dB: R1 BER 7.134e-05 [6.970e-05, 7.301e-05]  closed form: bounded noise 7.238e-05 (inside)  Gaussian 1.188e-04 (outside)
+written C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\verify\snr.json

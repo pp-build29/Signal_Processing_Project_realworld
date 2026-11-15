@@ -18,8 +18,8 @@ REP = os.path.join(HERE, "..", "..", "final_report")
 SURF, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE3 = ["#86b6ef", "#2a78d6", "#184f95"]          # one hue, light -> dark (ordered: SNR or mu)
 ORANGE, GRAY = "#eb6834", "#a3a29d"
-plt.rcParams.update({"font.size": 6, "axes.edgecolor": INK2, "axes.labelcolor": INK2, "xtick.color": INK2,
-                     "ytick.color": INK2, "axes.titlesize": 6.5, "axes.titlecolor": INK, "legend.fontsize": 5.2})
+plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": INK2, "axes.labelcolor": INK2, "xtick.color": INK2,
+                     "ytick.color": INK2, "axes.titlesize": 9.5, "axes.titlecolor": INK, "legend.fontsize": 7.5})
 
 
 def load(name):
@@ -59,14 +59,15 @@ def gear_panel(a):
             a.plot(x, y, color=col, lw=1.4, ls=ls, marker="o", ms=2.8, zorder=3 if g == "G4" else 2)
             worst[(g, eb)] = (max(y), float(np.median(y)))
     a.axhline(1, color=INK2, lw=0.6)
-    a.set_xticks(x); a.set_xticklabels([str(s) for s in S_order], rotation=55, fontsize=5)
+    a.set_xticks(x); a.set_xticklabels([str(s) for s in S_order], rotation=0, fontsize=7.5)
     a.set_xlabel("variation rate $S$ (slow $\\rightarrow$ fast)")
     a.set_ylabel("R3 MSE / best fixed-$\\mu$ MSE")
     a.set_title("(a) gearbox vs best fixed $\\mu$", loc="left")
     a.legend(handles=[Line2D([], [], color=BLUE3[j], lw=1.4, marker="o", ms=2.8, label=f"G4 (P&O), {eb:g} dB")
                       for j, eb in enumerate((10.0, 12.0, 14.0))] +
                      [Line2D([], [], color=ORANGE, lw=1.4, ls="--", marker="o", ms=2.8, label="G1 (threshold), 12 dB")],
-             frameon=False, loc="upper left")
+             frameon=False, loc="upper left", ncol=2)
+    a.set_ylim(0.97, 1.45)
     NUM["GfourWorst"] = max(v[0] for k, v in worst.items() if k[0] == "G4")
     NUM["GfourMedian"] = float(np.median([v[1] for k, v in worst.items() if k[0] == "G4"]))
     NUM["GoneWorst"] = worst[("G1", 12.0)][0]
@@ -94,7 +95,7 @@ def profile_panel(a_mse, a_p):
     for i, (S, n) in enumerate(segs):
         lo = bounds[i]; hi = bounds[i + 1] if i + 1 < len(bounds) else 1.5
         a_mse.text((lo + hi) / 2, 0.985, str(S), transform=a_mse.get_xaxis_transform(), ha="center", va="top",
-                   fontsize=4.8, color=INK)
+                   fontsize=7.5, color=INK)
     a_mse.set_ylabel("R3 MSE")
     a_mse.set_title("(b) speed profile", loc="left")
     a_mse.set_ylim(top=a_mse.get_ylim()[1] * 1.12)
@@ -173,7 +174,7 @@ def dd_panel(a):
     y = [t[(2.0, 5, 8, k)] for k in tags]
     a.plot(x, y, color=ORANGE, lw=1.3, ls="--", marker="o", ms=2.8)
     a.set_yscale("log")
-    a.set_xticks(x); a.set_xticklabels(lab, rotation=55, fontsize=5)
+    a.set_xticks(x); a.set_xticklabels(lab, rotation=0, fontsize=7.5)
     a.set_xlabel("pilot spacing $K_p$ (1 = supervised)")
     a.set_ylabel("R3 bit error rate")
     a.set_title("(d) decision-directed, $S=5$", loc="left")
@@ -242,12 +243,13 @@ def numbers():
 
 
 def main():
-    fig = plt.figure(figsize=(7.0, 2.35), facecolor=SURF)
-    gs = fig.add_gridspec(2, 4, height_ratios=[2.3, 1], hspace=0.12, wspace=0.42)
-    a = fig.add_subplot(gs[:, 0]); style(a); gear_panel(a)
-    b1 = fig.add_subplot(gs[0, 1]); b2 = fig.add_subplot(gs[1, 1], sharex=b1); style(b1); style(b2); profile_panel(b1, b2)
-    c = fig.add_subplot(gs[:, 2]); style(c); fading_panel(c)
-    dd = fig.add_subplot(gs[:, 3]); style(dd); dd_panel(dd)
+    fig = plt.figure(figsize=(7.0, 5.6), facecolor=SURF)            # 2 x 2 panels: readable at full text width
+    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.28)
+    a = fig.add_subplot(gs[0, 0]); style(a); gear_panel(a)
+    gb = gs[0, 1].subgridspec(2, 1, height_ratios=[2.3, 1], hspace=0.08)
+    b1 = fig.add_subplot(gb[0]); b2 = fig.add_subplot(gb[1], sharex=b1); style(b1); style(b2); profile_panel(b1, b2)
+    c = fig.add_subplot(gs[1, 0]); style(c); fading_panel(c)
+    dd = fig.add_subplot(gs[1, 1]); style(dd); dd_panel(dd)
     os.makedirs(os.path.join(REP, "figs"), exist_ok=True)
     fig.savefig(os.path.join(REP, "figs", "app_ext.pdf"), facecolor=SURF, bbox_inches="tight", pad_inches=0.02)
     fig.savefig(os.path.join(RES, "app_ext.png"), facecolor=SURF, bbox_inches="tight", pad_inches=0.02, dpi=220)

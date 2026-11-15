@@ -56,6 +56,10 @@ def main():
     ap.add_argument("--play", action="store_true"); ap.add_argument("--out", default=None); ap.add_argument("--port")
     ap.add_argument("--step", action="store_true", help="pause before each run (presentation mode)")
     a = ap.parse_args()
+    global OUT
+    base = os.path.splitext(os.path.basename(a.file))[0]
+    if base != "armstrong_small_step":                       # other clips: results in their own folder
+        OUT = OUT + "_" + base
     os.makedirs(OUT, exist_ok=True)
     seg = RP.load_clip(a.file, a.seconds).astype(np.uint8).tobytes()
     orig = np.frombuffer(seg, np.uint8)

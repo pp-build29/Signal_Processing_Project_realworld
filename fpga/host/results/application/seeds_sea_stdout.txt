@@ -1,0 +1,24 @@
+sea: 3700 runs
+Traceback (most recent call last):
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 375, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 360, in main
+    ident = run_board(study, sp, a.port)
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 129, in run_board
+    b = Board(port or find_port()); ident = b.ident(); print("board:", ident, flush=True)
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\run_board.py", line 35, in __init__
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\run_board.py", line 38, in open
+    self.s = serial.Serial(self.port, BAUD, timeout=0.01, stopbits=STOPBITS)   # set once: changing it later reconfigures the port, which can corrupt a byte in flight
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\serial\serialwin32.py", line 33, in __init__
+    super(Serial, self).__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\serial\serialutil.py", line 244, in __init__
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\serial\serialwin32.py", line 64, in open
+    raise SerialException("could not open port {!r}: {!r}".format(self.portstr, ctypes.WinError()))
+serial.serialutil.SerialException: could not open port 'COM8': PermissionError(13, 'Access is denied.', None, 5)

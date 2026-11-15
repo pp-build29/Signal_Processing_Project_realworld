@@ -37,7 +37,7 @@ def r1(a, snr, sf):
 def main():
     RS.apply()
     J = lambda n: json.load(open(os.path.join(OUT, f"analysis_{n}.json")))
-    fig, ax = plt.subplots(1, 4, figsize=(RS.TXT_W, 1.95))
+    fig, ax = plt.subplots(2, 2, figsize=(RS.TXT_W, 4.6)); ax = ax.ravel()   # 2 x 2: readable at text width
     # (a) rho vs S, primary 16 dB
     Bd, Ld = J("board_primary_16_m12_a16_r1"), J("L1oct_primary_16_s100")
     shades = {6: "#9cc3ee", 8: "#2a78d6", 10: "#0b3a73"}
@@ -47,7 +47,7 @@ def main():
         ax[0].semilogx(S_LIST, [r["rho_traj"][0] for r in Ld["res"][mu]["rows"]], "-", color=col, lw=0.9)
     ax[0].axhline(0.5, color=RS.GREY, lw=0.7, ls=":")
     ax[0].invert_xaxis(); ax[0].set_ylim(-0.1, 1.3); ax[0].set_xlabel("$S$ (faster $\\rightarrow$)"); ax[0].set_ylabel("tracking loss $\\rho$")
-    ax[0].plot([], [], "-", color=RS.GREY, lw=0.9, label="L1"); ax[0].legend(fontsize=5.8, loc="upper left"); ax[0].set_title("(a) primary, 16 dB", fontsize=7.5)
+    ax[0].plot([], [], "-", color=RS.GREY, lw=0.9, label="L1"); ax[0].legend(fontsize=7, loc="upper left"); ax[0].set_title("(a) primary, 16 dB", fontsize=9.5)
     # (b) S*_MSE vs mu, all configurations
     mus = [2.0 ** -p for p in P]
     for tag, lab, mk in CONFIGS:
@@ -56,8 +56,8 @@ def main():
         ax[1].loglog([m for m, v in zip(mus, yl) if v], [v for v in yl if v], "-", color=RS.GREY, lw=0.6)
         ax[1].loglog([m for m, v in zip(mus, yb) if v], [v for v in yb if v], mk, ms=3, mfc="none", label=lab)
     ax[1].loglog(mus, [0.11 / m for m in mus], ":", color=RS.THEORY, lw=0.8, label="$0.11/\\mu$")
-    ax[1].set_xlabel("$\\mu$"); ax[1].set_ylabel("$S^\\star_{\\rm MSE}$"); ax[1].legend(fontsize=5.0, loc="lower left", handletextpad=0.3, labelspacing=0.25)
-    ax[1].set_title("(b) boundary: board = L1", fontsize=7.5)
+    ax[1].set_xlabel("$\\mu$"); ax[1].set_ylabel("$S^\\star_{\\rm MSE}$"); ax[1].legend(fontsize=6.8, loc="lower left", handletextpad=0.3, labelspacing=0.25, ncol=2)
+    ax[1].set_title("(b) boundary: board = L1", fontsize=9.5)
     # (c) R1 on static channels vs a: board, Gaussian, sum of 12 uniforms
     aa = np.linspace(0.3, 0.92, 80)
     for snr, col in ((16, RS.EXTRA[0]), (14, RS.EXTRA[1]), (12, RS.EXTRA[2])):
@@ -68,8 +68,8 @@ def main():
         ax[2].semilogy(aa, [r1(a, snr, ih_sf) for a in aa], "-", color=col, lw=0.7)
     ax[2].plot([], [], "--", color=RS.GREY, lw=0.7, label="Gaussian"); ax[2].plot([], [], "-", color=RS.GREY, lw=0.7, label="sum of 12 unif.")
     ax[2].axhline(1e-4, color=RS.GREY, lw=0.5, ls=":")
-    ax[2].set_ylim(1e-7, 0.5); ax[2].set_xlabel("static channel $a$"); ax[2].set_ylabel("R1 BER"); ax[2].legend(fontsize=5.3, loc="lower right")
-    ax[2].set_title("(c) hardware noise tails", fontsize=7.5)
+    ax[2].set_ylim(1e-7, 0.5); ax[2].set_xlabel("static channel $a$"); ax[2].set_ylabel("R1 BER"); ax[2].legend(fontsize=7, loc="lower right")
+    ax[2].set_title("(c) hardware noise tails", fontsize=9.5)
     # (d) paired cost of the 16-bit accumulator
     A = np.load(os.path.join(OUT, "board_primary_16_m12_a16_r1_raw.npz")); B = np.load(os.path.join(OUT, "board_primary_16_m12_a26_r1_raw.npz"))
     for p, col in ((9, "#9cc3ee"), (10, "#2a78d6"), (11, "#0b3a73")):
@@ -77,8 +77,10 @@ def main():
         d = [100 * np.mean((A[f"16|{s}|J3"][j] - B[f"16|{s}|J3"][j]) / B[f"16|{s}|J3"][j]) for s in S_LIST]
         ax[3].semilogx(S_LIST, d, "o-", color=col, ms=2.4, lw=0.9, label=f"$2^{{-{p}}}$")
     ax[3].invert_xaxis(); ax[3].set_xlabel("$S$ (faster $\\rightarrow$)"); ax[3].set_ylabel("MSE cost of 16 bit (%)")
-    ax[3].legend(fontsize=5.8, loc="upper right"); ax[3].set_title("(d) $B_{\\rm acc}$ 16 vs 26, paired", fontsize=7.5)
-    fig.tight_layout(w_pad=0.6)
+    ax[3].legend(fontsize=7, loc="upper right"); ax[3].set_title("(d) $B_{\\rm acc}$ 16 vs 26, paired", fontsize=9.5)
+    for a_ in ax:
+        a_.tick_params(labelsize=7.5); a_.xaxis.label.set_size(8.5); a_.yaxis.label.set_size(8.5)
+    fig.tight_layout(w_pad=1.2, h_pad=1.0)
     fig.savefig(FIG); fig.savefig(os.path.join(OUT, "fig_confirm_report.png"), dpi=200)
     print("wrote", FIG)
 

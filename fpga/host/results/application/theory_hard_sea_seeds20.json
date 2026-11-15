@@ -1,0 +1,66 @@
+{
+ "level": "theory model vs L5 board, 20 seas (seed_study.py)",
+ "result": {
+  "tri": {
+   "8": {
+    "theory_nu_star": 0.00031679072482987457,
+    "theory_ratio": 1.0,
+    "measured_ratio": 1.0
+   },
+   "10": {
+    "theory_nu_star": 9.087827387678798e-05,
+    "theory_ratio": 1.0,
+    "measured_ratio": 1.0
+   }
+  },
+  "jakes": {
+   "8": {
+    "theory_nu_star": 0.0004378874733274948,
+    "theory_ratio": 1.3822610291467736,
+    "measured_ratio": 1.3649897662860615
+   },
+   "10": {
+    "theory_nu_star": 0.00015721708389482882,
+    "theory_ratio": 1.7299743622769779,
+    "measured_ratio": 1.7320685778462777
+   }
+  },
+  "harsh": {
+   "8": {
+    "theory_nu_star": 0.0002572557451491535,
+    "theory_ratio": 0.8120684255743503,
+    "measured_ratio": 0.7877701666216675
+   },
+   "10": {
+    "theory_nu_star": 0.00011821069016893754,
+    "theory_ratio": 1.300758532553189,
+    "measured_ratio": 1.3226775118836003
+   }
+  },
+  "jumps": {
+   "8": {
+    "theory_nu_star": 0.00044109592217858075,
+    "theory_ratio": 1.392389005124634,
+    "measured_ratio": 1.3637762474850985
+   },
+   "10": {
+    "theory_nu_star": 0.00015148755517557818,
+    "theory_ratio": 1.6669281745047642,
+    "measured_ratio": 1.6729554970462697
+   }
+  },
+  "harsh_jumps": {
+   "8": {
+    "theory_nu_star": 0.00025197570739413853,
+    "theory_ratio": 0.7954011517523327,
+    "measured_ratio": 0.7571286083759883
+   },
+   "10": {
+    "theory_nu_star": 0.00011537791917193911,
+    "theory_ratio": 1.2695874849952316,
+    "measured_ratio": 1.3004058800639156
+   }
+  }
+ },
+ "seconds": 165.7
+}

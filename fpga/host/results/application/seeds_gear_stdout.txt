@@ -22,3 +22,45 @@ gear: 3800/4200 runs on the board, 727 s, about 77 s left
 gear: 4000/4200 runs on the board, 765 s, about 38 s left
 gear: 4200/4200 runs on the board, 803 s, about 0 s left
 model check: 126 random runs re-run on the bit-true model (16 workers)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 122, in model
+    o = X.chain_ext(ntot, NT, s["p"], eff_ebn0(s), s["noise_seed"], PAY_SEED, c, rx=rx, v5=v5)
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\..\sim\app_ref.py", line 49, in chain_ext
+    int(np.sum(eA[w].astype(object) ** 2)), int(st), int(up)]
+               ~~~~~~~~~~~~^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 7.63 MiB for an array with shape (999856,) and data type object
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 369, in <module>
+    print("written", path, flush=True)
+         ^^^^^^
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 360, in main
+    d = dict(level="L5 measured on the Boolean Board (bitstream v5); a random subset re-run on the L2 model",
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\seed_study.py", line 168, in check_subset
+    res = list(ex.map(model, [sp[i] for i in idx], chunksize=1))
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Pradeep\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 7.63 MiB for an array with shape (999856,) and data type object

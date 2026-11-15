@@ -1,0 +1,86 @@
+dd: 6720 runs
+board: {'B_MUL': 12, 'B_ACC': 16, 'RND': 1, 'version': 5}
+dd: 200/6720 runs on the board, 38 s, about 1228 s left
+dd: 400/6720 runs on the board, 76 s, about 1194 s left
+dd: 600/6720 runs on the board, 113 s, about 1158 s left
+dd: 800/6720 runs on the board, 151 s, about 1118 s left
+dd: 1000/6720 runs on the board, 189 s, about 1080 s left
+dd: 1200/6720 runs on the board, 226 s, about 1039 s left
+dd: 1400/6720 runs on the board, 264 s, about 1001 s left
+dd: 1600/6720 runs on the board, 302 s, about 965 s left
+dd: 1800/6720 runs on the board, 340 s, about 928 s left
+dd: 2000/6720 runs on the board, 377 s, about 891 s left
+dd: 2200/6720 runs on the board, 415 s, about 853 s left
+dd: 2400/6720 runs on the board, 453 s, about 816 s left
+dd: 2600/6720 runs on the board, 491 s, about 778 s left
+dd: 2800/6720 runs on the board, 529 s, about 741 s left
+dd: 3000/6720 runs on the board, 567 s, about 703 s left
+dd: 3200/6720 runs on the board, 605 s, about 665 s left
+dd: 3400/6720 runs on the board, 643 s, about 628 s left
+dd: 3600/6720 runs on the board, 681 s, about 590 s left
+dd: 3800/6720 runs on the board, 719 s, about 552 s left
+dd: 4000/6720 runs on the board, 757 s, about 515 s left
+dd: 4200/6720 runs on the board, 795 s, about 477 s left
+dd: 4400/6720 runs on the board, 833 s, about 439 s left
+dd: 4600/6720 runs on the board, 870 s, about 401 s left
+dd: 4800/6720 runs on the board, 908 s, about 363 s left
+dd: 5000/6720 runs on the board, 946 s, about 326 s left
+dd: 5200/6720 runs on the board, 984 s, about 288 s left
+dd: 5400/6720 runs on the board, 1022 s, about 250 s left
+dd: 5600/6720 runs on the board, 1060 s, about 212 s left
+dd: 5800/6720 runs on the board, 1098 s, about 174 s left
+dd: 6000/6720 runs on the board, 1135 s, about 136 s left
+dd: 6200/6720 runs on the board, 1172 s, about 98 s left
+dd: 6400/6720 runs on the board, 1209 s, about 60 s left
+dd: 6600/6720 runs on the board, 1247 s, about 23 s left
+dd: 6720/6720 runs on the board, 1269 s, about 0 s left
+model check: 202 random runs re-run on the bit-true model (8 workers)
+model check: 202/202 identical
+{
+ "mu8_none_2to14dB": {
+  "lost": 0,
+  "n": 840,
+  "lost_ci": [
+   0.0,
+   0.004552513173088408
+  ],
+  "worst_ber_over_sup_without_loss": 1.0985204386485148
+ },
+ "mu6_none_2to14dB": {
+  "lost": 214,
+  "n": 840,
+  "lost_ci": [
+   0.22645763442162145,
+   0.2852990744204172
+  ],
+  "worst_ber_over_sup_without_loss": 9.62593042050374
+ },
+ "mu6_K64_6to14dB": {
+  "lost": 87,
+  "n": 600,
+  "lost_ci": [
+   0.11908364924459364,
+   0.17543332341843587
+  ],
+  "worst_ber_over_sup_without_loss": 1.0775543353695602
+ },
+ "mu6_K16_6to14dB": {
+  "lost": 0,
+  "n": 600,
+  "lost_ci": [
+   0.0,
+   0.006361933328210577
+  ],
+  "worst_ber_over_sup_without_loss": 1.4244442187763002
+ },
+ "mu6_K16_2to4dB": {
+  "lost": 0,
+  "n": 240,
+  "lost_ci": [
+   0.0,
+   0.015754489799935698
+  ],
+  "worst_ber_over_sup_without_loss": 2.9840086739867386
+ }
+}
+written C:\Users\Pradeep\Signal_Processing_Project_realworld\fpga\host\results\application\seeds_dd.json

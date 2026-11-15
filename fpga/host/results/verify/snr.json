@@ -1,0 +1,142 @@
+{
+"level": "L5 board vs a closed-form prediction (independent of the project's code)",
+"ident": {
+"B_MUL": 12,
+"B_ACC": 16,
+"RND": 1,
+"version": 5
+},
+"channel": "static, taps [1, 0.3125, 0.1000061]",
+"noise": "sum of 12 uniform 16-bit words: Irwin-Hall(12)",
+"seeds": "noise seeds 4000..4004, 2e7 symbols each",
+"rows": [
+{
+"ebn0_db": 4.0,
+"errors": 3427953,
+"bits": 100000000,
+"ber": 0.03427953,
+"ber_ci95": [
+0.034243886419117825,
+0.03431520936311597
+],
+"predicted_gaussian": 0.034196839280309574,
+"predicted_bounded_noise": 0.034290349635131674,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 5.0,
+"errors": 2368732,
+"bits": 100000000,
+"ber": 0.02368732,
+"ber_ci95": [
+0.023657531963367662,
+0.023717144632686763
+],
+"predicted_gaussian": 0.023734546030740173,
+"predicted_bounded_noise": 0.02369674167194097,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 6.0,
+"errors": 1537595,
+"bits": 100000000,
+"ber": 0.01537595,
+"ber_ci95": [
+0.015351852222168475,
+0.015400085012465104
+],
+"predicted_gaussian": 0.015541701434831114,
+"predicted_bounded_noise": 0.01538778910464889,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 7.0,
+"errors": 921576,
+"bits": 100000000,
+"ber": 0.00921576,
+"ber_ci95": [
+0.009197049991258246,
+0.009234507716675033
+],
+"predicted_gaussian": 0.009458871234795567,
+"predicted_bounded_noise": 0.00922408633075322,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 8.0,
+"errors": 499245,
+"bits": 100000000,
+"ber": 0.00499245,
+"ber_ci95": [
+0.004978654791232736,
+0.005006283241185884
+],
+"predicted_gaussian": 0.005257133201887341,
+"predicted_bounded_noise": 0.004996639298011881,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 9.0,
+"errors": 237883,
+"bits": 100000000,
+"ber": 0.00237883,
+"ber_ci95": [
+0.00236930091754174,
+0.002388397315686525
+],
+"predicted_gaussian": 0.0026121588195322284,
+"predicted_bounded_noise": 0.0023805728052031143,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 10.0,
+"errors": 95752,
+"bits": 100000000,
+"ber": 0.00095752,
+"ber_ci95": [
+0.0009514770566547683,
+0.0009636012857755823
+],
+"predicted_gaussian": 0.001129230362491378,
+"predicted_bounded_noise": 0.0009599834325341849,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 11.0,
+"errors": 30716,
+"bits": 100000000,
+"ber": 0.00030716,
+"ber_ci95": [
+0.0003037445780028133,
+0.00031061381439599476
+],
+"predicted_gaussian": 0.0004095818634584348,
+"predicted_bounded_noise": 0.00030895698558420164,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+},
+{
+"ebn0_db": 12.0,
+"errors": 7134,
+"bits": 100000000,
+"ber": 7.134e-05,
+"ber_ci95": [
+6.970367795219602e-05,
+7.301473256513354e-05
+],
+"predicted_gaussian": 0.00011876442619392763,
+"predicted_bounded_noise": 7.237515972874086e-05,
+"bounded_in_ci": true,
+"gaussian_in_ci": false
+}
+],
+"seconds": 146,
+"date": "2026-11-15 17:36"
+}

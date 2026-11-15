@@ -3,6 +3,8 @@
 \begin{newtext}
 \Cref{sec:p3,sec:muopt} report measurements. This section derives them from first-order LMS theory applied to the actual channel, with no fitted constant and no LMS simulation, so that every headline number has two independent sources.
 
+\nb{\emph{The model in short.} When the channel moves, the best filter moves with it, and LMS follows it from behind. Its error then has two parts. The first is the noise of the updates themselves, which grows with the step size $\mu$. The second is the \emph{lag} behind the moving optimum, which shrinks when $\mu$ is larger or when the channel changes more slowly, that is, when $S$ is larger. The model computes the lag directly from the channel's statistics. It gives three results, explained below. (i)~The lag depends on $\mu$ and $S$ only through their product $\mu S$, the progress the filter makes per channel step, so the boundary is a fixed value of $\mu S$; this is why $S^\star\approx0.11/\mu$. (ii)~The best step size balances the two error parts. How fast it grows with the variation rate depends on how quickly the lag falls with $\mu S$, and that sets the measured exponent. (iii)~The update noise is larger than the textbook formula predicts, because on an ISI channel the remaining error is correlated from symbol to symbol (\cref{sec:misadj}).}
+
 \subsection{Model}
 Following the two terms of \eqref{eq:mis}, R3's excess MSE is split into lag and gradient noise, each computed for the real trajectory instead of a random walk.
 \emph{Lag.} Under the usual independence assumption the mean coefficient vector obeys the deterministic recursion
