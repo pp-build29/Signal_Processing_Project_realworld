@@ -1,0 +1,43 @@
+{
+ "level": "L5 board (bitstream v5), every byte compared with L2",
+ "clip": "armstrong_small_step.ogg",
+ "S": 28,
+ "ebn0_db": 12.0,
+ "rows": [
+  {
+   "case": "nominal_LMS",
+   "level_db": 0,
+   "receiver": "LMS",
+   "mu": "2^-7",
+   "bit_errors": 63,
+   "bits": 768000,
+   "ber": 8.203125e-05,
+   "audio_snr_db": 23.69288090772672,
+   "identical_to_L2": true
+  },
+  {
+   "case": "plus9dB_LMS",
+   "level_db": 9,
+   "receiver": "LMS",
+   "mu": "2^-7",
+   "bit_errors": 92573,
+   "bits": 768000,
+   "ber": 0.12053776041666667,
+   "audio_snr_db": -3.888365853115175,
+   "identical_to_L2": true
+  },
+  {
+   "case": "plus9dB_NLMS",
+   "level_db": 9,
+   "receiver": "NLMS",
+   "mu": "2^-7",
+   "bit_errors": 53,
+   "bits": 768000,
+   "ber": 6.901041666666667e-05,
+   "audio_snr_db": 23.051471482907843,
+   "identical_to_L2": true
+  }
+ ],
+ "all_identical": true,
+ "date": "2026-11-15 12:04"
+}
