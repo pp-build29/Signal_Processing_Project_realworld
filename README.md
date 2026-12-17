@@ -3,7 +3,7 @@
 **FPGA-Based LMS Tracking of Time-Varying ISI Channels: How Fast Can a Channel Change Before a Fixed-Point Equalizer Loses It?**
 
 EE2000 (Signal Processing) course project, IIT Hyderabad, team 22.
-Mid-term report (mtr-22) submitted 25 Oct 2026; final report due 15 Nov 2026; presentation 20 Nov 2026.
+Mid-term submitted 25 October 2026; final report submitted 15 November 2026; presentation 20 November 2026.
 
 An LMS equaliser tracks a time-varying intersymbol-interference channel. Three receivers are compared on every run:
 R1 (no equaliser), R2 (equaliser frozen after training) and R3 (adaptive LMS). The project finds how many symbols per
@@ -28,10 +28,10 @@ can be submitted. The work is in this order:
 | 2. Mid-term (P1–P6, tag `midterm-mtr22`) | floating-point and fixed-point simulation, theory | `midterm_mtr-22/`, `docs/` |
 | 3. After the mid-term: FPGA (P7–P10) | bit-exact RTL, synthesis, board measurements, voice and image over the board | `fpga/`, report Sec. 7 |
 | 4. After the mid-term: board confirmation (tag `fpga-board-confirmed`) | the mid-term findings re-measured on the board, live demo | `fpga/host/confirm/`, report Sec. 7.5–7.6 |
-| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and NLMS against an unknown signal level; model, RTL (bitstreams v3–v5) and board: 2090 board runs identical to the model | report Sec. 9–10, see below |
+| 5. Real-world extension (this repository only) | speed rating M1, step-size gearbox M2, random fading M3, decision-directed M4, harder seas, NLMS, live audio with the step size chosen on the board, and NLMS against an unknown signal level; 15,040 further board runs confirmed the conclusions across 10–30 seeds | report Sec. 9–10, see below |
 
-Submission package: `fpr-22.zip` holds this repository's code and data, the report PDF
-`final_report/main.pdf` and the AI prompt record (`AI_Prompt_Record.pdf`, at the top of the zip).
+**Current status:** the final report PDF is [`final_report/main.pdf`](final_report/main.pdf), the final source is complete,
+the RTL is implemented and tested through L4, and the board-confirmed results are available through L5.
 
 ### Real-world extension: where to look
 
@@ -44,6 +44,17 @@ Submission package: `fpr-22.zip` holds this repository's code and data, the repo
 | Studies and board replays | `fpga/host/speed_rating.py`, `app_study.py`, `hard_sea_study.py`, `nlms_fxp_study.py`, `app_board.py`; results in `fpga/host/results/application/` |
 | NLMS against an unknown signal level (v5): board study, voice demo | `fpga/host/nlms_level.py`, `nlms_audio.py`; results `fpga/host/results/application/nlms_level.json`, `fpga/host/results/payload/nlms_level_audio/` |
 | Live audio demo (step size chosen on the board) | `fpga/host/live_sea.py`; saved sessions in `fpga/host/results/live_sea/`, each checkable with `python live_sea.py --check <folder>` |
+
+## Key results
+
+- The LMS tracking boundary is approximately \(S^* \sim 0.11/\mu\) for \(\mu \le 2^{-7.5}\), confirmed across
+  simulation and FPGA-board measurements.
+- A 16-bit coefficient accumulator retains the tracking boundary of the 26-bit design.
+- The FPGA core uses 51 of 120 DSP48E1 slices and meets 100 MHz; the board reproduces the bit-true model in the
+  checked counters and payload bytes.
+- The underwater-link extension rated plain LMS at about 0.12 m/s in the 12 kHz, 2 ksymbol/s configuration.
+- The self-tuning gearbox remains within 6% of the best fixed step size, and the conclusions hold across 15,040
+  further board runs with 10–30 seeds.
 
 ## Where to start
 
